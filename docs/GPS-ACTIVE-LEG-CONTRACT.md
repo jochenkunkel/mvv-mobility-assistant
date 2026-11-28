@@ -1,5 +1,15 @@
 # P0: Active transit leg contract and regression matrix (2026-11-28)
 
+## Verified integration checkpoint — 2026-11-28 22:20 CET
+
+- Main HEAD observed: `e9681f623e269592f3f73c3c07bffb6772f99457` (after `da45cc4`). The implementation roadmap records that `NavigationSessionViewModel` now owns `activeLegState`, exposes `activateNavigationLeg(journeyKey, index, legCount)`, and resets ride GPS hysteresis on deliberate leg/journey changes. The older 20:17 snapshot below predates that commit; its statement that the ViewModel is not wired is historical, not current.
+- **Still open:** no verified `MainActivity` call site for explicit leg activation; GPS guard, ride status and dashboard are not yet proven to use the same validated active leg. Never replace the first transit leg with a display-only upcoming step. Verify transit type against the selected journey before passing it to `confirmBoarding`.
+- **Next small code slice:** inspect `NavigationSessionViewModel` and `MainActivity` together; establish stable journey identity and an explicit, user-verifiable leg transition, then test A-confirmed → walking → B-unconfirmed → B-confirmed and delayed callbacks. Avoid inferring boarding from GPS alone.
+- **Evidence:** combined commit statuses for `e9681f6` returned an empty array; this does not establish whether push Actions ran. No JVM, emulator, S25, or release-gate result was obtained in this checkpoint. APK approval remains withheld. Full Main/Schedule chat histories are not directly accessible; GitHub issues are the traceable requirements.
+
+---
+
+
 Status (2026-11-28 20:17 CET): **pure state model implemented, integration and validation outstanding**. `app/src/main/java/de/mvv/mobility/data/ActiveLegState.kt` implements journey identity, active index, generation, per-leg confirmation and guard predicate; `ActiveLegStateTest.kt` contains four JVM tests, but their execution is not yet verified. Neither `NavigationSessionViewModel` nor `MainActivity` has been established as wired to this model. Tracks issue #22 and PR #27. No merge or APK approval.
 
 ## Ownership and meaning
