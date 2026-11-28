@@ -9,6 +9,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import de.mvv.mobility.data.ActiveLegState
 import de.mvv.mobility.data.ConnectionCheckState
 import de.mvv.mobility.data.JourneyOption
 import de.mvv.mobility.data.JourneyStep
@@ -108,6 +109,21 @@ class NavigationSessionViewModel(
     var fullscreenMode by mutableStateOf(FullscreenMode.NONE)
     var connectionChecks by mutableStateOf<Map<Int, ConnectionCheckState>>(emptyMap())
     var confirmedBoarding by mutableStateOf<Pair<JourneyOption, Int>?>(null)
+    // Explicit session leg; UI/GPS consumers are not yet wired to this owner.
+    var activeLegState by mutableStateOf(ActiveLegState())
+        private set
+
+    /** A deliberate leg transition invalidates prior boarding and GPS hysteresis. */
+    fun activateNavigationLeg(journeyKey: String?, index: Int?, legCount: Int) {
+        val next = activeLegState.selectJourney(journeyKey).activateLeg(index, legCount)
+        if (next.generation != activeLegState.generation) {
+            confirmedBoarding = null
+            previousRideGpsMode = null
+            gpsStatusJourney = null
+        }
+        activeLegState = next
+    }
+
     private var gpsStatusJourney: JourneyOption? = null
     private var previousRideGpsMode: RideGpsMode? = null
     var newSearchOffered by mutableStateOf(false)
@@ -160,6 +176,7 @@ class NavigationSessionViewModel(
     fun resetConnectionChecksForNewJourney() {
         connectionChecks = emptyMap()
         confirmedBoarding = null
+        activeLegState = activeLegState.reset()
         gpsStatusJourney = null
         previousRideGpsMode = null
         newSearchOffered = false
