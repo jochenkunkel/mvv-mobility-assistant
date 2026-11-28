@@ -66,4 +66,31 @@ class ActiveLegStateTest {
         assertFalse(noJourney.guardEnabled(true, confirmed.generation))
     }
 
+    @Test fun outOfRangeAndNegativeLegCountsCannotEnableGuard() {
+        val journey = ActiveLegState().selectJourney("journey-a")
+        for (index in listOf(-1, 0, 1, Int.MAX_VALUE)) {
+            for (count in listOf(-1, 0)) {
+                val state = journey.activateLeg(index, count).confirmBoarding(index, true)
+                assertNull(state.activeLegIndex)
+                assertFalse(state.guardEnabled(true, state.generation))
+            }
+        }
+        val lastValid = journey.activateLeg(2, 3).confirmBoarding(2, true)
+        assertTrue(lastValid.guardEnabled(true, lastValid.generation))
+        val pastEnd = lastValid.activateLeg(3, 3)
+        assertNull(pastEnd.confirmedLegIndex)
+        assertFalse(pastEnd.guardEnabled(true, pastEnd.generation))
+    }
+
+    @Test fun rejectedBoardingAndWrongTransitTypeDoNotAdvanceGeneration() {
+        val walking = ActiveLegState().selectJourney("journey-a").activateLeg(0, 2)
+        assertEquals(walking, walking.confirmBoarding(0, false))
+        assertEquals(walking, walking.confirmBoarding(1, true))
+        assertFalse(walking.guardEnabled(true, walking.generation))
+        val transit = walking.confirmBoarding(0, true)
+        assertFalse(transit.guardEnabled(false, transit.generation))
+        assertFalse(transit.guardEnabled(true, transit.generation - 1))
+        assertEquals(walking.generation, transit.generation)
+    }
+
 }
