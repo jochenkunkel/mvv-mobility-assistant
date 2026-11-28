@@ -1,6 +1,6 @@
 # P0: Active transit leg contract and regression matrix (2026-11-28)
 
-Status: **design/test contract only; not implemented or validated**. Tracks issue #22 and PR #27. This document deliberately does not grant merge or APK approval.
+Status (2026-11-28 20:17 CET): **pure state model implemented, integration and validation outstanding**. `app/src/main/java/de/mvv/mobility/data/ActiveLegState.kt` implements journey identity, active index, generation, per-leg confirmation and guard predicate; `ActiveLegStateTest.kt` contains four JVM tests, but their execution is not yet verified. Neither `NavigationSessionViewModel` nor `MainActivity` has been established as wired to this model. Tracks issue #22 and PR #27. No merge or APK approval.
 
 ## Ownership and meaning
 
@@ -27,9 +27,9 @@ The transit GPS jump guard is eligible **only** if all conditions hold: (1) sele
 
 ## Small implementation sequence
 
-1. Introduce a testable session-leg selector/state owner with explicit journey identity, active index and generation. Write JVM tests for the table above before wiring UI.
-2. Reset `previousRideGpsMode` when the active leg changes, not only when the journey changes. Keep callback generation checks at the asynchronous boundary.
-3. Replace first-transit-leg selection in the GPS guard, ride status and fullscreen dashboard with the same validated active-leg state. Do not substitute `displayConnection.stepIndex` without proving its semantics.
+1. **Implemented, unverified:** Pure `ActiveLegState` with journey identity, active index, generation, confirmation and four JVM tests. Execute tests before claiming success. `confirmBoarding(index, isTransit)` currently trusts the caller-supplied transit flag; integration must derive this flag from the validated journey step rather than display state or user-controlled assumptions.
+2. **Open:** Make `NavigationSessionViewModel` own this state and reset `previousRideGpsMode` when the active leg changes, not only when the journey changes. Keep callback generation checks at the asynchronous boundary.
+3. **Open:** Replace first-transit-leg selection in the GPS guard, ride status and fullscreen dashboard with the same validated active-leg state. Do not substitute `displayConnection.stepIndex` without proving its semantics.
 4. Run JVM tests, Android lint/build, API-35 instrumentation and relevant screenshot checks. Record exact run URLs, job conclusions and skipped gates in `docs/PROJECT_STATUS.md`. A fast green CI run does not satisfy release gates.
 
 ## Evidence boundary
