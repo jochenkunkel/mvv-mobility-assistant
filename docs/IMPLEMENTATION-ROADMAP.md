@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 29.11.2026, 00:20 MEZ
+
+- **Code/Testpaket:** Zwei zusätzliche JVM-Regressionen in `ActiveLegStateTest.kt` für negative/leere Etappenzahlen, Grenzindex, Verwerfen früherer Bestätigungen sowie falschen Boarding-Index und Walking-Typ. Commit `24825be`. Keine Produktivlogik verändert.
+- **Prüfstatus:** Tests wurden über die GitHub-Datei-API eingecheckt, aber nicht lokal ausgeführt. Commit-Status und Actions-Abschluss müssen noch überprüft werden; ein leerer Combined-Status ist kein Nachweis für Push-CI. Keine APK-/S25-Freigabe.
+- **Weiter P0 #22:** `MainActivity` muss die tatsächlich aktive Etappe explizit auswählen und `ActiveLegState` mit GPS-Guard, Ride-Status und Dashboard verbinden. Danach End-to-End-Regression Bus A → Fußweg → Bus B, Gradle/Lint/API-35 und Release-Gates. PR #27 nicht blind mergen.
+- **Kontext:** README, Roadmap, ADR, Projektstatus, offene Issues #21–#25, PRs #26/#27 und jüngste Commits geprüft. Vollständige Main-/Schedule-Chats nicht direkt abrufbar; keine unbekannten Inhalte angenommen. Signing/Secrets unverändert.
+
+---
+
 ## Entwicklungsabgleich – 28.11.2026, 23:18 MEZ
 
 - **Live-Abgleich:** README, Projektstatus, Roadmap, ADR, Chat-Handoff, GPS-Vertrag, offene Issues #21–#25, PRs #26/#27 und aktuelle Commits geprüft. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; GitHub-Issues bleiben die belastbare Quelle.
