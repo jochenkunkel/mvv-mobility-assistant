@@ -46,4 +46,24 @@ class ActiveLegStateTest {
         assertFalse(reset.guardEnabled(true, next.generation))
         assertNull(reset.journeyKey)
     }
+    @Test fun repeatedSelectionDoesNotInvalidateCurrentLegOrCallback() {
+        val active = ActiveLegState().selectJourney("journey-a").activateLeg(0, 3)
+            .confirmBoarding(0, true)
+        val repeated = active.selectJourney("journey-a").activateLeg(0, 3)
+        assertEquals(active, repeated)
+        assertTrue(repeated.guardEnabled(true, active.generation))
+        assertEquals(active, active.confirmBoarding(1, true))
+    }
+
+    @Test fun unknownLegAndJourneyCannotReuseEarlierBoarding() {
+        val confirmed = ActiveLegState().selectJourney("journey-a").activateLeg(0, 2)
+            .confirmBoarding(0, true)
+        val unknown = confirmed.activateLeg(null, 2)
+        assertNull(unknown.confirmedLegIndex)
+        assertFalse(unknown.guardEnabled(true, unknown.generation))
+        val noJourney = confirmed.selectJourney(null).activateLeg(0, 2)
+        assertNull(noJourney.activeLegIndex)
+        assertFalse(noJourney.guardEnabled(true, confirmed.generation))
+    }
+
 }
