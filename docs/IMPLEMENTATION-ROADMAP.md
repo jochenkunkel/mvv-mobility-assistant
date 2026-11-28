@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 28.11.2026, 21:22 MEZ
+
+- **Codepaket:** `NavigationSessionViewModel` besitzt jetzt `activeLegState` und `activateNavigationLeg(journeyKey, index, legCount)`. Ein expliziter Journey-/Leg-Wechsel verwirft die bisherige Boarding-Bestätigung und GPS-Modus-Hysterese; `resetConnectionChecksForNewJourney()` setzt auch das neue Modell zurück. Commit `da45cc4`.
+- **Wichtige Grenze:** Der neue Übergang wird noch **nicht** aus `MainActivity` aufgerufen. GPS-Guard, Dashboard und Status sind noch nicht angebunden. Daher ist #22 nicht behoben und es gibt keine APK-Freigabe. Die Journey-Key-Erzeugung muss stabil und eindeutig sein; `confirmBoarding` ist weiterhin separat und muss später sicher mit dem Modell gekoppelt werden.
+- **Nächster Schritt:** Eindeutige Journey-Identität und explizite UI-Etappenübergänge einführen, `confirmBoarding` anhand validierter Journey-Schritte anbinden, Callback-Generation prüfen und Bus A → Fußweg → Bus B einschließlich Rotation automatisiert testen.
+- **Prüfstatus:** Kein Gradle-/Emulatorlauf in diesem Durchgang; neuer Commit noch ohne bestätigten Actions-Abschluss. README, Roadmap, Status, GPS-Vertrag, offene Issues/PRs und jüngste Commits gelesen. Andere vollständige Projekt-Chats Main/Schedule nicht direkt verfügbar. Signing/Secrets unverändert.
+
+---
+
 ## Entwicklungsabgleich – 28.11.2026, 19:24 MEZ
 
 - **Code:** `ActiveLegState.kt` als reines, unveränderliches JVM-testbares Zustandsmodell hinzugefügt (Commit `c792463`). Identität der Journey, aktiver Leg, Generationszähler und leggebundene Einstiegsbestätigung sind getrennt. Bei Wechsel von Journey/Leg wird die Bestätigung verworfen; verspätete Callbacks können anhand der Generation erkannt werden. Kein GPS-Fix bestätigt automatisch einen Einstieg.
