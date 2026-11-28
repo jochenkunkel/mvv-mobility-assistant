@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 28.11.2026, 23:18 MEZ
+
+- **Live-Abgleich:** README, Projektstatus, Roadmap, ADR, Chat-Handoff, GPS-Vertrag, offene Issues #21–#25, PRs #26/#27 und aktuelle Commits geprüft. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; GitHub-Issues bleiben die belastbare Quelle.
+- **Testpaket:** Zwei zusätzliche JVM-Regressionen in `ActiveLegStateTest.kt`: wiederholte Auswahl derselben Journey/Etappe muss Generation und Boarding erhalten; unbekannte Etappe bzw. entfernte Journey muss alte Boarding-Bestätigung und GPS-Guard verwerfen. Commit `156fc5a`.
+- **Grenze:** Dies ist ausschließlich Testcode. `MainActivity` und der GPS-Sprungschutz sind weiterhin nicht an den expliziten aktiven Etappenzustand angebunden. #22 bleibt offen; PR #27 nicht blind mergen.
+- **CI:** Der commitbezogene Workflow-Endpunkt erfasst nur PR-Runs. Keine lokale Gradle-/API-35-Ausführung; neue Tests **nicht als bestanden nachgewiesen**. Keine APK-/S25-Freigabe; Signing/Secrets unverändert.
+- **Nächstes Paket:** `MainActivity` auf expliziten aktiven Leg und generationgebundene GPS-Callbacks umstellen; Boarding nur für die validierte aktive Transit-Etappe akzeptieren. Danach JVM-/UI-Regression Bus A → Fußweg → Bus B, Gradle und vollständige API-35-Gates.
+
+---
+
 ## Entwicklungsabgleich – 28.11.2026, 21:22 MEZ
 
 - **Codepaket:** `NavigationSessionViewModel` besitzt jetzt `activeLegState` und `activateNavigationLeg(journeyKey, index, legCount)`. Ein expliziter Journey-/Leg-Wechsel verwirft die bisherige Boarding-Bestätigung und GPS-Modus-Hysterese; `resetConnectionChecksForNewJourney()` setzt auch das neue Modell zurück. Commit `da45cc4`.
