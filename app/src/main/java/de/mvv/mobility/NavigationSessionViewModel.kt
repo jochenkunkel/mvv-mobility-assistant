@@ -160,6 +160,9 @@ class NavigationSessionViewModel(
     // Legacy entry point: migrate its callers only after journey identity and
     // active-leg transitions are wired in MainActivity.
     fun confirmBoarding(journey: JourneyOption, stepIndex: Int) {
+        // Legacy UI entry point: never accept walking or invalid step indices.
+        // Full active-leg identity validation remains in confirmActiveBoarding().
+        if (stepIndex !in journey.steps.indices || journey.steps[stepIndex].walking) return
         confirmedBoarding = journey to stepIndex
     }
 
