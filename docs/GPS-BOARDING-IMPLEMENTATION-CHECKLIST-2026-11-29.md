@@ -24,3 +24,10 @@ Baseline: main `9318d82`; issue #22 remains open. This is a scoped implementatio
 
 ## Evidence boundary
 This checkpoint does not claim any new test execution or green CI. Complete Main/Schedule chats were not directly available; issue descriptions and repository files are the auditable requirements. No signing/secrets changes or APK approval.
+
+## 2026-11-29 12:23 CET – bounded legacy-path safety fix
+
+- Commit `24e231c` rejects out-of-range and walking legs in the still-used `confirmBoarding(journey, stepIndex)` path. This prevents accidental confirmation of a walking step, but **does not** make legacy confirmation journey-key/active-leg safe; the staged integration steps above remain open.
+- Direct source review: `MainActivity.kt` still calls `session.confirmBoarding(chosen, firstVehicleIndex)` and reads `session.isBoardingConfirmed(chosen, firstVehicleIndex)`; it does not yet invoke `activateNavigationLeg` or `confirmActiveBoarding`. Do not claim #22 resolved.
+- Required next regression: legacy invalid index and walking leg must leave confirmation unchanged; valid transit leg should still work. Then migrate Activity call sites to validated active leg, test Bus A -> walk -> Bus B and stale callbacks.
+- No local JVM/Android tests or API-35 instrumentation executed in this run. Push-CI must be independently verified for exact HEAD; no APK approval.
