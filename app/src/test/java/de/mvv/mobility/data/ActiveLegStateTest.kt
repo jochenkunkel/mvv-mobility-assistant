@@ -93,4 +93,16 @@ class ActiveLegStateTest {
         assertEquals(walking.generation, transit.generation)
     }
 
+    @Test fun previousJourneyCallbackCannotReenableGuardAfterResetAndSameLegReselection() {
+        val first = ActiveLegState().selectJourney("journey-a").activateLeg(0, 2)
+            .confirmBoarding(0, true)
+        val reset = first.reset()
+        val restarted = reset.selectJourney("journey-a").activateLeg(0, 2)
+        assertFalse(restarted.guardEnabled(true, first.generation))
+        assertFalse(restarted.guardEnabled(true, restarted.generation))
+        val boardedAgain = restarted.confirmBoarding(0, true)
+        assertFalse(boardedAgain.guardEnabled(true, first.generation))
+        assertTrue(boardedAgain.guardEnabled(true, boardedAgain.generation))
+    }
+
 }
