@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 29.11.2026, 02:21 MEZ
+
+- **Repo:** README, Roadmap, GPS-Vertrag, ADR, ActiveLegState, Tests, Android-Workflow, Commits, fünf offene Issues und zwei offene PRs geprüft. Zentraler Statuspfad ist docs/PROJECT_STATUS.md. Main-/Schedule-Chats nicht vollständig direkt lesbar; keine unbekannten Inhalte angenommen.
+- **Testpaket:** Zwei JVM-Regressionen in ActiveLegStateTest.kt (Commit 23f2154): erneuter Einstieg in Bus A nach bestätigtem Bus B verlangt neue Bestätigung; ungültig gewordener Leg-Index widerruft Boarding auch bei späterer Wiederherstellung. Veraltete Callback-Generationen bleiben gesperrt. Kein Produktivcode verändert.
+- **P0 #22:** ViewModel besitzt ActiveLegState, aber MainActivity/GPS/Dashboard und der ältere confirmedBoarding-Pfad sind nicht vereinheitlicht. Vor Integration Journey-Identität, validierte aktive Etappe und Transit-Typ aus den tatsächlichen Journey-Schritten ableiten.
+- **Tests/CI:** Tests via GitHub committed, nicht ausgeführt. Commit-Workflow-Abfrage für 0559678 lieferte keine PR-Runs und kann Push-CI nicht belegen. Kein neuer grüner Build, keine API-35-/S25-Abnahme, keine APK-Freigabe. Signing/Secrets unverändert.
+- **Nächstes Paket:** Activity-/ViewModel-Callsites gemeinsam integrieren, A → Fußweg → B und Rückwechsel end-to-end testen; anschließend Gradle/Lint/API-35 und echte Push-/Release-Workflow-Jobs für denselben SHA prüfen.
+
+---
+
 ## Entwicklungsabgleich – 29.11.2026, 01:21 MEZ
 
 - **Repo-Abgleich:** README, Implementierungs-Roadmap, Projektstatus, ADR, GPS-Vertrag, Android-Workflow, Issues #21–#25 und PRs #26/#27 gelesen. Andere vollständige Main-/Schedule-Chats sind nicht direkt verfügbar; keine neuen Inhalte daraus angenommen.
