@@ -31,3 +31,9 @@ This checkpoint does not claim any new test execution or green CI. Complete Main
 - Direct source review: `MainActivity.kt` still calls `session.confirmBoarding(chosen, firstVehicleIndex)` and reads `session.isBoardingConfirmed(chosen, firstVehicleIndex)`; it does not yet invoke `activateNavigationLeg` or `confirmActiveBoarding`. Do not claim #22 resolved.
 - Required next regression: legacy invalid index and walking leg must leave confirmation unchanged; valid transit leg should still work. Then migrate Activity call sites to validated active leg, test Bus A -> walk -> Bus B and stale callbacks.
 - No local JVM/Android tests or API-35 instrumentation executed in this run. Push-CI must be independently verified for exact HEAD; no APK approval.
+
+## 2026-11-29 13:24 CET – legacy status-reader validation
+
+- Commit `2b239e9` adds bounds and walking-leg checks to `NavigationSessionViewModel.isBoardingConfirmed`, mirroring the legacy writer's `24e231c` rejection. This is a defensive, small production change, **not** active-leg integration.
+- Still open: `MainActivity` uses the first transit leg and legacy boarding API; neither explicit `activateNavigationLeg` nor `confirmActiveBoarding` is wired. Next code slice must migrate these call sites and add A → walking → B regression tests.
+- Verification: no JVM, API-35, lint or device tests executed in this automation environment. The commit-to-workflow lookup only returns PR-triggered runs, so an empty result cannot establish Push-CI status. Do not approve APK installation or close #22.
