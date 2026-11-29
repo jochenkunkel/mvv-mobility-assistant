@@ -135,6 +135,30 @@ class NavigationSessionViewModel(
         newSearchOffered = false
     }
 
+    /**
+     * Validated active-leg boarding entry point for the staged #22 migration.
+     * The caller must activate the selected journey/leg first. Never infer a
+     * boarding event from the next displayed step or from a GPS location.
+     * Returns false without changing either state for walking/unknown legs.
+     */
+    fun confirmActiveBoarding(
+        journey: JourneyOption,
+        journeyKey: String,
+        stepIndex: Int
+    ): Boolean {
+        if (journeyKey.isBlank() ||
+            activeLegState.journeyKey != journeyKey ||
+            activeLegState.activeLegIndex != stepIndex ||
+            stepIndex !in journey.steps.indices ||
+            journey.steps[stepIndex].walking
+        ) return false
+        activeLegState = activeLegState.confirmBoarding(stepIndex, isTransit = true)
+        confirmedBoarding = journey to stepIndex
+        return true
+    }
+
+    // Legacy entry point: migrate its callers only after journey identity and
+    // active-leg transitions are wired in MainActivity.
     fun confirmBoarding(journey: JourneyOption, stepIndex: Int) {
         confirmedBoarding = journey to stepIndex
     }
