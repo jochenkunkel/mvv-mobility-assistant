@@ -165,4 +165,13 @@ class ActiveLegStateTest {
         assertEquals(1, second.confirmedLegIndex)
     }
 
+    @Test fun blankJourneyKeysCannotActivateTransitGuard() {
+        for (key in listOf("", "   ", "\t")) {
+            val state = ActiveLegState().selectJourney(key).activateLeg(0, 1)
+                .confirmBoarding(0, true)
+            assertNull(state.journeyKey)
+            assertNull(state.activeLegIndex)
+            assertFalse(state.guardEnabled(true, state.generation))
+        }
+    }
 }
