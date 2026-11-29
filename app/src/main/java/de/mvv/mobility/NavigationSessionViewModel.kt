@@ -177,7 +177,8 @@ class NavigationSessionViewModel(
     }
 
     fun isBoardingConfirmed(journey: JourneyOption, stepIndex: Int): Boolean =
-        confirmedBoarding?.let { it.first == journey && it.second == stepIndex } == true
+        stepIndex in journey.steps.indices && !journey.steps[stepIndex].walking &&
+            confirmedBoarding?.let { it.first == journey && it.second == stepIndex } == true
 
     fun resolveRideGpsStatus(
         journey: JourneyOption?,
