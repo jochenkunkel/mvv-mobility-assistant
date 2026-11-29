@@ -37,3 +37,9 @@ This checkpoint does not claim any new test execution or green CI. Complete Main
 - Commit `2b239e9` adds bounds and walking-leg checks to `NavigationSessionViewModel.isBoardingConfirmed`, mirroring the legacy writer's `24e231c` rejection. This is a defensive, small production change, **not** active-leg integration.
 - Still open: `MainActivity` uses the first transit leg and legacy boarding API; neither explicit `activateNavigationLeg` nor `confirmActiveBoarding` is wired. Next code slice must migrate these call sites and add A → walking → B regression tests.
 - Verification: no JVM, API-35, lint or device tests executed in this automation environment. The commit-to-workflow lookup only returns PR-triggered runs, so an empty result cannot establish Push-CI status. Do not approve APK installation or close #22.
+
+## 2026-11-29 14:20 CET – blank journey-key hardening
+
+- `ActiveLegState.selectJourney` now treats blank/whitespace-only keys as no journey (`bf9eb07`), so no active transit leg or boarding guard can be established with an empty identity. This matches the already existing `confirmActiveBoarding` blank-key rejection. Regression test added (`08739c4`) for empty, spaces and tab keys.
+- Remaining P0 #22: `MainActivity` still uses first-transit-leg legacy confirmation; explicit stable selected-journey identity, active-leg transitions and synchronized GPS status remain to implement. Do not mark the issue fixed.
+- Test code committed but not executed here. Combined commit status is not equivalent to full GitHub Actions run conclusion; API-35, lint and S25 checks outstanding. No APK approval.
