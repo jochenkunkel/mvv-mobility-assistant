@@ -132,4 +132,17 @@ class ActiveLegStateTest {
         assertTrue(restored.confirmBoarding(1, true).guardEnabled(true, restored.generation))
     }
 
+    @Test fun cancellingBoardingRejectsStaleCallbacksAndRequiresFreshConfirmation() {
+        val boarded = ActiveLegState().selectJourney("a").activateLeg(1, 3)
+            .confirmBoarding(1, true)
+        val cancelled = boarded.clearBoardingConfirmation()
+        assertNull(cancelled.confirmedLegIndex)
+        assertFalse(cancelled.guardEnabled(true, boarded.generation))
+        assertFalse(cancelled.guardEnabled(true, cancelled.generation))
+        assertEquals(cancelled, cancelled.clearBoardingConfirmation())
+        val reboarded = cancelled.confirmBoarding(1, true)
+        assertTrue(reboarded.guardEnabled(true, reboarded.generation))
+        assertFalse(reboarded.guardEnabled(true, boarded.generation))
+    }
+
 }
