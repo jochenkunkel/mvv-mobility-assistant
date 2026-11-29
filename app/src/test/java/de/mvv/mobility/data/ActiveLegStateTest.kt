@@ -145,4 +145,24 @@ class ActiveLegStateTest {
         assertFalse(reboarded.guardEnabled(true, boarded.generation))
     }
 
+    @Test fun cancellingUnconfirmedLegDoesNotInvalidateCurrentGpsGeneration() {
+        val selected = ActiveLegState().selectJourney("a").activateLeg(1, 3)
+        val cancelled = selected.clearBoardingConfirmation()
+        assertEquals(selected, cancelled)
+        assertEquals(selected.generation, cancelled.generation)
+        assertFalse(cancelled.guardEnabled(true, cancelled.generation))
+        val boarded = cancelled.confirmBoarding(1, true)
+        assertTrue(boarded.guardEnabled(true, selected.generation))
+    }
+
+    @Test fun switchingJourneyWithSameLegIndexRejectsOldCallback() {
+        val first = ActiveLegState().selectJourney("a").activateLeg(1, 3)
+            .confirmBoarding(1, true)
+        val second = first.selectJourney("b").activateLeg(1, 3)
+            .confirmBoarding(1, true)
+        assertFalse(second.guardEnabled(true, first.generation))
+        assertTrue(second.guardEnabled(true, second.generation))
+        assertEquals(1, second.confirmedLegIndex)
+    }
+
 }
