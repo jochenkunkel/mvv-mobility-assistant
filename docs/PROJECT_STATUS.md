@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 29.11.2026, 16:18 MEZ
+
+- **Live-Stand:** main `796853e958c3ebc10fa44b697511da9631765936` vor diesem Eintrag. README, Roadmap, ADR, AGENTS, #22-Checkliste, aktuelle Quelltexte, offene Issues #21–#25, PRs #26/#27 und letzte Commits geprüft. Die vollständigen Chats Main/Schedule sind nicht direkt lesbar; keine unbekannten Anforderungen behauptet.
+- **Verifizierte Callsite-Lücke (#22):** `app/src/main/java/de/mvv/mobility/MainActivity.kt` (Blob `6a8767e`) hat weiterhin keinen Aufruf von `activateNavigationLeg` oder `confirmActiveBoarding`; `firstVehicleIndex` wählt die erste statt der aktiv bestätigten ÖPNV-Etappe. `NavigationSessionViewModel.kt` (Blob `d64b3f1`) besitzt die validierte Funktion, aber der Legacy-Writer `confirmBoarding` setzt nur das alte Pair. Damit ist der reale Umstieg Bus A → Fußweg → Bus B weiterhin nicht zuverlässig an den GPS-Guard gebunden. **Nicht** durch Austausch gegen `displayConnection.stepIndex` kaschieren: das ist gegebenenfalls die nächste, nicht die aktive Etappe.
+- **Konkreter Implementierungsauftrag:** (1) stabile Journey-ID und explizite aktive Etappe beim Start/Umstieg im Activity-State festlegen; (2) manuelles Boarding auf `confirmActiveBoarding` umstellen und `false` in der UI behandeln; (3) Dashboard, `journeyGpsStatus` und GPS-Sprungfilter ausschließlich an denselben aktiven Zustand binden; (4) Callback-Generation am Anfragezeitpunkt erfassen und beim Empfang prüfen; (5) JVM/Compose-Regression Bus A → Fußweg → Bus B, Journey-Wechsel, Rotation und verspätete Callbacks; danach vollständige CI/API-35 und S25-Abnahme.
+- **Durchführung/Beleg:** Nur Quellcode-/Planabgleich und diese Statuspflege; **kein Produktivcode geändert, keine Tests ausgeführt**. Commit-Status/Push-Actions nicht als grün nachgewiesen; keine APK-Installationsfreigabe. Signing/Secrets unverändert. PR #27 nicht ohne Integrations- und CI-Nachweise mergen.
+
+---
+
 ## Entwicklungsabgleich – 29.11.2026, 10:25 MEZ
 
 - **Quellen:** README, Implementierungs-Roadmap, PROJECT_STATUS, DECISIONS, AGENTS, GPS-Integrationsaudit, ViewModel/ActiveLegState, letzte Commits, Issues #21–#25 und PRs #26/#27 abgeglichen. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; Issue-Texte bleiben die überprüfbare Anforderungsquelle.
