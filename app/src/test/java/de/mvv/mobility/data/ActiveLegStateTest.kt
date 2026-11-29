@@ -105,4 +105,31 @@ class ActiveLegStateTest {
         assertTrue(boardedAgain.guardEnabled(true, boardedAgain.generation))
     }
 
+    @Test fun revisitingEarlierBusAfterTransferRequiresFreshBoarding() {
+        val firstBus = ActiveLegState().selectJourney("a").activateLeg(0, 3)
+            .confirmBoarding(0, true)
+        val walking = firstBus.activateLeg(1, 3)
+        val secondBus = walking.activateLeg(2, 3).confirmBoarding(2, true)
+        val backToFirstBus = secondBus.activateLeg(0, 3)
+        assertNull(backToFirstBus.confirmedLegIndex)
+        assertFalse(backToFirstBus.guardEnabled(true, backToFirstBus.generation))
+        assertFalse(backToFirstBus.guardEnabled(true, firstBus.generation))
+        assertFalse(backToFirstBus.guardEnabled(true, secondBus.generation))
+        val reboarded = backToFirstBus.confirmBoarding(0, true)
+        assertTrue(reboarded.guardEnabled(true, reboarded.generation))
+        assertFalse(reboarded.guardEnabled(true, firstBus.generation))
+    }
+
+    @Test fun invalidatingActiveLegRevokesConfirmationEvenWhenSameIndexIsRestored() {
+        val confirmed = ActiveLegState().selectJourney("a").activateLeg(1, 2)
+            .confirmBoarding(1, true)
+        val invalidated = confirmed.activateLeg(1, 1)
+        assertNull(invalidated.activeLegIndex)
+        assertNull(invalidated.confirmedLegIndex)
+        val restored = invalidated.activateLeg(1, 2)
+        assertFalse(restored.guardEnabled(true, restored.generation))
+        assertFalse(restored.guardEnabled(true, confirmed.generation))
+        assertTrue(restored.confirmBoarding(1, true).guardEnabled(true, restored.generation))
+    }
+
 }
