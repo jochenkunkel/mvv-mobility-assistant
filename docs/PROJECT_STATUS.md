@@ -1189,3 +1189,11 @@ Keine erfundenen CI-Ergebnisse oder pauschale „fertig“-Meldung.
 - **Arbeitspaket:** `bd47a8c` ergänzt `test_failed_hierarchy_read_never_taps` in `scripts/test-emulator-navigation.py`. Der Test simuliert einen fehlgeschlagenen `adb exec-out cat` nach erfolgreichem UI-Dump und fordert, dass niemals `adb shell input tap` ausgeführt wird. Testdatei nach Commit erneut gelesen; keine Änderung an Produktivcode, Signing oder Secrets.
 - **Tests/CI:** Python-Test und Android-Build in diesem Lauf **nicht ausgeführt**. `fetch_commit_workflow_runs(bd47a8c)` ergab `[]`, aber dieser Connector berücksichtigt nur PR-getriggerte Läufe; kein Nachweis zum Push-Build. Keine APK-Installationsfreigabe.
 - **Nächste Priorität:** `python3 -u scripts/test-emulator-navigation.py` auf dem exakten HEAD ausführen und aktuelle Push-Preflight-Logs auswerten; danach funktionale Activity-Recreation- (#13) und GPS-Track-Regressionen (#14) statt weiterer ausschließlich UI-Helfertests priorisieren.
+
+## 2026-11-29 05:22 CET – Boarding cancellation safety slice
+
+- Reviewed README, roadmap, ADR, active-leg contract, recent commits, open issues #21–#25 and PRs #26/#27. Other project chats are not directly readable in full; GitHub issues remain the grounded requirements.
+- Commits `70e77f5`, `4e34c1e`, `49d27e3`: `ActiveLegState.clearBoardingConfirmation()` now revokes the exact-leg confirmation and advances callback generation; `NavigationSessionViewModel.clearBoardingConfirmation()` synchronizes the new state and clears ride GPS hysteresis; deterministic test covers stale callbacks, idempotent clearing and reboarding.
+- **Not a completion of #22:** `confirmBoarding()` still updates the legacy pair only; `MainActivity` and ride GPS consumers have not been switched to the validated active-leg state. Avoid claiming full integration.
+- **Verification:** Code and test committed, **not executed** in this run. No current-HEAD green CI or API-35 emulator evidence; no APK install/release approval. Signing/secrets unchanged.
+- **Next:** Derive transit eligibility from selected `JourneyOption.steps`, unify confirmation ownership without inferring the active step, wire explicit activity leg transitions and GPS guard, run JVM + API-35 tests and inspect push Actions run/job conclusions.
