@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 29.11.2026, 01:21 MEZ
+
+- **Repo-Abgleich:** README, Implementierungs-Roadmap, Projektstatus, ADR, GPS-Vertrag, Android-Workflow, Issues #21–#25 und PRs #26/#27 gelesen. Andere vollständige Main-/Schedule-Chats sind nicht direkt verfügbar; keine neuen Inhalte daraus angenommen.
+- **Kleines Testpaket:** `ActiveLegStateTest.kt` prüft jetzt zusätzlich Reset und erneute Auswahl derselben Journey/Etappe: alte GPS-Callback-Generation bleibt auch nach erneutem Boarding gesperrt; nur die neue Generation darf den Transit-Guard aktivieren. Commit `7da0fab`. Keine Produktivlogik verändert.
+- **P0 #22:** ViewModel besitzt `activeLegState`, aber `confirmBoarding(journey, stepIndex)` aktualisiert weiterhin nur die ältere `confirmedBoarding`-Variable. `MainActivity` ist noch nicht nachweislich an `activateNavigationLeg` angebunden. Ein isolierter Austausch der Guard-Logik wäre daher gefährlich: erst den aktiven Leg explizit und validiert auswählen, danach beide Boarding-Pfade vereinheitlichen und Guard/Dashboard/Status gemeinsam anbinden.
+- **Test-/Freigabegrenze:** Neue Regression per GitHub-Datei-API committed, nicht lokal ausgeführt. GitHub-Commitstatus/PR-Run-Endpunkte reichen nicht zur Bestätigung eines Push-Workflows. Kein neuer grüner Build, keine API-35-/S25-Abnahme, keine APK-Freigabe. Signing/Secrets unverändert.
+- **Nächstes Arbeitspaket:** `MainActivity`-Callsites und explizite Umstiegsaktion mit Journey-Identität implementieren, anschließend Boarding-Validierung und Callback-Generation an die GPS-Grenze binden; End-to-End-Test Bus A → Fußweg → Bus B und vollständige CI.
+
+---
+
 ## Entwicklungsabgleich – 29.11.2026, 00:20 MEZ
 
 - **Code/Testpaket:** Zwei zusätzliche JVM-Regressionen in `ActiveLegStateTest.kt` für negative/leere Etappenzahlen, Grenzindex, Verwerfen früherer Bestätigungen sowie falschen Boarding-Index und Walking-Typ. Commit `24825be`. Keine Produktivlogik verändert.
