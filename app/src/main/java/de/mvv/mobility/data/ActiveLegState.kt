@@ -12,8 +12,8 @@ data class ActiveLegState(
     val confirmedLegIndex: Int? = null
 ) {
     fun selectJourney(key: String?): ActiveLegState =
-        if (key == journeyKey) this else ActiveLegState(
-            journeyKey = key,
+        if (key?.isNotBlank() == true && key == journeyKey) this else if (key.isNullOrBlank() && journeyKey == null) this else ActiveLegState(
+            journeyKey = key?.takeIf { it.isNotBlank() },
             generation = generation + 1
         )
 
