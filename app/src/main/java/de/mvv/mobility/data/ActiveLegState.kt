@@ -31,6 +31,13 @@ data class ActiveLegState(
             copy(confirmedLegIndex = index)
         else this
 
+    /** Explicit cancellation must also invalidate any pending ride GPS callbacks. */
+    fun clearBoardingConfirmation(): ActiveLegState =
+        if (confirmedLegIndex == null) this else copy(
+            confirmedLegIndex = null,
+            generation = generation + 1
+        )
+
     fun guardEnabled(isTransit: Boolean, callbackGeneration: Long): Boolean =
         journeyKey != null && isTransit && activeLegIndex != null &&
             confirmedLegIndex == activeLegIndex && callbackGeneration == generation
