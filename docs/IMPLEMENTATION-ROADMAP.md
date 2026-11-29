@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 29.11.2026, 04:23 MEZ
+
+- **Quellen:** README, Roadmap, PROJECT_STATUS, GPS-ACTIVE-LEG-CONTRACT, NavigationSessionViewModel, ActiveLegState, Android-CI, letzte Commits, fünf offene Issues und zwei offene PRs geprüft. Vollständige Main-/Schedule-Chats sind hier nicht direkt abrufbar; keine neuen Chat-Anforderungen behauptet.
+- **Präziser P0-Befund (#22):** `activateNavigationLeg(journeyKey,index,legCount)` setzt bei Wechsel `confirmedBoarding` und GPS-Hysterese zurück, aber `confirmBoarding(journey,stepIndex)` schreibt ausschließlich `confirmedBoarding`; `activeLegState.confirmBoarding(...)` wird nicht aufgerufen. `isBoardingConfirmed` prüft ebenfalls nur den alten Pair-Zustand. Damit sind expliziter Etappenzustand und tatsächlich verwendete Boarding-Bestätigung noch nicht gekoppelt. Eine bloße Umstellung des GPS-Guards auf `activeLegState.guardEnabled` würde bestätigte Fahrten fälschlich unbestätigt lassen.
+- **Konkretes nächstes Codepaket:** Zuerst alle Activity-Aufrufer von `confirmBoarding`, `isBoardingConfirmed`, `resolveRideGpsStatus` und die Journey-Auswahl gemeinsam inspizieren. Eine stabile Journey-Identität definieren; nur eine validierte aktive Transit-Etappe bestätigen, `isTransit` aus `journey.steps[index].walking` ableiten, und alten Pair-Zustand erst nach abgesicherter Migration entfernen. Den GPS-Callback-Generationswert am asynchronen Übergang erfassen und beim Ergebnis vergleichen. A → Fußweg → B sowie Rotation testen.
+- **CI-Grenze:** Letzter dokumentierter Push-Fast-CI-Beleg: [Run #715](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/46210874389) für `4fb07a4` (Preflight/Build/Unit/Lint erfolgreich, Emulator/Live-Probes/Release übersprungen). `71ba06c` und dieser Dokumentationsstand sind nicht separat durch CI belegt; keine Tests in diesem Durchgang ausgeführt. Keine APK-Installationsfreigabe, Signing/Secrets unverändert.
+
+---
+
 ## Entwicklungsabgleich – 29.11.2026, 02:21 MEZ
 
 - **Repo:** README, Roadmap, GPS-Vertrag, ADR, ActiveLegState, Tests, Android-Workflow, Commits, fünf offene Issues und zwei offene PRs geprüft. Zentraler Statuspfad ist docs/PROJECT_STATUS.md. Main-/Schedule-Chats nicht vollständig direkt lesbar; keine unbekannten Inhalte angenommen.
