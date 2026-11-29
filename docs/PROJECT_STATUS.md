@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 29.11.2026, 10:25 MEZ
+
+- **Quellen:** README, Implementierungs-Roadmap, PROJECT_STATUS, DECISIONS, AGENTS, GPS-Integrationsaudit, ViewModel/ActiveLegState, letzte Commits, Issues #21–#25 und PRs #26/#27 abgeglichen. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; Issue-Texte bleiben die überprüfbare Anforderungsquelle.
+- **Codepaket #22:** Commit `b7cbcdd` ergänzt `NavigationSessionViewModel.confirmActiveBoarding(journey, journeyKey, stepIndex): Boolean`. Die neue Methode akzeptiert nur eine zuvor explizit aktivierte Etappe mit passendem Journey-Key und Index und validiert, dass sie im tatsächlichen Journey-Modell eine ÖPNV-Etappe (kein Fußweg) ist. Nur bei Erfolg aktualisiert sie `ActiveLegState` **und** den Legacy-Pair-Zustand. Bei ungültigem Index/Key oder Fußweg bleibt beides unverändert. Der Legacy-Einstiegspunkt bleibt für bestehende Activity-/UI-Test-Aufrufer bewusst bestehen.
+- **Noch nicht gelöst:** `MainActivity` ruft die neue Methode noch nicht auf; Journey-Key-Erzeugung und explizite Etappenübergänge fehlen. Daher weiterhin getrennte Pfade und **kein** produktiv wirksamer Fix des GPS-Sprungschutzes. Als Nächstes Activity-Callsites auf stabile Journey-Identität und `activateNavigationLeg` umstellen, dann Legacy-Methode entfernen und A → Fußweg → B sowie verzögerte GPS-Callbacks testen.
+- **Prüfstatus:** GitHub-API-Commit erstellt; JVM/Gradle/API-35-Tests in diesem Durchgang **nicht ausgeführt**. Commitbezogene Workflow-Abfrage zeigt nur PR-Runs und ist kein Push-CI-Beleg. Kein grüner Build für `b7cbcdd` nachgewiesen; keine APK-/S25-Freigabe. Signing/Secrets unverändert.
+
+---
+
 ## Entwicklungsabgleich – 28.11.2026, 09:17 MEZ
 
 - **Live-Repository:** main `a573d7b83ba5d8d016ea0df9f1cc87a9f09618e8`; README, Roadmap, ADR, CI-Workflow, Issues #21–#25, PR #26/#27 und letzte fünf Commits abgeglichen. Die anderen vollständigen Projekt-Chats Main/Schedule sind nicht direkt lesbar; die Anforderungen in den Issues bleiben die verlässliche Quelle.
