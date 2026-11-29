@@ -141,6 +141,12 @@ class NavigationSessionViewModel(
 
     fun clearBoardingConfirmation() {
         confirmedBoarding = null
+        val next = activeLegState.clearBoardingConfirmation()
+        if (next.generation != activeLegState.generation) {
+            previousRideGpsMode = null
+            gpsStatusJourney = null
+        }
+        activeLegState = next
     }
 
     fun isBoardingConfirmed(journey: JourneyOption, stepIndex: Int): Boolean =
