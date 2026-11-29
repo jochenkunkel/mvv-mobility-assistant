@@ -293,3 +293,16 @@ Stand: 15.11.2026. **Ausführungsplan** zum verbindlichen Anforderungskatalog [C
 | Dokumentationsqualität | Zentraler Status und Audit vorhanden | Veraltete Momentaufnahmen weiter eindeutig kennzeichnen und Phasen mit überprüfbaren Nachweisen aktualisieren (Issue #10) |
 
 **Nächste priorisierte Schritte (Abgleich 16.11.2026, 23:19 MEZ):** (1) Tatsächlichen Actions-Push-Lauf auf aktuellem `main` einschließlich Preflight-Guard, Commit-SHA und Run-ID prüfen; die commitbezogene Workflow-Abfrage liefert nur PR-bezogene Läufe und kann einen Push-Erfolg nicht bestätigen. (2) Concurrency-Isolation mit überlappenden Release-/Push-Läufen praktisch validieren. (3) Deterministische GPS-Lücken-/Reroute-/Track-Erhalt-Regressionstests ergänzen. (4) Reale MVV-Einstiegskoordinaten und Bussteigzuordnung prüfen, anschließend S25-Geräteabnahme. **Keine APK-Freigabe ohne vollständige Nachweise.**
+
+
+## 2026-11-29 09:19 CET – GPS boarding integration gate (#22)
+
+**Verified against `main` HEAD `f70201f`:** `NavigationSessionViewModel.confirmBoarding(journey, stepIndex)` still sets only the legacy `confirmedBoarding` pair; `activeLegState` is not confirmed. `isBoardingConfirmed` likewise reads only the legacy pair. `activateNavigationLeg` exists but callers must explicitly select the current leg. The 08:25 commit added two tests for cancellation and journey replacement; those tests do not establish end-to-end integration. Do not migrate the GPS guard to `activeLegState.guardEnabled` before this mismatch is resolved.
+
+**Next bounded implementation sequence:**
+1. Define a stable selected-journey identity and validate `stepIndex` against `JourneyOption.steps`; derive transit eligibility from `!step.walking` (never trust a UI-supplied boolean). Preserve the existing Compose fixture that calls `confirmBoarding(journey, 0)` or migrate it deliberately.
+2. Add a validated ViewModel boarding transition and test rejection of walking, out-of-range and wrong-journey confirmation. Keep legacy readers synchronized during migration; never allow confirmation for one journey to carry over to another with an equal index.
+3. Wire deliberate leg activation in `MainActivity` before changing GPS guard, ride status or dashboard; test Bus A → walk → Bus B before and after B boarding, stale callbacks, journey change and rotation.
+4. Execute JVM tests, lint, API-35 instrumentation and inspect the exact HEAD's Push CI and device evidence before any APK approval.
+
+**Verification boundary:** The commit-workflow lookup for `f70201f` returned no PR-triggered runs, which says nothing about Push CI. Independently fetched Actions run [715](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/46210874389) has successful preflight and build-and-test jobs but skipped emulator, live-probe and release-acceptance jobs; it applies to older `4fb07a4`, not current HEAD. No tests were executed in this review. Open issues #21–#25 and PRs #26/#27 remain the relevant GitHub work queue. Main/Schedule full chat transcripts were not available; no undocumented requirements inferred. Signing/secrets unchanged; no APK install authorization.
