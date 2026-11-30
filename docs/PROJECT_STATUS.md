@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 30.11.2026, 08:21 MEZ
+
+- **Quellen:** Live-README, Roadmap, DECISIONS, AGENTS, PROJECT_STATUS, Android-Workflow, Issues #21–#25/#28, PRs #26/#27 und letzte Commits geprüft. Vollständige Main-/Schedule-Chats nicht direkt abrufbar.
+- **Testpaket #28:** Zwei JVM-Regressionen für ausschließlich fehlende/ungültige Genauigkeiten (Frische und Provider-Tie-Break) sowie gültige 0-m-Genauigkeit und unveränderte Eingabereihenfolge hinzugefügt; Commit `d35e3b6`. Tests **nicht ausgeführt**, keine Provider-Anbindung.
+- **CI-Grenze:** Für Ausgangs-HEAD `f36e8d6` waren Combined-Statuschecks und PR-getriggerte Workflow-Runs leer; das sagt nichts Verlässliches über Push-CI aus. Neuer HEAD ist separat zu prüfen. Keine API-35-/S25-Abnahme, keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+- **P0 bleibt #22:** Activity-Integration der expliziten aktiven Etappe und Journey-Identität, Boarding/GPS/Dashboard vereinheitlichen; Bus A → Fußweg → Bus B, verspätete Callbacks und Rotation testen. Vor Produktivänderungen die vollständigen Call-Sites und CI-Gates prüfen.
+
+---
+
 ## Entwicklungsabgleich – 30.11.2026, 07:20 MEZ
 
 - **Quellen:** Live-README, Roadmap, DECISIONS, AGENTS, PROJECT_STATUS, Android-Workflow, Issues #21–#25/#28, PRs #26/#27 und letzte Commits geprüft. Vollständige Chats Main/Schedule nicht direkt abrufbar.
