@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 30.11.2026, 04:25 MEZ
+
+- **Live-Abgleich:** README, Implementierungs-Roadmap, DECISIONS, AGENTS, PROJECT_STATUS, offene Issues #21–#25/#28, PRs #26/#27 und letzte Commits geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Anforderungen behauptet.
+- **Konkreter Fix #28:** Der reine `LocationCandidateSelector.choose()` addierte bislang die 2-s-Toleranz direkt auf `ageMillis`. Bei `Long.MAX_VALUE` überläuft diese Addition und kann einen extrem alten, präzisen Fix gegenüber einem frischen Fix bevorzugen. Altersvergleich auf sichere Differenz nichtnegativer Werte umgestellt (Commit `a0e67fe`). Zwei JVM-Regressionen für `Long.MAX_VALUE` in beiden Argumentreihenfolgen und exakte Toleranzgrenze ergänzt (Commit `f9220dc`). Der Selektor ist weiterhin **nicht** an Android-Provider angebunden.
+- **Verifikation:** GitHub-Datei-API bestätigt die Commits; JVM-/Gradle-/API-35-Tests **nicht ausgeführt**. Commit-Statuschecks und PR-getriggerte Workflow-Abfrage sind kein Beleg eines grünen Push-Builds. Kein S25-Test, keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+- **Priorität:** #22 Activity-Integration für explizite aktive ÖPNV-Etappe, Boarding, GPS-Guard und generationgebundene Callbacks; danach Provider-Koordination aus #28 mit Timeout/Abbruch. Vor Freigabe Gradle, Lint, Emulator/API-35 und echte Push-Actions-Gates prüfen.
+
+---
+
 ## Entwicklungsabgleich – 30.11.2026, 03:21 MEZ
 
 - **Quellen:** Live-README, Roadmap, DECISIONS, AGENTS, Android-CI, sechs offene Issues (#21–#25, #28), zwei PRs (#26/#27), letzte Commits und Standortcode geprüft. Main-/Schedule-Chats sind nicht vollständig direkt lesbar; keine unbekannten Anforderungen behauptet.
