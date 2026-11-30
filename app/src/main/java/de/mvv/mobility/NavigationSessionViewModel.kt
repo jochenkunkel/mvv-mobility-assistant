@@ -123,6 +123,14 @@ class NavigationSessionViewModel(
 
     /** A deliberate leg transition invalidates prior boarding and GPS hysteresis. */
     private fun activateNavigationLeg(journey: JourneyOption, index: Int?, legCount: Int) {
+        // A new selected object may have the same display/toString key as the
+        // previous journey. Never carry boarding or pending GPS generations over.
+        if (activatedJourney != null && activatedJourney !== journey) {
+            activeLegState = activeLegState.reset()
+            confirmedBoarding = null
+            previousRideGpsMode = null
+            gpsStatusJourney = null
+        }
         val key = journey.toString()
         activateNavigationLeg(key, index, legCount)
         activatedJourney = journey
