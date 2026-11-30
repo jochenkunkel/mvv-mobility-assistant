@@ -41,6 +41,8 @@ class BoardingLegacyTransitionTest {
                 assertFalse(session.activeLegState.guardEnabled(isTransit = true, callbackGeneration = session.activeLegState.generation))
                 assertNull(session.confirmedBoarding)
                 assertTrue(session.activeLegState.generation.toLong() != staleGeneration)
+                // A late location callback captured before the transition must never re-enable the guard.
+                assertFalse(session.activeLegState.guardEnabled(isTransit = true, callbackGeneration = staleGeneration.toInt()))
                 assertFalse(session.confirmActiveBoarding(journey, journey.toString(), transitIndex))
             }
             scenario.recreate()
@@ -50,6 +52,7 @@ class BoardingLegacyTransitionTest {
                 assertFalse(after.activeLegState.guardEnabled(isTransit = true, callbackGeneration = after.activeLegState.generation))
                 assertNull(after.confirmedBoarding)
                 assertTrue(after.activeLegState.generation.toLong() != staleGeneration)
+                assertFalse(after.activeLegState.guardEnabled(isTransit = true, callbackGeneration = staleGeneration.toInt()))
             }
         }
     }
