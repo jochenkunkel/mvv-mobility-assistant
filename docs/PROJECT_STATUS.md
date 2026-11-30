@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 30.11.2026, 10:21 MEZ
+
+- **Repo-/Anforderungsabgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, Android-Workflow, Issues #21–#25/#28 und PRs #26/#27 erneut eingesehen. Main-/Schedule-Chats nicht vollständig abrufbar; keine unbekannten Inhalte behauptet. GitHub-Code-Suche kann gegenüber dem Dateistand verzögert sein, daher Tests/Selektor direkt aus main gelesen.
+- **Kleines Testpaket #28:** Zwei zusätzliche JVM-Regressionen für identische Provider-/Zeitstempelwerte mit +0/-0 m Genauigkeit und unterschiedlichen NaN-Rohbitmustern; beide Eingabereihenfolgen müssen denselben Rohkandidaten wählen. Commit `699d7ea`. Produktivcode und Provider-Anbindung unverändert.
+- **Tests/CI-Grenze:** Kein Gradle/Android-SDK im verfügbaren Laufzeitcontainer; GitHub-Clone dort wegen DNS-Auflösung nicht möglich. Tests daher **nicht ausgeführt**. Commit-Statuschecks/PR-Runs sind kein verlässlicher Push-Actions-Beleg; kein grüner Build, keine API-35-/S25-Abnahme, keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+- **P0 #22:** MainActivity muss aktive Journey-Etappe, Boarding, GPS-Guard, Hysterese, Dashboard und Callback-Generation zusammenführen. Erst danach Bus A → Fußweg → Bus B, Rotation und verspätete Callbacks end-to-end testen. #28-Provider-Koordination folgt nach validiertem Vertrag. Nächster Schritt: Tests/CI für den neuen SHA tatsächlich ausführen und Activity-Callsites gemeinsam integrieren.
+
+---
+
 ## Entwicklungsabgleich – 30.11.2026, 09:24 MEZ
 
 - **Quellen:** README, Roadmap, DECISIONS, AGENTS, PROJECT_STATUS, Android-Workflow, Issues #21–#25/#28, PRs #26/#27 und letzte Commits geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Anforderungen angenommen.
