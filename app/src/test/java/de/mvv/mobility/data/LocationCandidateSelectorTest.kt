@@ -131,4 +131,22 @@ class LocationCandidateSelectorTest {
         assertEquals(forward, LocationCandidateSelector.chooseAll(listOf(nan, missing, negative)))
     }
 
+
+    @Test fun multiCandidateSignedZeroTieIsIndependentOfArrivalOrder() {
+        // Both zero accuracies are valid. Raw bits provide a deterministic final tie-break.
+        val positiveZero = fix(100, 0.0f, "gps")
+        val negativeZero = fix(100, -0.0f, "gps")
+        val forward = LocationCandidateSelector.chooseAll(listOf(positiveZero, negativeZero))
+        val backward = LocationCandidateSelector.chooseAll(listOf(negativeZero, positiveZero))
+        assertEquals(forward?.accuracyMeters?.toRawBits(), backward?.accuracyMeters?.toRawBits())
+    }
+
+    @Test fun multiCandidateDifferentNanPayloadsRemainOrderIndependent() {
+        val nanA = fix(100, Float.fromBits(0x7fc00001), "network")
+        val nanB = fix(100, Float.fromBits(0x7fc00002), "network")
+        val forward = LocationCandidateSelector.chooseAll(listOf(nanA, nanB))
+        val backward = LocationCandidateSelector.chooseAll(listOf(nanB, nanA))
+        assertEquals(forward?.accuracyMeters?.toRawBits(), backward?.accuracyMeters?.toRawBits())
+    }
+
 }
