@@ -1299,3 +1299,11 @@ Keine erfundenen CI-Ergebnisse oder pauschale „fertig“-Meldung.
 - **Not a completion of #22:** `confirmBoarding()` still updates the legacy pair only; `MainActivity` and ride GPS consumers have not been switched to the validated active-leg state. Avoid claiming full integration.
 - **Verification:** Code and test committed, **not executed** in this run. No current-HEAD green CI or API-35 emulator evidence; no APK install/release approval. Signing/secrets unchanged.
 - **Next:** Derive transit eligibility from selected `JourneyOption.steps`, unify confirmation ownership without inferring the active step, wire explicit activity leg transitions and GPS guard, run JVM + API-35 tests and inspect push Actions run/job conclusions.
+
+
+## 30.11.2026 16:17 MEZ – Boarding-Abnahmevertrag
+
+- Vorheriger HEAD `f3d5b66`; README, AGENTS, ROADMAP, DECISIONS, Android-Workflow, Issues #21–#25/#28/#29 und PRs #26/#27 abgeglichen. Der Quellcode zeigt weiterhin die Legacy-Boarding-Umgehung in `confirmBoarding()`/`isBoardingConfirmed()`; der neue objektgebundene Pfad ist nicht in MainActivity integriert.
+- `docs/BOARDING-INTEGRATION-ACCEPTANCE-2026-11-30.md` definiert nun konkrete fail-closed-Regressionen, kanonische Journey-Identität, Aktivierungs-/UI-Migration und Verifikationsgates. Commit `0bf308f` (Dokument).
+- Keine Tests ausgeführt; Combined Status und PR-Workflow-Lookup für `f3d5b66` leer, Push-CI daher unbekannt. Keine APK-Freigabe; Signing/Secrets unverändert. Main-/Schedule-Chats nicht vollständig abrufbar.
+- Nächster Schritt: Tests für Fremd-Journey und Legacy-Umgehung vor Code-Migration; danach tatsächliche Android-CI/Emulator-Prüfung.
