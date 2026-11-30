@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 30.11.2026, 07:20 MEZ
+
+- **Quellen:** Live-README, Roadmap, DECISIONS, AGENTS, PROJECT_STATUS, Android-Workflow, Issues #21–#25/#28, PRs #26/#27 und letzte Commits geprüft. Vollständige Chats Main/Schedule nicht direkt abrufbar.
+- **Code #28:** Neuer `LocationCandidateSelector.chooseAll(Collection<Candidate>)` verankert das 2.000-ms-Fenster am frischesten Kandidaten und wählt darin deterministisch nach gültiger Accuracy, Alter und Provider. Damit wird die dokumentierte nichttransitive Reduktion über `choose(a,b)` für Mehrkandidaten vermieden. Bestehende Zweier-API bleibt unverändert. Commit `40dfd34`.
+- **Regressionen:** Vier JVM-Tests für sechs Permutationen A/B/C, Grenzwerte 2.000/2.001 ms und Long.MAX_VALUE, leere Liste/ungültige Accuracy sowie negatives Alter. Commit `2a262c9`. **Tests noch nicht ausgeführt**, keine Android-Provider-Anbindung; Implementierung und Testdaten nur per GitHub-Datei-API geprüft.
+- **CI/Release:** Commitbezogene Actions-Abfrage des vorherigen HEAD `d37fc6c` lieferte keine PR-Runs; Push-Runs werden von dieser Abfrage nicht abgedeckt. Neuer HEAD ist gesondert zu prüfen. Keine API-35-/S25-Abnahme, keine APK-Installationsfreigabe; Signing/Secrets unverändert.
+- **Priorität:** #22 aktive Etappe in MainActivity (Bus A → Fußweg → Bus B, Boarding und Callback-Generation) durchgängig integrieren. Danach `chooseAll` unter kontrolliertem Timeout/Permission-/Lifecycle-Vertrag an die Provider anbinden; vorher JVM- und Android-CI-Gates nachweisen.
+
+---
+
 ## Entwicklungsabgleich – 30.11.2026, 05:20 MEZ
 
 - **Quellen:** README, Implementierungs-Roadmap, DECISIONS, AGENTS, PROJECT_STATUS, Android-Workflow, Issues #21–#25/#28, PRs #26/#27 und letzte Commits geprüft. Vollständige Main-/Schedule-Chats nicht direkt zugänglich.
