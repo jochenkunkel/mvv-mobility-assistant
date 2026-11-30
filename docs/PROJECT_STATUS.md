@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 30.11.2026, 05:20 MEZ
+
+- **Quellen:** README, Implementierungs-Roadmap, DECISIONS, AGENTS, PROJECT_STATUS, Android-Workflow, Issues #21–#25/#28, PRs #26/#27 und letzte Commits geprüft. Vollständige Main-/Schedule-Chats nicht direkt zugänglich.
+- **Testpaket #28:** Zwei zusätzliche JVM-Tests für ungültige Genauigkeiten (negative Meterwerte und beide Unendlichkeitswerte) sowie für die Frischegrenze von 2.001 ms in beiden Argumentreihenfolgen ergänzt; Commit `a588d22`. Der Standortselektor bleibt ohne Android-Provider-Anbindung.
+- **Prüfstatus:** Tests nicht ausgeführt (GitHub-Datei-API, keine lokale GitHub-Netzwerkverbindung); Combined-Commitstatus für vorherigen HEAD `adcf427` leer und PR-Workflow-Abfrage ebenfalls leer. Das beweist keinen grünen Push-Build. Für den neuen SHA ist CI gesondert zu prüfen. Keine APK-/S25-Freigabe; Signing/Secrets unverändert.
+- **Priorität:** #22: explizite aktive ÖPNV-Etappe in MainActivity, gemeinsame Boarding-/GPS-/Dashboard-Zustandsführung, generationgebundene Callbacks und Bus-A→Fußweg→Bus-B-Regression. Danach #28-Provider-Koordination. Keine riskante Activity-Teilumstellung ohne durchgängige Integration.
+
+---
+
 ## Entwicklungsabgleich – 30.11.2026, 04:25 MEZ
 
 - **Live-Abgleich:** README, Implementierungs-Roadmap, DECISIONS, AGENTS, PROJECT_STATUS, offene Issues #21–#25/#28, PRs #26/#27 und letzte Commits geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Anforderungen behauptet.
