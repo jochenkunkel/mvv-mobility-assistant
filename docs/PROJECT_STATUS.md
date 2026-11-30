@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 30.11.2026, 14:15 MEZ
+
+- **Quellen live geprüft:** README, AGENTS, DECISIONS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, Android-CI, letzte sechs Commits, offene Issues #21–#25/#28/#29 und PRs #26/#27. HEAD vor diesem Eintrag `a068535`. Main-/Schedule-Chats sind nicht vollständig direkt lesbar; keine unbekannten Chat-Anforderungen übernommen.
+- **P0-Vertragsfehler #29 bestätigt:** `NavigationSessionViewModel.activateNavigationLeg(journeyKey,index,legCount)` speichert ausschließlich den vom Aufrufer gelieferten String, aber keine `JourneyOption`-Identität. `confirmActiveBoarding(journey,journeyKey,index)` vergleicht den String nur mit dem gespeicherten String; die Journey selbst wird nur auf gültigen Transit-Index geprüft. Damit ist `journeyB,keyA,indexA` bei passendem Index akzeptierbar. Der Fehler ist im Quellcode belegt, nicht auf einem Gerät reproduziert. **Nicht** durch Vergleich von Journey-Listenindex, Anzeigetext oder vom UI gelieferten Keys als Identitätsbeweis kaschieren.
+- **Kleinstes sicheres Implementierungspaket:** API für explizite Aktivierung an das ausgewählte `JourneyOption`-Objekt binden und den vom Session-Owner abgeleiteten kanonischen Journey-Fingerprint/Identitätswert intern speichern; Boarding gegen dieselbe gespeicherte Identität prüfen, bevor `ActiveLegState`, Legacy-Pair oder GPS-Hysterese mutieren. Eindeutigkeit bei gleichen Linien mit unterschiedlichen Abfahrten prüfen; keine automatische Boarding-Bestätigung aus GPS. Tests: fremde Journey mit altem Key und gleichem Step-Index ablehnen (keine Mutation), gültige Journey bestätigen, Fußweg/ungültigen Index ablehnen, Wechsel A→Fußweg→B und Rotation/verspätete Callbacks. Erst danach MainActivity-Callsites atomar umstellen.
+- **CI-Grenze präzisiert:** `get_commit_combined_status(a068535)` liefert `statuses=[]`; `fetch_commit_workflow_runs(a068535)` liefert `workflow_runs=[]`, erfasst laut Tool nur PR-Runs. Workflow `.github/workflows/android.yml` führt bei Push Preflight, Unit, Lint, Debug-Build aus; API-35-Emulator und Live-Probes nur bei Release-Dispatch/Tag. **Kein Push-CI-Beleg für HEAD**, keine Tests in diesem Lauf ausgeführt, keine APK-/S25-Freigabe. Signing/Secrets unverändert.
+- **Nächster Schritt:** #29 mit Identitätsbindung plus Regressionen beheben; vor Integration #22 Push-CI und API-35-Gates mit konkreten Run-IDs nachweisen. PR #27 nicht blind mergen.
+
+---
+
 ## Entwicklungsabgleich – 30.11.2026, 11:24 MEZ
 
 - **Live-Quellen:** main weiterhin `2847fd7` (letzter Commit 09:22 UTC); README, Roadmap, Chat-Handoff, Standortvertrag, Android-CI, #21–#25/#28 und PR #26/#27 abgeglichen. Die vollständigen Main-/Schedule-Chats sind hier nicht direkt lesbar; neue Anforderungen nur aus den verifizierbaren Issues.
