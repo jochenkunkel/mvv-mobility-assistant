@@ -32,4 +32,25 @@ internal object LocationCandidateSelector {
         if (b.ageMillis < a.ageMillis) return b
         return if (a.provider <= b.provider) a else b
     }
+    /**
+     * Order-independent selection for three or more validated fixes.
+     * Anchor the age window to the freshest fix, not to an intermediate winner.
+     * The pairwise choose() API is retained for existing callers.
+     */
+    fun chooseAll(candidates: Collection<Candidate>): Candidate? {
+        if (candidates.isEmpty()) return null
+        require(candidates.all { it.ageMillis >= 0 })
+        val freshestAge = candidates.minOf { it.ageMillis }
+        return candidates.asSequence()
+            .filter { it.ageMillis - freshestAge <= AGE_TOLERANCE_MILLIS }
+            .sortedWith(
+                compareBy<Candidate> {
+                    it.accuracyMeters?.takeIf { value -> value.isFinite() && value >= 0f }
+                        ?: Float.POSITIVE_INFINITY
+                }.thenBy { it.ageMillis }
+                    .thenBy { it.provider }
+            )
+            .first()
+    }
+
 }
