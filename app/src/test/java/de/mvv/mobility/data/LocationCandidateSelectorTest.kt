@@ -34,6 +34,20 @@ class LocationCandidateSelectorTest {
         assertEquals(gps, LocationCandidateSelector.choose(network, gps))
     }
 
+    @Test fun ageComparisonDoesNotOverflowAtLongMaximum() {
+        val ancient = fix(Long.MAX_VALUE, 1f, "gps")
+        val fresh = fix(0, 100f, "network")
+        assertEquals(fresh, LocationCandidateSelector.choose(ancient, fresh))
+        assertEquals(fresh, LocationCandidateSelector.choose(fresh, ancient))
+    }
+
+    @Test fun exactToleranceBoundaryStillPrefersMeasuredAccuracy() {
+        val olderAccurate = fix(2_000, 1f, "gps")
+        val fresherImprecise = fix(0, 100f, "network")
+        assertEquals(olderAccurate, LocationCandidateSelector.choose(olderAccurate, fresherImprecise))
+        assertEquals(olderAccurate, LocationCandidateSelector.choose(fresherImprecise, olderAccurate))
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun negativeAgeRejected() {
         LocationCandidateSelector.choose(fix(-1, 5f, "gps"), fix(0, 5f, "network"))
