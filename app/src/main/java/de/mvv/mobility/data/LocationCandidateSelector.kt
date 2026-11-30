@@ -17,8 +17,9 @@ internal object LocationCandidateSelector {
 
     fun choose(a: Candidate, b: Candidate): Candidate {
         require(a.ageMillis >= 0 && b.ageMillis >= 0)
-        if (a.ageMillis + AGE_TOLERANCE_MILLIS < b.ageMillis) return a
-        if (b.ageMillis + AGE_TOLERANCE_MILLIS < a.ageMillis) return b
+        // Compare non-negative ages by subtraction: adding tolerance could overflow Long.MAX_VALUE.
+        if (a.ageMillis < b.ageMillis && b.ageMillis - a.ageMillis > AGE_TOLERANCE_MILLIS) return a
+        if (b.ageMillis < a.ageMillis && a.ageMillis - b.ageMillis > AGE_TOLERANCE_MILLIS) return b
 
         fun accuracy(c: Candidate): Float =
             c.accuracyMeters?.takeIf { it.isFinite() && it >= 0f } ?: Float.POSITIVE_INFINITY
