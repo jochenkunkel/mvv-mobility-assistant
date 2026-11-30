@@ -1,0 +1,34 @@
+package de.mvv.mobility.data
+
+/**
+ * Pure policy for comparing already validated, fresh location candidates.
+ * Provider coordination, permissions and lifecycle cancellation are separate.
+ * Age values must come from the same monotonic time basis.
+ */
+internal object LocationCandidateSelector {
+    data class Candidate(
+        val ageMillis: Long,
+        val accuracyMeters: Float?,
+        val provider: String
+    )
+
+    /** Do not sacrifice more than two seconds of freshness for precision. */
+    const val AGE_TOLERANCE_MILLIS = 2_000L
+
+    fun choose(a: Candidate, b: Candidate): Candidate {
+        require(a.ageMillis >= 0 && b.ageMillis >= 0)
+        if (a.ageMillis + AGE_TOLERANCE_MILLIS < b.ageMillis) return a
+        if (b.ageMillis + AGE_TOLERANCE_MILLIS < a.ageMillis) return b
+
+        fun accuracy(c: Candidate): Float =
+            c.accuracyMeters?.takeIf { it.isFinite() && it >= 0f } ?: Float.POSITIVE_INFINITY
+
+        val aa = accuracy(a)
+        val ba = accuracy(b)
+        if (aa < ba) return a
+        if (ba < aa) return b
+        if (a.ageMillis < b.ageMillis) return a
+        if (b.ageMillis < a.ageMillis) return b
+        return if (a.provider <= b.provider) a else b
+    }
+}
