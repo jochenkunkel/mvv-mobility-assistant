@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 30.11.2026, 18:23 MEZ
+
+- **Live-Abgleich:** README, AGENTS, DECISIONS, Roadmap, PROJECT_STATUS, Android-Workflow, ViewModel, Issues #21–#25/#28/#29, PRs #26/#27 und Commit-Suche geprüft. GitHub-Code-Suche liefert die jüngste Datei bei `715fdd8`; die Commit-Suche listet nur ältere Treffer und ist daher kein zuverlässiger HEAD-Beleg. Vollständige Main-/Schedule-Chats nicht direkt zugänglich.
+- **Neuer P0-Risikopfad #29:** `activateNavigationLeg(journey,index)` verwendet `journey.toString()`; bei neuem Journey-Objekt mit gleichem Key und Index kann die ActiveLegState-Generation gleich bleiben, obwohl `activatedJourney` neu gebunden wird. Alte Boarding-/GPS-Guard-Zustände könnten dann überleben. Statischer Verdacht, noch nicht mit reproduzierendem JVM-Test bewiesen. Präziser Test-/Reparaturvertrag in Issue #29 ergänzt. Nicht blind `MainActivity` migrieren.
+- **Verifikation:** Für `715fdd8` `statuses=[]` und commitbezogene PR-`workflow_runs=[]`; diese Endpunkte beweisen keinen Push-Actions-Erfolg. In diesem Lauf keine JVM-/Android-Tests ausgeführt. API-35 und S25 offen; keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+- **Nächster Schritt:** Regression mit zwei verschiedenen Journeys bei identischem `toString()`/Index prüfen, dann atomaren Identitätswechsel mit Generation-Reset implementieren; danach Legacy-Boarding und Dashboard/GPS gemeinsam auf aktiven Leg migrieren. CI-Run-ID für exakten HEAD separat nachweisen.
+
+---
+
 ## Entwicklungsabgleich – 30.11.2026, 17:24 MEZ
 
 - **Quellen:** Live-README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, Android-Workflow, ViewModel/ActiveLegState, offene Issues #21–#25/#28/#29, PRs #26/#27 und HEAD `5af792e` abgeglichen. Die vollständigen Chats Main/Schedule sind nicht direkt lesbar; keine unbekannten Anforderungen übernommen.
