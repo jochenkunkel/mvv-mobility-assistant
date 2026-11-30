@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 30.11.2026, 17:24 MEZ
+
+- **Quellen:** Live-README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, Android-Workflow, ViewModel/ActiveLegState, offene Issues #21–#25/#28/#29, PRs #26/#27 und HEAD `5af792e` abgeglichen. Die vollständigen Chats Main/Schedule sind nicht direkt lesbar; keine unbekannten Anforderungen übernommen.
+- **Regression #22/#29:** In `ActiveLegStateTest` Test `temporarilyUnknownJourneyCannotRestorePreviousBoardingOrCallback` ergänzt (Commit `ed6099d`): Nach bestätigter Busfahrt, zwischenzeitlich unbekannter Journey und erneuter Auswahl derselben Journey darf weder die alte Boarding-Bestätigung noch die alte Callback-Generation den GPS-Guard aktivieren; neue explizite Bestätigung erforderlich. Produktivcode unverändert.
+- **Verifikationsgrenze:** Test per GitHub-Datei-API zurücklesbar, **nicht ausgeführt**. Für diesen Commit ist ein erfolgreicher Push-CI-/API-35-/S25-Lauf nicht nachgewiesen; keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+- **P0 nächste Priorität:** #29 kanonische Journey-Identität und ViewModel-Regressionen, danach #22 MainActivity-Leg/Boarding/GPS/Dashboard atomar integrieren; echte Actions-Push-Jobs mit SHA/Run-ID und API-35-Gates nachweisen. PR #27 nicht blind mergen.
+
+---
+
 ## Entwicklungsabgleich – 30.11.2026, 14:15 MEZ
 
 - **Quellen live geprüft:** README, AGENTS, DECISIONS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, Android-CI, letzte sechs Commits, offene Issues #21–#25/#28/#29 und PRs #26/#27. HEAD vor diesem Eintrag `a068535`. Main-/Schedule-Chats sind nicht vollständig direkt lesbar; keine unbekannten Chat-Anforderungen übernommen.
