@@ -69,4 +69,40 @@ class LocationCandidateSelectorTest {
     fun negativeAgeRejected() {
         LocationCandidateSelector.choose(fix(-1, 5f, "gps"), fix(0, 5f, "network"))
     }
+    @Test fun multiCandidateSelectionIsIndependentOfArrivalOrder() {
+        val a = fix(0, 100f, "a")
+        val b = fix(1_500, 10f, "b")
+        val c = fix(3_000, 1f, "c")
+        val permutations = listOf(
+            listOf(a, b, c), listOf(a, c, b), listOf(b, a, c),
+            listOf(b, c, a), listOf(c, a, b), listOf(c, b, a)
+        )
+        for (order in permutations) {
+            assertEquals(b, LocationCandidateSelector.chooseAll(order))
+        }
+    }
+
+    @Test fun multiCandidateAgeWindowHonorsBoundaryAndLongMaximum() {
+        val fresh = fix(0, 90f, "fresh")
+        val boundary = fix(2_000, 5f, "boundary")
+        val outside = fix(2_001, 1f, "outside")
+        val ancient = fix(Long.MAX_VALUE, 0f, "ancient")
+        assertEquals(boundary, LocationCandidateSelector.chooseAll(listOf(outside, ancient, boundary, fresh)))
+        assertEquals(fresh, LocationCandidateSelector.chooseAll(listOf(ancient, outside, fresh)))
+    }
+
+    @Test fun multiCandidateHandlesEmptyAndInvalidAccuracyDeterministically() {
+        assertEquals(null, LocationCandidateSelector.chooseAll(emptyList()))
+        val unknown = fix(0, null, "unknown")
+        val invalid = fix(0, Float.NaN, "invalid")
+        val valid = fix(1_000, 30f, "valid")
+        assertEquals(valid, LocationCandidateSelector.chooseAll(listOf(unknown, invalid, valid)))
+        assertEquals(valid, LocationCandidateSelector.chooseAll(listOf(valid, invalid, unknown)))
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun multiCandidateRejectsNegativeAge() {
+        LocationCandidateSelector.chooseAll(listOf(fix(0, 5f, "gps"), fix(-1, 1f, "bad")))
+    }
+
 }
