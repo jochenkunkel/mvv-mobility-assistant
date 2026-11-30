@@ -1352,3 +1352,11 @@ Keine erfundenen CI-Ergebnisse oder pauschale „fertig“-Meldung.
 - `docs/BOARDING-INTEGRATION-ACCEPTANCE-2026-11-30.md` definiert nun konkrete fail-closed-Regressionen, kanonische Journey-Identität, Aktivierungs-/UI-Migration und Verifikationsgates. Commit `0bf308f` (Dokument).
 - Keine Tests ausgeführt; Combined Status und PR-Workflow-Lookup für `f3d5b66` leer, Push-CI daher unbekannt. Keine APK-Freigabe; Signing/Secrets unverändert. Main-/Schedule-Chats nicht vollständig abrufbar.
 - Nächster Schritt: Tests für Fremd-Journey und Legacy-Umgehung vor Code-Migration; danach tatsächliche Android-CI/Emulator-Prüfung.
+
+
+## 30.11.2026 22:24 MEZ – Instrumentierter Boarding-Regressionsfall (#29)
+
+- Repository-Quellen: README, AGENTS, Roadmap, DECISIONS, PROJECT_STATUS, aktuelle ViewModel-/ActiveLegState-Implementierung, offene Issues #21–#25/#28/#29, PRs #26/#27 und letzte Commit-Suche abgeglichen. Die Commit-Suche lieferte auch historische Dokumentationscommits und ist kein belastbarer HEAD-Nachweis ohne Ref-Abgleich. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen behauptet.
+- Neues kleines Testpaket: `app/src/androidTest/java/de/mvv/mobility/BoardingLegacyTransitionTest.kt` prüft mit echter `ActivityScenario.recreate()` den Übergang von objektgebundener bestätigter Transit-Etappe zur Legacy-Key-Aktivierung mit identischem Key/Index. Erwartet: Guard aus, alte Bestätigung null, Generation geändert, erneutes Boarding ohne Objektbindung abgelehnt und Zustand nach Recreation erhalten. Commits `932fccce` (Test) und `45a23a70` (korrekte `guardEnabled(isTransit, callbackGeneration)`-API). Datei nach Änderung zurückgelesen.
+- **Verifikationsgrenze:** Der Test ist committed, aber weder Android-Instrumentierung noch JVM-/Lint-/API-35- oder S25-Prüfung wurde in diesem Lauf ausgeführt. Combined Status und PR-bezogener Workflow-Lookup für `45a23a70` waren leer; Push-CI nicht nachgewiesen. Keine APK-Installations-/Releasefreigabe. Signing/Secrets unverändert.
+- **Nächster Schritt:** `gradle :app:connectedDebugAndroidTest` auf API 35 mit dem neuen Test tatsächlich ausführen; bei Fehlern den ersten reproduzierbaren Fehler beheben. Danach stabile Journey-Identität, MainActivity-Migration und Bus A → Fußweg → Bus B inkl. verspäteter GPS-Callbacks (#22/#29).
