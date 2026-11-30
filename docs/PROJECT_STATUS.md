@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 30.11.2026, 23:18 MEZ
+
+- **Live-Abgleich:** README, AGENTS, CHAT-START, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, Android-Workflow, aktuelle Issues #21–#25/#28/#29, PRs #26/#27 und letzte sechs Commits geprüft. Letzter per Commit-Suche sichtbarer Stand `383f362e` (21:25 UTC); dies ersetzt keinen atomaren Branch-Ref-Nachweis. Main-/Schedule-Chats sind nicht vollständig direkt lesbar; keine unbekannten Anforderungen behauptet.
+- **Prüfung #29:** Der neue instrumentierte Test `BoardingLegacyTransitionTest.kt` liegt auf dem abgefragten Commit und behandelt den Übergang von objektgebundener zu Legacy-Key-Aktivierung über Activity-Recreation. Im ViewModel ist die Invalidierung bei Legacy-Wechsel statisch erkennbar. **Test wurde nicht ausgeführt**; aus dem Vorhandensein der Testdatei folgt kein Erfolg.
+- **CI-/Freigabegrenze:** `get_commit_combined_status(383f362e)` liefert `statuses=[]`. Das ist weder ein erfolgreicher noch ein fehlgeschlagener Actions-Lauf. Push-Workflow enthält Unit/Lint/Build, aber API-35-Emulator nur für Release-Dispatch/Tags. Exakte Push-Run-ID/Job-Ergebnisse und API-35-Testresultate fehlen. S25-Praxistest offen; keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+- **Nächstes kleines Paket:** Instrumentierten Test auf API 35 tatsächlich ausführen und Ergebnis/Run-ID für denselben SHA protokollieren; danach kanonische Journey-ID statt `toString()`, ViewModel-Rotation und atomare MainActivity-Migration (#22) mit Bus A → Fußweg → Bus B.
+
+---
+
 ## Entwicklungsabgleich – 30.11.2026, 21:19 MEZ
 
 - **P0 #29 Codefix:** `NavigationSessionViewModel.activateNavigationLeg(journeyKey,index,legCount)` invalidiert jetzt beim Wechsel von einer objektgebundenen Journey zur Legacy-Key-Aktivierung stets ActiveLegState/Generation, Boarding und GPS-Hysterese, auch bei gleichem Key/Index. Die objektgebundene Überladung löscht ihre temporäre Bindung vor der Delegation, damit eine unveränderte Objektaktivierung nicht unnötig zurückgesetzt wird. Commit `3ba7c90`.
