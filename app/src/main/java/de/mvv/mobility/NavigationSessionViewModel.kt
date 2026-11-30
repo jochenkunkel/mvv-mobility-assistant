@@ -113,8 +113,24 @@ class NavigationSessionViewModel(
     var activeLegState by mutableStateOf(ActiveLegState())
         private set
 
+    // Only the session-selected JourneyOption may authorize active boarding.
+    private var activatedJourney: JourneyOption? = null
+
+    /** Bind the actual selected journey before accepting an active-leg boarding. */
+    fun activateNavigationLeg(journey: JourneyOption, index: Int?) {
+        activateNavigationLeg(journey, index, journey.steps.size)
+    }
+
     /** A deliberate leg transition invalidates prior boarding and GPS hysteresis. */
+    private fun activateNavigationLeg(journey: JourneyOption, index: Int?, legCount: Int) {
+        val key = journey.toString()
+        activateNavigationLeg(key, index, legCount)
+        activatedJourney = journey
+    }
+
+    /** Legacy key-only activation cannot authorize boarding without a bound journey. */
     fun activateNavigationLeg(journeyKey: String?, index: Int?, legCount: Int) {
+        activatedJourney = null
         val next = activeLegState.selectJourney(journeyKey).activateLeg(index, legCount)
         if (next.generation != activeLegState.generation) {
             confirmedBoarding = null
@@ -147,6 +163,7 @@ class NavigationSessionViewModel(
         stepIndex: Int
     ): Boolean {
         if (journeyKey.isBlank() ||
+            activatedJourney !== journey ||
             activeLegState.journeyKey != journeyKey ||
             activeLegState.activeLegIndex != stepIndex ||
             stepIndex !in journey.steps.indices ||
@@ -211,6 +228,7 @@ class NavigationSessionViewModel(
         connectionChecks = emptyMap()
         confirmedBoarding = null
         activeLegState = activeLegState.reset()
+        activatedJourney = null
         gpsStatusJourney = null
         previousRideGpsMode = null
         newSearchOffered = false
