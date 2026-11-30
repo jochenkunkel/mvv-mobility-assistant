@@ -48,6 +48,23 @@ class LocationCandidateSelectorTest {
         assertEquals(olderAccurate, LocationCandidateSelector.choose(fresherImprecise, olderAccurate))
     }
 
+
+    @Test fun nonFiniteAndNegativeAccuracyNeverBeatValidMeasurement() {
+        val valid = fix(500, 35f, "network")
+        for (invalidAccuracy in listOf(Float.POSITIVE_INFINITY, Float.NEGATIVE_INFINITY, -1f)) {
+            val invalid = fix(100, invalidAccuracy, "gps")
+            assertEquals(valid, LocationCandidateSelector.choose(invalid, valid))
+            assertEquals(valid, LocationCandidateSelector.choose(valid, invalid))
+        }
+    }
+
+    @Test fun freshnessOutsideToleranceBeatsAccuracyEvenAtBoundaryPlusOne() {
+        val olderAccurate = fix(2_001, 1f, "gps")
+        val freshUnknown = fix(0, null, "network")
+        assertEquals(freshUnknown, LocationCandidateSelector.choose(olderAccurate, freshUnknown))
+        assertEquals(freshUnknown, LocationCandidateSelector.choose(freshUnknown, olderAccurate))
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun negativeAgeRejected() {
         LocationCandidateSelector.choose(fix(-1, 5f, "gps"), fix(0, 5f, "network"))
