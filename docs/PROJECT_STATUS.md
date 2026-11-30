@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 30.11.2026, 20:19 MEZ
+
+- **Live-Prüfung:** README, AGENTS, CHAT-START, DECISIONS, Roadmap, PROJECT_STATUS, Android-Workflow, aktuelle Issues #21–#25/#28/#29, PRs #26/#27 und letzte Commits geprüft; HEAD vor Änderung `7010172`. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Anforderungen behauptet.
+- **Neuer P0-Codebefund (#29):** `NavigationSessionViewModel.activateNavigationLeg(journeyKey,index,legCount)` setzt `activatedJourney = null`, lässt aber bei identischem Key/Index `activeLegState` und seine `guardEnabled`-Boarding-Bestätigung bestehen (Generation unverändert). Nach vorheriger objektgebundener bestätigter Busetappe kann ein anschließender key-only-Aufruf mit gleichem Key/Index deshalb den Guard-State behalten, obwohl die Objektbindung aufgehoben ist. `confirmActiveBoarding` lehnt danach korrekt ab, aber der bereits gespeicherte Guard-State bleibt bestehen. **Statischer Codebefund, noch nicht durch ausgeführten Test reproduziert.**
+- **Kleines nächstes Paket:** Beim Übergang von objektgebundener zu key-only-Aktivierung die Boarding-/GPS-Generation und Hysterese zwingend invalidieren (fail closed), selbst wenn Key und Index identisch sind; keine neue Bestätigung durch den key-only-Pfad. ViewModel-Regression: Objekt-Journey A aktivieren und bestätigen → key-only-Aktivierung mit identischem Key/Index → Guard aus, bestätigtes Boarding leer, alte Callback-Generation ungültig. Wiederholte key-only-Aktivierung und Reaktivierung einer gültigen Journey separat prüfen. Anschließend stabile Journey-ID und MainActivity-Migration.
+- **Verifikation:** Für `7010172` Combined-Status `statuses=[]` und PR-bezogene Workflow-Runs `workflow_runs=[]`; kein Push-CI-Beleg. In diesem Lauf keine JVM-/Android-Tests ausgeführt. API-35 und S25 offen; keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+
+---
+
 ## Entwicklungsabgleich – 30.11.2026, 19:24 MEZ
 
 - **Live-Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, Android-Workflow, aktive Issues/PRs, jüngste Commits und ViewModel/ActiveLegState geprüft. Main-/Schedule-Chats nicht vollständig abrufbar.
