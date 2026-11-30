@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 01.12.2026, 00:25 MEZ
+
+- **Repo-/Kontextabgleich:** README, AGENTS, DECISIONS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, Android-Workflow, Issues #21–#25/#28/#29, PRs #26/#27 und letzte sechs Commits geprüft. Zu Beginn letzter per Commit-Suche sichtbarer Commit `8ab614d`. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
+- **Kleines Testpaket #29:** `BoardingLegacyTransitionTest.kt` prüft jetzt zusätzlich explizit, dass die vor dem Legacy-Wechsel erfasste GPS-Callback-Generation **sowohl vor als auch nach Activity-Recreation** vom Guard abgewiesen wird. Commit `39a66cd`. Testdatei über GitHub zurückgelesen; **nicht ausgeführt**, keine Aussage über Bestehen oder Kompilierung.
+- **CI-/Freigabegrenze:** `get_commit_combined_status(39a66cd)` → `statuses=[]`; `fetch_commit_workflow_runs(39a66cd)` → `workflow_runs=[]` (nur PR-Läufe). Push-Actions-Erfolg damit unbekannt; API-35-Emulator/S25 nicht geprüft. Keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+- **Nächste Priorität:** Instrumentierten Test mit tatsächlichem API-35-Lauf und exaktem SHA/Run-ID nachweisen. Danach stabile Journey-Identität und gemeinsame MainActivity-/GPS-/Dashboard-Integration #22 inklusive Bus A → Fußweg → Bus B.
+
+---
+
 ## Entwicklungsabgleich – 30.11.2026, 23:18 MEZ
 
 - **Live-Abgleich:** README, AGENTS, CHAT-START, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, Android-Workflow, aktuelle Issues #21–#25/#28/#29, PRs #26/#27 und letzte sechs Commits geprüft. Letzter per Commit-Suche sichtbarer Stand `383f362e` (21:25 UTC); dies ersetzt keinen atomaren Branch-Ref-Nachweis. Main-/Schedule-Chats sind nicht vollständig direkt lesbar; keine unbekannten Anforderungen behauptet.
