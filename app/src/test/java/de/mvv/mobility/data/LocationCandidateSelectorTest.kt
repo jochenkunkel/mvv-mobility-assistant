@@ -105,4 +105,20 @@ class LocationCandidateSelectorTest {
         LocationCandidateSelector.chooseAll(listOf(fix(0, 5f, "gps"), fix(-1, 1f, "bad")))
     }
 
+    @Test fun multiCandidateAllInvalidAccuracyFallsBackToFreshestThenProvider() {
+        val older = fix(1_000, Float.NaN, "a")
+        val freshNetwork = fix(0, null, "network")
+        val freshGps = fix(0, Float.NEGATIVE_INFINITY, "gps")
+        assertEquals(freshGps, LocationCandidateSelector.chooseAll(listOf(older, freshNetwork, freshGps)))
+        assertEquals(freshGps, LocationCandidateSelector.chooseAll(listOf(freshGps, older, freshNetwork)))
+    }
+
+    @Test fun multiCandidateZeroAccuracyIsValidAndInputIsNotMutated() {
+        val best = fix(1_500, 0f, "gps")
+        val freshest = fix(0, 40f, "network")
+        val candidates = mutableListOf(freshest, best)
+        assertEquals(best, LocationCandidateSelector.chooseAll(candidates))
+        assertEquals(listOf(freshest, best), candidates)
+    }
+
 }
