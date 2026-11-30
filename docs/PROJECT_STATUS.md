@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 30.11.2026, 09:24 MEZ
+
+- **Quellen:** README, Roadmap, DECISIONS, AGENTS, PROJECT_STATUS, Android-Workflow, Issues #21–#25/#28, PRs #26/#27 und letzte Commits geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Anforderungen angenommen.
+- **Kleiner Fix #28:** In `LocationCandidateSelector.chooseAll` konnte bei gleichem Provider, Alter und ausschließlich ungültiger/fehlender Genauigkeit die Eingabereihenfolge den zurückgegebenen Rohkandidaten bestimmen. Abschließender Tie-Break über rohe Float-Bits (null mit festem Sentinel) ergänzt; Commit `e8fce54`. JVM-Regression für umgekehrte und gemischte Kandidatenreihenfolge ergänzt; Commit `75d8c5f`. Keine Änderung an GPS-Guard oder Provider-Anbindung.
+- **Verifikation:** GitHub-Datei-API bestätigt die Änderungen. JVM-/Android-Tests nicht ausgeführt. Combined-Status für `75d8c5f` leer; commitbezogene PR-Runs leer (keine Aussage über Push-CI). Kein nachgewiesener grüner Build, keine API-35-/S25-Abnahme, keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+- **Nächste Priorität P0 #22:** stabile Journey-Identität und explizite aktive Etappe in MainActivity durchgängig mit Boarding, GPS-Guard und Dashboard verbinden; Bus A → Fußweg → Bus B, Callback-Generation und Rotation testen. Danach #28-Provider-Koordination; vollständige Gradle-/Actions-Gates für exakt denselben SHA nachweisen.
+
+---
+
 ## Entwicklungsabgleich – 30.11.2026, 08:21 MEZ
 
 - **Quellen:** Live-README, Roadmap, DECISIONS, AGENTS, PROJECT_STATUS, Android-Workflow, Issues #21–#25/#28, PRs #26/#27 und letzte Commits geprüft. Vollständige Main-/Schedule-Chats nicht direkt abrufbar.
