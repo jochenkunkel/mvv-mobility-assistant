@@ -190,4 +190,19 @@ class ActiveLegStateTest {
         assertFalse(confirmedAgain.guardEnabled(true, boarded.generation))
     }
 
+    @Test fun equalDisplayKeysRequireExplicitResetForDistinctJourneySelections() {
+        val first = ActiveLegState().selectJourney("same-display-key").activateLeg(0, 2)
+            .confirmBoarding(0, true)
+        // ViewModel must reset when the selected JourneyOption instance changes,
+        // even when both options serialize to the same display key and leg index.
+        val second = first.reset().selectJourney("same-display-key").activateLeg(0, 2)
+        assertNull(second.confirmedLegIndex)
+        assertFalse(second.guardEnabled(true, first.generation))
+        assertFalse(second.guardEnabled(true, second.generation))
+        val reboarded = second.confirmBoarding(0, true)
+        assertTrue(reboarded.guardEnabled(true, reboarded.generation))
+        assertFalse(reboarded.guardEnabled(true, first.generation))
+    }
+
+
 }
