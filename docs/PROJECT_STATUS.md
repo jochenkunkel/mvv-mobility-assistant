@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 30.11.2026, 11:24 MEZ
+
+- **Live-Quellen:** main weiterhin `2847fd7` (letzter Commit 09:22 UTC); README, Roadmap, Chat-Handoff, Standortvertrag, Android-CI, #21–#25/#28 und PR #26/#27 abgeglichen. Die vollständigen Main-/Schedule-Chats sind hier nicht direkt lesbar; neue Anforderungen nur aus den verifizierbaren Issues.
+- **Verifizierter Codebefund #28:** `LocationCandidateSelector.chooseAll` ist vorhanden und mit 18 JVM-Testmethoden hinterlegt, wird aber noch nicht aus `CurrentLocationRepository.request()` aufgerufen. Die bestehende Einzelabfrage wählt GPS bevorzugt und koordiniert GPS/NETWORK nicht parallel. Die Rohfix-Auswahl darf #22 (aktive ÖPNV-Etappe, GPS-Guard, Boarding) nicht umgehen. Keine weitere Mikrotest-Erweiterung ohne Ausführung der bisherigen Tests.
+- **Konkreter Verifikationsblocker:** Der verfügbare lokale Container hat `kotlinc`, aber kein `gradle`/Android-SDK; direkter GitHub-Clone scheitert an DNS. Der GitHub-Combined-Status für `2847fd7` ist leer. Dies beweist **weder** einen fehlgeschlagenen **noch** einen erfolgreichen Push-Actions-Lauf. Der Workflow `.github/workflows/android.yml` führt bei Push Preflight, Unit-Tests, Debug-Build und Lint aus; Emulator, Live-Probes und Release-Gate nur bei Release-Dispatch/Tag. Deshalb vor weiterem Feature-Code den **tatsächlichen** Actions-Push-Lauf und Jobs für denselben SHA nachweisen (GitHub-Actions-Weboberfläche oder Run-API); anschließend explizit Release-Gates/API-35 und S25.
+- **Nächster kleiner Schritt P0 #22:** In `MainActivity` alle Aufrufer von `activateNavigationLeg`, `confirmActiveBoarding`, `journeyGpsStatus`, `isConfirmedTransitRide` und Dashboard-Fahrzeugindex gemeinsam prüfen; erst dann atomare Integration des aktiven Journey-/Leg-Zustands und Generation-Checks, A → Fußweg → B testen. PR #27 nicht blind mergen.
+- **Durchführung:** Dokumentierter technischer Abgleich, **keine Codeänderung**, keine ausgeführten JVM-/Android-Tests, kein neuer grüner Build, keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+
+---
+
 ## Entwicklungsabgleich – 30.11.2026, 10:21 MEZ
 
 - **Repo-/Anforderungsabgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, Android-Workflow, Issues #21–#25/#28 und PRs #26/#27 erneut eingesehen. Main-/Schedule-Chats nicht vollständig abrufbar; keine unbekannten Inhalte behauptet. GitHub-Code-Suche kann gegenüber dem Dateistand verzögert sein, daher Tests/Selektor direkt aus main gelesen.
