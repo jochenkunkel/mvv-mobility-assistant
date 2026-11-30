@@ -121,4 +121,14 @@ class LocationCandidateSelectorTest {
         assertEquals(listOf(freshest, best), candidates)
     }
 
+    @Test fun invalidAccuracyTiesWithSameProviderAreOrderIndependent() {
+        val missing = fix(100, null, "network")
+        val nan = fix(100, Float.NaN, "network")
+        val negative = fix(100, -1f, "network")
+        val forward = LocationCandidateSelector.chooseAll(listOf(missing, nan, negative))
+        val backward = LocationCandidateSelector.chooseAll(listOf(negative, nan, missing))
+        assertEquals(forward, backward)
+        assertEquals(forward, LocationCandidateSelector.chooseAll(listOf(nan, missing, negative)))
+    }
+
 }
