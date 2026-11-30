@@ -34,11 +34,11 @@ class BoardingLegacyTransitionTest {
                 assertTrue(transitIndex >= 0)
                 session.activateNavigationLeg(journey, transitIndex)
                 assertTrue(session.confirmActiveBoarding(journey, journey.toString(), transitIndex))
-                assertTrue(session.activeLegState.guardEnabled)
+                assertTrue(session.activeLegState.guardEnabled(isTransit = true, callbackGeneration = session.activeLegState.generation))
                 staleGeneration = session.activeLegState.generation.toLong()
 
                 session.activateNavigationLeg(journey.toString(), transitIndex, journey.steps.size)
-                assertFalse(session.activeLegState.guardEnabled)
+                assertFalse(session.activeLegState.guardEnabled(isTransit = true, callbackGeneration = session.activeLegState.generation))
                 assertNull(session.confirmedBoarding)
                 assertTrue(session.activeLegState.generation.toLong() != staleGeneration)
                 assertFalse(session.confirmActiveBoarding(journey, journey.toString(), transitIndex))
@@ -47,7 +47,7 @@ class BoardingLegacyTransitionTest {
             scenario.onActivity { activity ->
                 val after = ViewModelProvider(activity)[NavigationSessionViewModel::class.java]
                 assertTrue(before === after)
-                assertFalse(after.activeLegState.guardEnabled)
+                assertFalse(after.activeLegState.guardEnabled(isTransit = true, callbackGeneration = after.activeLegState.generation))
                 assertNull(after.confirmedBoarding)
                 assertTrue(after.activeLegState.generation.toLong() != staleGeneration)
             }
