@@ -1,0 +1,15 @@
+# Boarding integration: executable acceptance contract (2026-11-30 16:17 CET)
+
+## Verified source baseline
+Read `NavigationSessionViewModel.kt` at `f3d5b666`, `docs/PROJECT_STATUS.md`, `docs/IMPLEMENTATION-ROADMAP.md`, `docs/DECISIONS.md`, `AGENTS.md`, README and Android CI. Issue #29 is **not closed**. The new `activateNavigationLeg(journey,index)` binds the selected object and delegates to the legacy key-only overload, then stores `activatedJourney`. `confirmActiveBoarding(journey,journeyKey,index)` rejects a different object, invalid/walking index and wrong active index/key, but the key is presently `journey.toString()`. The old `confirmBoarding(journey,index)` still sets the legacy pair without active-leg validation; `isBoardingConfirmed` reads that legacy pair. MainActivity's documented calls still use the legacy path. Thus this is a staged safety improvement, not end-to-end GPS/boarding integration.
+
+## Minimal implementation and regression order
+1. Establish canonical selected-journey identity owned by the session, based on immutable provider journey identifiers where available, or a documented collision-resistant combination of departure date/time, stops, lines and ordered leg attributes. Never use list index, object `toString()`, a UI-provided string, or object reference as a **persistent** identity. Rotation must retain identity; re-fetch/reconstruction must not silently authorize boarding.
+2. Keep the key-only overload fail-closed. Add JVM tests for activation of A then attempted confirmation of B with the old key and equal leg index (all state unchanged), A successful confirmation, walking/invalid indices rejected, and activation/reset clearing confirmation and GPS hysteresis. Explicitly test same-line/different-departure journeys and reconstruction/rotation semantics.
+3. Switch MainActivity boarding writer and reader together to the validated active-leg state; do not allow the old `confirmBoarding` to bypass the gate after migration. Derive GPS status and active step from that same state, not the first non-walking leg. Verify Bus A → walking → Bus B before/after B boarding, stale callback generation and Activity recreation.
+4. Execute unit tests, lint, API-35 instrumented tests and real S25 transit verification. Check the exact commit's GitHub Actions push run (run ID, jobs, conclusion). Ordinary push CI does **not** run API-35 emulator or MVV live probes; release-dispatch/tag is needed for those gates.
+
+## Verification and release boundary
+This document is a source-level acceptance contract, **not an executed test**. The GitHub combined status query for `f3d5b666` returned an empty list; commit workflow lookup also returned an empty list but is limited to PR-triggered runs, so current push-CI status is **unknown**. No JVM, lint, API-35 or S25 execution was performed in this review. No APK installation/release authorization. Signing/secrets unchanged.
+
+Other Main/Schedule chats were not available as complete live transcripts; requirements above are grounded in repository source, existing issues and project documentation.
