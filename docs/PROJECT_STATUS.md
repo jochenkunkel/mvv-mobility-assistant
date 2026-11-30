@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 30.11.2026, 21:19 MEZ
+
+- **P0 #29 Codefix:** `NavigationSessionViewModel.activateNavigationLeg(journeyKey,index,legCount)` invalidiert jetzt beim Wechsel von einer objektgebundenen Journey zur Legacy-Key-Aktivierung stets ActiveLegState/Generation, Boarding und GPS-Hysterese, auch bei gleichem Key/Index. Die objektgebundene Überladung löscht ihre temporäre Bindung vor der Delegation, damit eine unveränderte Objektaktivierung nicht unnötig zurückgesetzt wird. Commit `3ba7c90`.
+- **Abgleich:** README, AGENTS, DECISIONS, Roadmap, PROJECT_STATUS, offene Issues #21–#25/#28/#29, PRs #26/#27 und GitHub-Code geprüft. Vollständige Main-/Schedule-Chats nicht direkt zugänglich. Commit-Suche lieferte ältere Treffer als der live gelesene Dateistand; daher kein verlässlicher HEAD-Beleg aus der Suche.
+- **Prüfstatus:** Code über GitHub-Datei-API geschrieben, keine JVM-/Android-Tests ausgeführt. Commitbezogene PR-Workflow-Abfrage kann Push-CI nicht beweisen. API-35 und S25 nicht abgenommen, keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+- **Nächster Schritt:** ViewModel-Regression für bestätigte Journey A → key-only mit identischem Key/Index → Guard aus/alte Generation ungültig; unveränderte Objekt-Journey darf Bestätigung behalten. Dann CI-Run mit exakt diesem SHA und Integration #22 in MainActivity nachweisen.
+
+---
+
 ## Entwicklungsabgleich – 30.11.2026, 20:19 MEZ
 
 - **Live-Prüfung:** README, AGENTS, CHAT-START, DECISIONS, Roadmap, PROJECT_STATUS, Android-Workflow, aktuelle Issues #21–#25/#28/#29, PRs #26/#27 und letzte Commits geprüft; HEAD vor Änderung `7010172`. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Anforderungen behauptet.
