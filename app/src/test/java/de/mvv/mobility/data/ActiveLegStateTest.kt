@@ -174,4 +174,20 @@ class ActiveLegStateTest {
             assertFalse(state.guardEnabled(true, state.generation))
         }
     }
+    @Test fun temporarilyUnknownJourneyCannotRestorePreviousBoardingOrCallback() {
+        val boarded = ActiveLegState().selectJourney("bus-a").activateLeg(0, 2)
+            .confirmBoarding(0, true)
+        val unknown = boarded.selectJourney(null)
+        assertNull(unknown.journeyKey)
+        assertNull(unknown.confirmedLegIndex)
+        assertFalse(unknown.guardEnabled(true, boarded.generation))
+        val restored = unknown.selectJourney("bus-a").activateLeg(0, 2)
+        assertNull(restored.confirmedLegIndex)
+        assertFalse(restored.guardEnabled(true, boarded.generation))
+        assertFalse(restored.guardEnabled(true, restored.generation))
+        val confirmedAgain = restored.confirmBoarding(0, true)
+        assertTrue(confirmedAgain.guardEnabled(true, confirmedAgain.generation))
+        assertFalse(confirmedAgain.guardEnabled(true, boarded.generation))
+    }
+
 }
