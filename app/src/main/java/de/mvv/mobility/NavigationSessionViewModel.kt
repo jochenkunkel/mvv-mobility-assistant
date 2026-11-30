@@ -132,12 +132,22 @@ class NavigationSessionViewModel(
             gpsStatusJourney = null
         }
         val key = journey.toString()
+        // Delegate without treating this object-bound transition as a legacy key-only call.
+        activatedJourney = null
         activateNavigationLeg(key, index, legCount)
         activatedJourney = journey
     }
 
     /** Legacy key-only activation cannot authorize boarding without a bound journey. */
     fun activateNavigationLeg(journeyKey: String?, index: Int?, legCount: Int) {
+        // Dropping a bound JourneyOption must revoke its boarding authorization even
+        // when a legacy caller supplies the identical key and leg index.
+        if (activatedJourney != null) {
+            activeLegState = activeLegState.reset()
+            confirmedBoarding = null
+            previousRideGpsMode = null
+            gpsStatusJourney = null
+        }
         activatedJourney = null
         val next = activeLegState.selectJourney(journeyKey).activateLeg(index, legCount)
         if (next.generation != activeLegState.generation) {
