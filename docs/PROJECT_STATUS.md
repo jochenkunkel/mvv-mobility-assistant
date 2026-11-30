@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 30.11.2026, 03:21 MEZ
+
+- **Quellen:** Live-README, Roadmap, DECISIONS, AGENTS, Android-CI, sechs offene Issues (#21–#25, #28), zwei PRs (#26/#27), letzte Commits und Standortcode geprüft. Main-/Schedule-Chats sind nicht vollständig direkt lesbar; keine unbekannten Anforderungen behauptet.
+- **Kleines Code-/Testpaket #28:** `LocationCandidateSelector.kt` als reiner, noch **nicht angebundener** Auswahlhelfer ergänzt: Alter auf gemeinsamer Zeitbasis, 2-s-Toleranz, gemeldete Genauigkeit, deterministische Gleichstände. Fünf JVM-Regressionen für Genauigkeit, Frische, fehlende/ungültige Accuracy, Gleichstand und negatives Alter ergänzt. Commits `c2cf890` und `e0710dc`. Die Android-Provider-Koordination, Zeitbasisvalidierung, Callback-/Timeout-Sicherheit und Navigationseinbindung sind ausdrücklich **noch offen**; keine Behauptung, #28 sei gelöst.
+- **P0 #22:** Activity-Integration der aktiven Etappe weiter offen; keine Änderung am GPS-Guard, Boarding oder Signing. Nächster Schritt: A → Fußweg → B über einen gemeinsamen Session-Zustand und Callback-Generation integrieren, Regressionen ausführen.
+- **Test-/Freigabegrenze:** Neue Tests in diesem Lauf **nicht ausgeführt**. Push-Actions-Erfolg für die neuen Commits nicht bestätigt; kein API-35-/S25-Nachweis, keine APK-Installationsfreigabe. Vor Verwendung des Selektors prüfen, dass die beiden Alterswerte dieselbe monotone Referenz besitzen, und keine alten Fixes durch reine Vergleichslogik zulassen.
+
+---
+
 ## Entwicklungsabgleich – 29.11.2026, 16:18 MEZ
 
 - **Live-Stand:** main `796853e958c3ebc10fa44b697511da9631765936` vor diesem Eintrag. README, Roadmap, ADR, AGENTS, #22-Checkliste, aktuelle Quelltexte, offene Issues #21–#25, PRs #26/#27 und letzte Commits geprüft. Die vollständigen Chats Main/Schedule sind nicht direkt lesbar; keine unbekannten Anforderungen behauptet.
