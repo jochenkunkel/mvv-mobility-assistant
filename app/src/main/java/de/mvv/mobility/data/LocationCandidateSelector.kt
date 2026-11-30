@@ -49,6 +49,9 @@ internal object LocationCandidateSelector {
                         ?: Float.POSITIVE_INFINITY
                 }.thenBy { it.ageMillis }
                     .thenBy { it.provider }
+                    // Distinguish invalid/missing raw accuracy values when all policy keys tie.
+                    // Otherwise stable sorting makes the chosen raw candidate depend on arrival order.
+                    .thenBy { it.accuracyMeters?.toRawBits() ?: Int.MIN_VALUE }
             )
             .first()
     }
