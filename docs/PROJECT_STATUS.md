@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 30.11.2026, 19:24 MEZ
+
+- **Live-Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, Android-Workflow, aktive Issues/PRs, jüngste Commits und ViewModel/ActiveLegState geprüft. Main-/Schedule-Chats nicht vollständig abrufbar.
+- **P0 #29 Teilfix:** Objektgebundene Aktivierung verwirft bei Wechsel zu einer anderen JourneyOption-Instanz ausdrücklich ActiveLegState/Boarding/GPS-Hysterese, auch wenn toString() und Leg-Index gleich bleiben. Commit `bfea42d`. Regressionsvertrag für Reset bei kollidierendem Anzeigenamen und Ablehnung alter Callback-Generationen in ActiveLegStateTest ergänzt (Commit `8a7d4e2`). **Test prüft den State-Reset, nicht die ViewModel-Integration**; ein ViewModel-/Instrumentierungstest bleibt offen. Objektidentität ist weiterhin keine stabile persistente Journey-ID (Rotation/Rekonstruktion), #29 bleibt offen.
+- **Prüfstatus:** JVM/Android-Tests in dieser Umgebung nicht ausgeführt. GitHub-Combined-Status und PR-bezogene Workflow-Abfrage können Push-CI nicht verlässlich belegen; API-35 und S25 nicht abgenommen. Keine APK-Freigabe, Signing/Secrets unverändert.
+- **Nächster Schritt:** ViewModel-Regression mit zwei unterschiedlichen JourneyOption-Instanzen gleichen toString()-Werts und identischem Leg-Index; stabile kanonische Journey-ID für Rotation definieren. Danach #22 Legacy-MainActivity-Boarding/Guard atomar migrieren und vollständige CI/Emulator-Prüfung.
+
+---
+
 ## Entwicklungsabgleich – 30.11.2026, 18:23 MEZ
 
 - **Live-Abgleich:** README, AGENTS, DECISIONS, Roadmap, PROJECT_STATUS, Android-Workflow, ViewModel, Issues #21–#25/#28/#29, PRs #26/#27 und Commit-Suche geprüft. GitHub-Code-Suche liefert die jüngste Datei bei `715fdd8`; die Commit-Suche listet nur ältere Treffer und ist daher kein zuverlässiger HEAD-Beleg. Vollständige Main-/Schedule-Chats nicht direkt zugänglich.
