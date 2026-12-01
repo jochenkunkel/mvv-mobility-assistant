@@ -56,4 +56,36 @@ class BoardingLegacyTransitionTest {
             }
         }
     }
+    @Test fun equivalentNewJourneyObjectRevokesOldBoardingAndGpsGeneration() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val intent = Intent(context, MainActivity::class.java)
+            .putExtra("mein_weg_test_fixture", true)
+        ActivityScenario.launch<MainActivity>(intent).use { scenario ->
+            scenario.onActivity { activity ->
+                val session = ViewModelProvider(activity)[NavigationSessionViewModel::class.java]
+                val original = session.journeys.single()
+                // data-class copy preserves toString() and value equality but not identity.
+                val reloaded = original.copy()
+                assertTrue(original !== reloaded)
+                assertTrue(original.toString() == reloaded.toString())
+                val leg = original.steps.indexOfFirst { !it.walking }
+                assertTrue(leg >= 0)
+                session.activateNavigationLeg(original, leg)
+                assertTrue(session.confirmActiveBoarding(original, original.toString(), leg))
+                val oldGeneration = session.activeLegState.generation
+
+                session.activateNavigationLeg(reloaded, leg)
+                assertNull(session.confirmedBoarding)
+                assertFalse(session.activeLegState.guardEnabled(true, oldGeneration))
+                assertFalse(session.activeLegState.guardEnabled(true, session.activeLegState.generation))
+                assertTrue(session.activeLegState.generation != oldGeneration)
+                // A stale selection must not authorize boarding of the new journey.
+                assertFalse(session.confirmActiveBoarding(original, original.toString(), leg))
+                assertTrue(session.confirmActiveBoarding(reloaded, reloaded.toString(), leg))
+                assertFalse(session.activeLegState.guardEnabled(true, oldGeneration))
+                assertTrue(session.activeLegState.guardEnabled(true, session.activeLegState.generation))
+            }
+        }
+    }
+
 }
