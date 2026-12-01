@@ -1,6 +1,6 @@
 # Standort-Einzelabfrage: deterministischer Auswahl- und Callback-Vertrag (#28)
 
-Stand: 30.11.2026. Grundlage: `CurrentLocationRepository.kt` auf `main` bei `b799332`. **Spezifikation, keine implementierte Funktion und kein Testnachweis.**
+Stand: 30.11.2026. Grundlage: `CurrentLocationRepository.kt` auf `main` bei `b799332`. **Teilimplementierung seit 01.12.2026:** reiner, noch nicht in `request()` eingebundener `LocationFixSelection`-Vergleich mit 5-s-Qualitätsfenster und vier neuen JVM-Tests (`9b204ba`, `1231a81`). Tests nicht ausgeführt; Provider-Koordination, Timeout, Abbruch und Android-/API-35-Abnahme fehlen.
 
 ## Beobachteter Ist-Zustand
 - `request()` wählt genau einen Provider: GPS bei Fine-Permission und aktivem GPS, andernfalls NETWORK. Ab Android 11 ruft es `getCurrentLocation()` einmal auf; ältere Geräte verwenden `getLastKnownLocation()`.
