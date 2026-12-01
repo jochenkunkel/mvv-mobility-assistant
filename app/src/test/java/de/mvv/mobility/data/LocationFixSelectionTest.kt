@@ -48,4 +48,18 @@ class LocationFixSelectionTest {
         assertFalse(LocationFixSelection.prefers(candidate, candidate))
     }
 
+    @Test fun extremeAgesNeverOverflowFreshnessOrdering() {
+        // The older candidate must never win merely because Long subtraction wraps.
+        assertFalse(LocationFixSelection.prefers(fix(Long.MAX_VALUE, 1f), fix(0, 100f)))
+        assertTrue(LocationFixSelection.prefers(fix(0, 100f), fix(Long.MAX_VALUE, 1f)))
+        assertFalse(LocationFixSelection.prefers(fix(Long.MAX_VALUE, null), fix(1, null)))
+        assertTrue(LocationFixSelection.prefers(fix(1, null), fix(Long.MAX_VALUE, null)))
+    }
+
+    @Test fun nearMaximumAgeStillUsesFiveSecondQualityWindow() {
+        assertTrue(LocationFixSelection.prefers(
+            fix(Long.MAX_VALUE, 1f), fix(Long.MAX_VALUE - 5_000L, 50f)))
+        assertFalse(LocationFixSelection.prefers(
+            fix(Long.MAX_VALUE, 1f), fix(Long.MAX_VALUE - 5_001L, 50f)))
+    }
 }
