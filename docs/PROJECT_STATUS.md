@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 01.12.2026, 09:23 MEZ
+
+- **Live-Quellen:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, BOARDING-REGRESSION-EXECUTION, Android-CI, sieben offene Issues, zwei PRs, aktuelle Commits, ViewModel und instrumentierter Test geprüft. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Inhalte angenommen.
+- **Konkrete Regression #22/#29:** Fünftes instrumentiertes Szenario `walkingAndOutOfRangeLegsCannotAuthorizeBoarding` ergänzt (Commit `e19f830`). Es prüft: aktive Fußetappe darf nicht bestätigt werden; Transit-Index während Fußetappe und Indizes -1 / size werden abgelehnt; Generation und Boarding bleiben unverändert; nach explizitem Wechsel zur Transit-Etappe ist Boarding zulässig. Keine Änderung des Produktivcodes.
+- **Test-/CI-Grenze:** Testdatei auf GitHub geschrieben, **nicht ausgeführt**. Für vorherigen HEAD `26e3e94` ergaben Combined-Status `statuses=[]` und PR-bezogene Workflow-Abfrage `workflow_runs=[]`; Push-CI kann damit nicht beurteilt werden. API-35, S25 und echtes Callback-E2E offen; **keine APK-Installationsfreigabe**. Signing/Secrets unverändert.
+- **Nächster Schritt:** Fünf Instrumentierungsszenarien auf API 35 mit SHA, Run-ID, Jobs und Test-XML nachweisen. Danach `MainActivity`-Callback generationgebunden absichern und #22/#29 atomar mit Bus A → Fußweg → Bus B integrieren. Den Abnahmeplan auf fünf Szenarien aktualisieren.
+
+---
+
 ## Entwicklungsabgleich – 01.12.2026, 07:25 MEZ
 
 - **Quellen:** README, AGENTS, Roadmap, DECISIONS, Boarding-Abnahmeplan, Android-CI, offene Issues/PRs, letzte Commits, ViewModel und instrumentierte Tests erneut geprüft. Vollständige Main-/Schedule-Chats nicht direkt abrufbar.
