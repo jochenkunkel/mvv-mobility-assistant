@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 01.12.2026, 03:20 MEZ
+
+- **Live-Quellen:** README, AGENTS, DECISIONS, PROJECT_STATUS, BOARDING-REGRESSION-EXECUTION, Android-CI-Workflow, Issues #21–#25/#28/#29, PRs #26/#27 und jüngste Commits erneut abgeglichen. Zu Beginn jüngster Commit in der Suche: `3a470f5` (01:26 UTC). Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Inhalte unterstellt.
+- **Abnahme-Blockade konkretisiert:** Der Push-Workflow führt `:app:testDebugUnitTest`, `:app:assembleDebug` und `:app:lintDebug` aus, **nicht** `:app:connectedDebugAndroidTest`. Der API-35-Emulator-Job ist auf manuelles `workflow_dispatch(test_level=release)` oder `v*`-Tags begrenzt. `fetch_commit_workflow_runs(3a470f5)` ergab `workflow_runs=[]`, wobei dieser Endpunkt nur PR-Läufe erfasst; damit ist weder Push-CI noch ein Emulator-Erfolg bewiesen. In diesem Lauf keine Tests ausgeführt und kein Release-Workflow ausgelöst.
+- **P0-Reihenfolge:** (1) Manuell berechtigten Release-Testlauf auf exakt aktuellem SHA durchführen und Run-ID, Job-Ergebnisse, XML und beide `BoardingLegacyTransitionTest`-Szenarien dokumentieren. (2) #29 kanonische Journey-ID aus den fachlichen Verbindungsdaten definieren; Objektidentität und `toString()` reichen nicht für Rotation/Rekonstruktion. (3) #22 `MainActivity`, Boarding, GPS-Callback-Generation und Dashboard atomar migrieren; Bus A → Fußweg → Bus B mit Rückwechsel prüfen. (4) S25-Praxistest und visuelle Freigabe separat nachweisen.
+- **Freigabe:** Kein API-35-/S25-Nachweis für `3a470f5`; keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+
+---
+
 ## Entwicklungsabgleich – 29.11.2026, 04:23 MEZ
 
 - **Quellen:** README, Roadmap, PROJECT_STATUS, GPS-ACTIVE-LEG-CONTRACT, NavigationSessionViewModel, ActiveLegState, Android-CI, letzte Commits, fünf offene Issues und zwei offene PRs geprüft. Vollständige Main-/Schedule-Chats sind hier nicht direkt abrufbar; keine neuen Chat-Anforderungen behauptet.
