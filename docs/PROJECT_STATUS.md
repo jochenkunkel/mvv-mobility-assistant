@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 01.12.2026, 14:17 MEZ
+
+- **Live-Abgleich:** README, AGENTS, Roadmap, PROJECT_STATUS, Standort-Auswahlvertrag, CurrentLocationRepository, Android-CI, sieben offene Issues (#21–#25, #28/#29), PR #26/#27 und letzte Commits geprüft. Ausgangs-HEAD `4ca1311`. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Inhalte übernommen.
+- **Kleines Code-/Testpaket #28:** Reinen, bislang **nicht produktiv eingebundenen** `LocationFixSelection`-Helfer hinzugefügt: maximal 5 s Altersfenster für Genauigkeitsvergleich, außerhalb gewinnt Frische; fehlende/ungültige Accuracy wird nicht erfunden; deterministischer Provider-Tie-Break. Vier JVM-Regressionen für Genauigkeit, Alter, fehlende Metadaten und Gleichstand. Commits `9b204ba`, `1231a81`. Dies ändert weder Android-Provider-Abfrage noch Navigation, Boarding oder GPS-Guard. Vertrag in `docs/LOCATION-REQUEST-SELECTION-CONTRACT.md` bleibt fachliche Grundlage.
+- **Nachweisgrenze:** Neue Tests **nicht ausgeführt**; vor produktiver Integration API-/Lifecycle-/Timeout- und Cancel-Semantik getrennt implementieren und testen. Push-CI für neuen SHA prüfen; ohne vollständigen API-35-Release-Gate/S25 keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+- **Nächster Schritt:** JVM-Test und Android-CI für exakt `1231a81` nachweisen, danach `request()` unter Beachtung von genau einem Callback, Timeout, Abbruch, Berechtigungswechsel und beiden Providern integrieren. P0 #22/#29 und fünf Boarding-Instrumentierungstests bleiben separat offen.
+
+---
+
 ## Entwicklungsabgleich – 01.12.2026, 13:17 MEZ
 
 - **Live-Repository:** `main` zuletzt per Commit-Suche `460cdb40f4fa1fda5f9aa2528f93bbc0203ba6d8` (12:21 MEZ); README, AGENTS, Roadmap, PROJECT_STATUS, Boarding-Testplan, Android-Workflow `.github/workflows/android.yml`, offene Issues (#21–#25, #28, #29), PR #26/#27 und letzte Commits geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Chat-Inhalte angenommen.
