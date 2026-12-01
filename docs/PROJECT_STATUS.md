@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 01.12.2026, 05:23 MEZ
+
+- **Quellen:** README, AGENTS, DECISIONS, Roadmap, Boarding-Abnahmeplan, Android-CI, offene Issues/PRs, jüngste Commits, ViewModel und Instrumentierungstest live geprüft. Vollständige Main-/Schedule-Chats nicht direkt abrufbar.
+- **Testpaket #29:** Drittes instrumentiertes Szenario ergänzt: Wiederholte Aktivierung derselben JourneyOption-Instanz und Transit-Etappe nach expliziter Boarding-Bestätigung muss Generation, Bestätigung und Guard erhalten. Das ergänzt die vorhandenen Fail-Closed-Wechseltests und schützt vor unbeabsichtigtem Reset bei UI-Recomposition. Commit `2afb5ae`.
+- **Nachweisgrenze:** Test per GitHub-Datei-API committed, **nicht ausgeführt**. Push-Actions-Run/Job-Ergebnisse und API-35/S25-Abnahme fehlen; kein grüner Build behauptet, keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+- **Nächster Schritt:** API-35-Release-Gate für exakt aktuellen SHA mit Run-ID/Job-/Test-XML ausführen; dann echten asynchronen MainActivity-Location-Callback generationgebunden testen und #22/#29 gemeinsam integrieren.
+
+---
+
 ## Entwicklungsabgleich – 01.12.2026, 04:23 MEZ
 
 - **Quellen:** Live-README, AGENTS, DECISIONS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, BOARDING-REGRESSION-EXECUTION, Android-Workflow, aktuelle offene Issues/PRs, jüngste Commits und tatsächlicher ViewModel-/Instrumentierungstest abgeglichen. Vorheriger dokumentierter Commit `238506a`. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Anforderungen behauptet.
