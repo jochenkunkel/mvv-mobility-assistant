@@ -69,11 +69,15 @@ dürfen den aktuellen `main`-Stand nicht überschreiben.
 - **Achtung:** „Gradle erfolgreich“ ersetzt weder reale Navigation
   noch optische Sichtprüfung und Geräte-Tests.
 
-## 4. Aktueller Abschluss (26.11.2026)
+## 4. Aktueller Übergabestand (01.12.2026, 12:20 MEZ)
 
-Alle 11 vereinbarten Issues sind geschlossen (`0 open`). Commit `4e95f8d`; vollständiger Release-CI-Lauf `45813033231` mit allen sechs Jobs grün. Essentieller State-Owner: `NavigationSessionViewModel` für Konfiguration/Route/Auswahl und `NavigationTraceViewModel` für die GPS-Spur. Offen bleibt ausschließlich die Konfiguration der Release-Keystore-Secrets für signierte AABs (Gate `gate` im Lauf `45814284873` war grün) sowie eine Geräte-/Fußwegabnahme. Details: `docs/PROJECT_STATUS.md`.
+**Live-HEAD vor diesem Dokumentationsupdate:** `69765e8` auf `main`; sieben offene Issues (#21–#25, #28, #29), zwei offene PRs (#26, #27). Der frühere Abschluss vom 26.11.2026 (damals elf geschlossene Tickets und Release-CI-Lauf `45813033231`) ist **historisch** und belegt weder den aktuellen HEAD noch die inzwischen neuen Anforderungen. Aktuelle Quellen: `docs/PROJECT_STATUS.md`, `docs/IMPLEMENTATION-ROADMAP.md`, `docs/BOARDING-REGRESSION-EXECUTION.md` und Live-Issues/Actions.
 
-## 4a. Historischer dokumentierter Fortschritt
+**P0:** #29 stabile Journey-Identität und #22 konsistenter aktiver Bus-/Fußweg-Zustand in `MainActivity`, GPS-Callback, Boarding und Dashboard. Fünf `BoardingLegacyTransitionTest`-Szenarien liegen vor, sind aber für den aktuellen Stand nicht als ausgeführt belegt. Ein echter asynchroner Callback-Test sowie Bus A → Fußweg → Bus B fehlen. `Android CI` führt den API-35-Emulator nur bei `workflow_dispatch(test_level=release)` oder `v*`-Tags aus. Die hier verfügbaren Commit-Status- und PR-Run-Abfragen belegen keine Push-CI. **Keine APK-Installationsfreigabe, keine Signing-/Secrets-Änderung.**
+
+**Weitere Arbeit:** #21 visuelle Dashboard-Design-5-Abnahme benötigt das tatsächlich freigegebene Originalbild; #23–#25 und #28 anhand der aktuellen Issues priorisieren. Vollständige Chats Main/Schedule sind nicht direkt synchronisiert; unbekannte Inhalte nicht unterstellen.
+
+## 4a. Historischer dokumentierter Fortschritt (nicht als aktuelle Issue-Liste verwenden)
 
 - Issue #2 NAV-01: Routengebundene Abbiegeauswahl (`f38ef6e`);
   geschlossen, reale Geräteabnahme weiterhin wichtig.
@@ -97,19 +101,13 @@ Aufzählung ist ein Snapshot.
 und realer Gerätetest für alle jüngsten Änderungen. Keine
 Produktionsfreigabe ableiten.
 
-## 5. Priorisierte Weiterarbeit
+## 5. Priorisierte Weiterarbeit (Stand 01.12.2026)
 
-1. GitHub `main`-HEAD, Issues, laufende/fehlgeschlagene Actions prüfen.
-   Wenn CI rot: Fehler vor neuen Features beheben.
-2. #4: Fußweg zur **tatsächlich gewählten MVV-Einstiegshaltestelle**
-   anhand Etappenkoordinaten/Stop-ID statt Namens-Geocoding; Tests.
-3. #5: absolute MVV-Zeitstempel inkl. Datum, Zeitzone,
-   Mitternacht und DST; Tests.
-4. #6 und #3: GPS-/Routengeometrie, Off-Route und Minikartenkamera
-   vollständig absichern.
-5. #8/#9: Release-Gates und echte visuelle Vergleiche;
-   #7 Architektur; #11 Datenschutz; #10 Dokumentationskonsistenz.
-6. Tickets erst nach nachgewiesener Abnahme schließen.
+1. `main`-HEAD, offene Issues/PRs und tatsächliche Actions-Runs prüfen; keine grünen Builds aus leeren Statuslisten ableiten.
+2. Für den **exakten** SHA den API-35-Release-Testlauf mit Run-ID, Jobs, Test-XML und fünf Boarding-Szenarien nachweisen. Der Connector kann hier keinen `workflow_dispatch` auslösen; lokal nur mit vorhandenem Android-SDK/Emulator ausführen.
+3. #29: kanonische Journey-ID aus fachlichen Daten statt Objektidentität oder `toString()`; Regression für Wechsel, Rotation und ungültige Etappen.
+4. #22: asynchrone GPS-Callbacks generationgebunden prüfen; `MainActivity`, Boarding, aktiven Leg, GPS-Hysterese und Dashboard zusammen migrieren; Bus A → Fußweg → Bus B einschließlich Rückwechsel testen.
+5. #21 und weitere offene Issues nach aktuellen Akzeptanzkriterien bearbeiten; S25-Fahrt und visuelle Abnahme getrennt dokumentieren. Ohne belegte Tests keine APK-Installationsfreigabe.
 
 ## 6. Standardablauf für jede neue Sitzung
 
