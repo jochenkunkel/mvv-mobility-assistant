@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 01.12.2026, 15:21 MEZ
+
+- **Live-Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, Standortvertrag, Android-Workflow, sieben offene Issues und zwei offene PRs, letzte Commits sowie LocationFixSelection und JVM-Tests geprüft. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Anforderungen behauptet.
+- **Testpaket #28:** Vier zusätzliche JVM-Grenzfallregressionen in `LocationFixSelectionTest.kt`: genau 5.000 ms Altersdifferenz vergleicht Accuracy; bei 5.001 ms gewinnt Frische; +/-Infinity-Accuracy gilt als unbekannt; identische Kandidaten ersetzen sich nicht. Commit `c6accc6`. Produktiver Helfer und Provider-Abfrage unverändert; Testcode noch **nicht ausgeführt**.
+- **Nachweisgrenze:** Commit-Statusabfrage kann Push-Actions-Jobs nicht vollständig belegen; keine grünen Tests behaupten. API-35-Release-Gate, fünf Boarding-Instrumentierungstests und S25-Abnahme weiterhin offen; keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+- **Nächster Schritt:** JVM-Test `:app:testDebugUnitTest` und GitHub-Actions-Job für den aktuellen SHA tatsächlich nachweisen. Danach #28 Provider-Koordination mit begrenzter Wartezeit, Cancel und höchstens einem Callback implementieren; #22/#29 GPS-Callback-Generation und Bus A → Fußweg → Bus B getrennt absichern.
+
+---
+
 ## Entwicklungsabgleich – 01.12.2026, 14:17 MEZ
 
 - **Live-Abgleich:** README, AGENTS, Roadmap, PROJECT_STATUS, Standort-Auswahlvertrag, CurrentLocationRepository, Android-CI, sieben offene Issues (#21–#25, #28/#29), PR #26/#27 und letzte Commits geprüft. Ausgangs-HEAD `4ca1311`. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Inhalte übernommen.
