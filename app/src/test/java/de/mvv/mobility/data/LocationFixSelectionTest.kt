@@ -62,4 +62,26 @@ class LocationFixSelectionTest {
         assertFalse(LocationFixSelection.prefers(
             fix(Long.MAX_VALUE, 1f), fix(Long.MAX_VALUE - 5_001L, 50f)))
     }
+    @Test fun zeroAccuracyIsAcceptedAsReportedRatherThanDiscarded() {
+        // The helper must preserve Android's reported value, not invent a minimum.
+        assertTrue(LocationFixSelection.prefers(fix(1_000, 0f), fix(1_000, 1f)))
+        assertFalse(LocationFixSelection.prefers(fix(1_000, -0.1f), fix(1_000, 1f)))
+    }
+
+    @Test fun negativeAgeIsRejectedBeforeQualityComparison() {
+        // A negative age indicates a broken time-base conversion.
+        try {
+            LocationFixSelection.prefers(fix(-1, 1f), fix(0, 10f))
+            org.junit.Assert.fail("Negative candidate age must be rejected")
+        } catch (_: IllegalArgumentException) {
+            // Expected: do not compare incompatible/invalid time bases.
+        }
+        try {
+            LocationFixSelection.prefers(fix(0, 1f), fix(-1, 10f))
+            org.junit.Assert.fail("Negative current age must be rejected")
+        } catch (_: IllegalArgumentException) {
+            // Expected.
+        }
+    }
+
 }
