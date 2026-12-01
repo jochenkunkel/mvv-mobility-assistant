@@ -16,9 +16,12 @@ internal object LocationFixSelection {
     /** Returns true when [candidate] is preferred over [current]. */
     fun prefers(candidate: Candidate, current: Candidate): Boolean {
         require(candidate.ageMillis >= 0 && current.ageMillis >= 0)
-        val ageDifference = candidate.ageMillis - current.ageMillis
-        if (ageDifference > QUALITY_WINDOW_MILLIS) return false
-        if (ageDifference < -QUALITY_WINDOW_MILLIS) return true
+        // Subtract only in the nonnegative direction: signed Long subtraction
+        // across the full timestamp range can overflow and reverse freshness.
+        if (candidate.ageMillis > current.ageMillis &&
+            candidate.ageMillis - current.ageMillis > QUALITY_WINDOW_MILLIS) return false
+        if (current.ageMillis > candidate.ageMillis &&
+            current.ageMillis - candidate.ageMillis > QUALITY_WINDOW_MILLIS) return true
         val candidateAccuracy = candidate.accuracyMeters?.takeIf { it.isFinite() && it >= 0f }
         val currentAccuracy = current.accuracyMeters?.takeIf { it.isFinite() && it >= 0f }
         if (candidateAccuracy != null && currentAccuracy == null) return true
