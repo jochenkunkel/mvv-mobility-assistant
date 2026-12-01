@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 01.12.2026, 20:16 MEZ (Actions-Push-Nachweis)
+
+- **Live-Quellen:** README, AGENTS, Roadmap, DECISIONS, Boarding-Testplan, Standort-Auswahlvertrag, offene Issues/PRs, Commits, Android-Workflow und allgemeine Actions-Run-Liste samt Jobs/Steps geprüft. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Inhalte übernommen.
+- **Korrigierter CI-Befund für SHA `5c6dec792d9efb5872b7857278889a06628e29b0`:** [Android CI Run #812 / ID 46713818846](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/46713818846), Push auf `main` am 01.12.2026 18:21 UTC, abgeschlossen 18:24 UTC mit `conclusion=success`. Jobs `preflight=success`, `build-and-test=success`; Unit-Test-/Debug-APK-, Signaturprüfungs- und Lint-Steps jeweils erfolgreich. **Fast-Push-CI nachgewiesen**, anders als zuvor aus leeren Commit-Status-/PR-Run-Abfragen angenommen. Einzelne JVM-Testanzahl nicht aus XML nachgezählt.
+- **Übersprungen, nicht bestanden:** `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe`, `release-acceptance` jeweils `skipped`. Damit keine fünf API-35-Boarding-Instrumentierungstests, keine MVV-Live-, S25- oder Release-Abnahme nachgewiesen. **Keine APK-Installationsfreigabe.** Signing/Secrets unverändert.
+- **Nächste Schritte:** Release-Dispatch `test_level=release` für aktuellen SHA mit XML und fünf Boarding-Methoden; danach #28 GPS-/NETWORK-Einzelabfrage mit Timeout/Cancel/einmaligem Callback; #29 kanonische Journey-ID und #22 generationgebundene Activity-/GPS-/Dashboard-Integration für Bus A → Fußweg → Bus B; S25-Abnahme. Kein Produktivcode in diesem Durchgang verändert.
+
+---
+
 ## Entwicklungsabgleich – 01.12.2026, 19:21 MEZ
 
 - **Live-Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, GPS-Auswahlvertrag, tatsächlicher Kotlin-Code und JVM-Tests, Android-CI, sieben offene Issues, zwei offene PRs und letzte Commits geprüft. Vollständige Main-/Schedule-Chats sind hier nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
