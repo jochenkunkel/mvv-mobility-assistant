@@ -1,5 +1,19 @@
 # Standort-Einzelabfrage: deterministischer Auswahl- und Callback-Vertrag (#28)
 
+## Code-Audit – 01.12.2026, 22:16 MEZ: Android-Adapter und Cache-Startfix
+
+Direkt im aktuellen `app/src/main/java/de/mvv/mobility/data/CurrentLocationRepository.kt` geprüft:
+
+- `request()` erstellt für API 30+ ein neues `CancellationSignal()`, gibt es aber nicht an den Aufrufer zurück. Der Aufrufer kann die Anfrage beim Verlassen des Screens nicht abbrechen. Die Funktion fragt nur **einen** Provider ab; der zweite wird auch nach `null` oder Fehler nicht versucht. Es gibt keine eigene Timeout-Koordination.
+- `observeForeground()` registriert beide Provider, sofern zulässig, und besitzt einen `stop`-Callback. Der initiale Cache-Fix wird allerdings mit `minByOrNull(ageMillis)` ausschließlich nach Alter ausgewählt. Der Kommentar „sufficiently accurate“ ist dafür sachlich zu stark. `LocationFixSelection.selectBest()` ist weiterhin nicht angeschlossen.
+- **Integrationsrisiko:** `ageMillis()` kann je nach `Location`-Metadaten monotone oder Wall-Clock-Alter liefern. Diese Werte dürfen nicht ungeprüft als eine gemeinsame Zeitbasis an `selectBest()` übergeben werden. Vor Anbindung entweder einheitliche monotone Zeitbasis erzwingen oder inkonsistente Kandidaten explizit ausschließen; keinen synthetischen Accuracy-Wert erzeugen.
+- **Kleines nächstes Implementierungspaket:** einen rückgabefähigen, idempotenten Cancel-Handle für die Einzelabfrage und einen separaten, JVM-testbaren Request-Koordinator einführen. Danach Provider-Adapter für GPS/NETWORK, zeitlich begrenztes Qualitätsfenster, genau einen Terminal-Callback und Regressionen für Permission-Entzug, späte/doppelte Antworten, Cancel und gemischte Zeitbasis. Erst nach Tests den Cache-Startfix umstellen.
+- **Nachweisgrenze:** Statischer Quellcode-Audit, keine Tests in diesem Durchgang ausgeführt. Fast-CI #812 für `5c6dec7` erfolgreich; API-35, S25 und Release-Abnahme weiterhin nicht nachgewiesen. Keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+
+---
+
+
+
 ## Verifizierter Integrationsstand – 01.12.2026, 21:20 MEZ
 
 - **Implementiert, aber noch isoliert:** `LocationFixSelection.selectBest()` wählt aus einer vollständigen Kandidatenmenge deterministisch. Das 5.000-ms-Fenster ist global an den jüngsten Fix gebunden; innerhalb entscheiden gültige gemeldete Genauigkeit, Alter und Providername. `prefers()` bleibt für paarweise Vergleiche erhalten und darf **nicht** als transitiver Comparator für Batch-Reduktion eingesetzt werden. Siehe Commits `b4a3b37`, `1595b7f` und die 15 JVM-Testmethoden in `LocationFixSelectionTest`.
