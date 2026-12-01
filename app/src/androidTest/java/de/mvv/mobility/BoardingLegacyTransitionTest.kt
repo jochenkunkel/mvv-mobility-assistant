@@ -113,6 +113,42 @@ class BoardingLegacyTransitionTest {
     }
 
 
+
+    @Test fun walkingAndOutOfRangeLegsCannotAuthorizeBoarding() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val intent = Intent(context, MainActivity::class.java)
+            .putExtra("mein_weg_test_fixture", true)
+        ActivityScenario.launch<MainActivity>(intent).use { scenario ->
+            scenario.onActivity { activity ->
+                val session = ViewModelProvider(activity)[NavigationSessionViewModel::class.java]
+                val journey = session.journeys.single()
+                val walk = journey.steps.indexOfFirst { it.walking }
+                val transit = journey.steps.indexOfFirst { !it.walking }
+                assertTrue(walk >= 0)
+                assertTrue(transit >= 0)
+
+                session.activateNavigationLeg(journey, walk)
+                val walkGeneration = session.activeLegState.generation
+                assertFalse(session.confirmActiveBoarding(journey, journey.toString(), walk))
+                assertNull(session.confirmedBoarding)
+                assertFalse(session.activeLegState.guardEnabled(true, walkGeneration))
+
+                // Even a valid transit index must not confirm a different active leg.
+                assertFalse(session.confirmActiveBoarding(journey, journey.toString(), transit))
+                assertFalse(session.confirmActiveBoarding(journey, journey.toString(), -1))
+                assertFalse(session.confirmActiveBoarding(journey, journey.toString(), journey.steps.size))
+                assertTrue(session.activeLegState.generation == walkGeneration)
+                assertNull(session.confirmedBoarding)
+
+                // A deliberate transition to the transit leg permits explicit boarding.
+                session.activateNavigationLeg(journey, transit)
+                assertFalse(session.activeLegState.guardEnabled(true, session.activeLegState.generation))
+                assertTrue(session.confirmActiveBoarding(journey, journey.toString(), transit))
+                assertTrue(session.activeLegState.guardEnabled(true, session.activeLegState.generation))
+            }
+        }
+    }
+
     @Test fun rejectedForeignJourneyAndKeyNeverMutateActiveBoarding() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val intent = Intent(context, MainActivity::class.java)
