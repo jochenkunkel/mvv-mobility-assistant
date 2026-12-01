@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 01.12.2026, 22:16 MEZ
+
+- README, AGENTS, Roadmap, GPS-Vertrag, Android-Workflow, Issues #21–#25/#28/#29 und PR #26/#27 abgeglichen; CurrentLocationRepository und LocationFixSelection direkt gelesen. Vollständige Main-/Schedule-Chats nicht zugänglich; keine unbekannten Anforderungen behauptet.
+- **Konkreter Audit #28:** Einzelabfrage hält CancellationSignal nicht für Caller-Abbruch bereit, fragt nur einen Provider ohne Fallback ab und besitzt keine eigene Timeout-Koordination. Initialer Foreground-Cache wählt nur nach Alter. Achtung: `ageMillis` kann monotone und Wall-Clock-Zeitbasis liefern; `selectBest` verlangt vergleichbare Zeitbasis. Diese Grenze und das sichere nächste Implementierungspaket sind in `docs/LOCATION-REQUEST-SELECTION-CONTRACT.md` dokumentiert (Commit `7b67ed4`). Kein Produktivcode geändert.
+- **Tests/CI:** Keine Tests ausgeführt; letzter belegter Fast-CI-Lauf #812 für `5c6dec7`, nicht für diesen Dokumentationscommit. API-35, S25, Release-Gate offen. Keine APK-Installationsfreigabe; Signing/Secrets unverändert.
+- **Nächste Priorität:** JVM-testbaren Request-Koordinator samt Cancel/Timeout/Once-Semantik implementieren; danach Android-Adapter und Regressionen. #22/#29 Bus A → Fußweg → Bus B bleiben P0.
+
+---
+
 ## Entwicklungsabgleich – 01.12.2026, 20:16 MEZ (Actions-Push-Nachweis)
 
 - **Live-Quellen:** README, AGENTS, Roadmap, DECISIONS, Boarding-Testplan, Standort-Auswahlvertrag, offene Issues/PRs, Commits, Android-Workflow und allgemeine Actions-Run-Liste samt Jobs/Steps geprüft. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Inhalte übernommen.
