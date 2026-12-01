@@ -84,4 +84,39 @@ class LocationFixSelectionTest {
         }
     }
 
+    @Test fun batchSelectionIsIndependentOfArrivalOrderForCyclicTriple() {
+        val a = fix(0, 100f, "a")
+        val b = fix(4_000, 50f, "b")
+        val c = fix(8_000, 1f, "c")
+        val permutations = listOf(
+            listOf(a, b, c), listOf(a, c, b), listOf(b, a, c),
+            listOf(b, c, a), listOf(c, a, b), listOf(c, b, a)
+        )
+        // C is excluded by the globally anchored freshness window.
+        permutations.forEach { assertTrue(LocationFixSelection.selectBest(it) == b) }
+    }
+
+    @Test fun batchSelectionUsesReportedAccuracyAndStableTies() {
+        val unknown = fix(0, Float.NaN, "network")
+        val negative = fix(0, -1f, "other")
+        val gps = fix(3_000, 12f, "gps")
+        val network = fix(3_000, 12f, "network")
+        val candidates = listOf(unknown, negative, gps, network)
+        assertTrue(LocationFixSelection.selectBest(candidates) == gps)
+        assertTrue(LocationFixSelection.selectBest(candidates.reversed()) == gps)
+        assertTrue(LocationFixSelection.selectBest(emptyList()) == null)
+    }
+
+    @Test fun batchSelectionRejectsNegativeAgeAndHandlesLongMaximum() {
+        val freshest = fix(0, 100f)
+        val ancient = fix(Long.MAX_VALUE, 1f)
+        assertTrue(LocationFixSelection.selectBest(listOf(ancient, freshest)) == freshest)
+        try {
+            LocationFixSelection.selectBest(listOf(freshest, fix(-1, 1f)))
+            org.junit.Assert.fail("Negative age must be rejected")
+        } catch (_: IllegalArgumentException) {
+            // Expected.
+        }
+    }
+
 }
