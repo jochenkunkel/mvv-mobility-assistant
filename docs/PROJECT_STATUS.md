@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 01.12.2026, 13:17 MEZ
+
+- **Live-Repository:** `main` zuletzt per Commit-Suche `460cdb40f4fa1fda5f9aa2528f93bbc0203ba6d8` (12:21 MEZ); README, AGENTS, Roadmap, PROJECT_STATUS, Boarding-Testplan, Android-Workflow `.github/workflows/android.yml`, offene Issues (#21–#25, #28, #29), PR #26/#27 und letzte Commits geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Chat-Inhalte angenommen.
+- **Konkreter CI-Befund:** `android.yml` bietet `workflow_dispatch` mit `test_level=release`; nur dieser Modus oder `v*`-Tags schalten MVV-Live-Probes und Emulator-Gate frei. Für `460cdb4` ergaben Combined Status `statuses=[]` und der **nur PR-getriggerte** Workflow-Lookup `workflow_runs=[]`. Damit ist Push-CI nicht beurteilt, ein API-35-Test nicht nachgewiesen. Der verfügbare Connector kann keinen Workflow dispatchen oder allgemeine Push-Runs auflisten. Nicht durch eine neue Versionstag-Erstellung oder Signing-Änderung umgehen.
+- **Blockade und exakt nächster Schritt:** Berechtigter Ausführender startet unter [Android CI](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/workflows/android.yml) für den dann aktuellen `main`-SHA den manuellen `release`-Lauf. Run-ID, SHA, alle Jobs inklusive `skipped`, fünf Boarding-Instrumentierungstests und XML/Logs hier dokumentieren. Ohne diesen Nachweis keine APK-Freigabe. Danach echten asynchronen MainActivity-Location-Callback mit generationgebundenem Regressionstest absichern und #22/#29 integrieren (Bus A → Fußweg → Bus B).
+- **Arbeit dieses Laufs:** CI-Gate anhand der tatsächlichen Workflow-Datei erneut überprüft und präzise Blockade dokumentiert; kein Produktivcode geändert, keine Tests ausgeführt, Signing/Secrets unverändert.
+
+---
+
 ## Entwicklungsabgleich – 01.12.2026, 11:24 MEZ
 
 - **Live-Abgleich:** README, AGENTS, DECISIONS, CHAT-START, Roadmap, Boarding-Abnahme, UI-Testplan, Android-CI, sieben offene Issues, zwei PRs und jüngste Commits gelesen. Main-/Schedule-Chats sind nicht vollständig direkt lesbar; keine unbekannten Anforderungen behauptet.
