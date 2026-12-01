@@ -1,5 +1,15 @@
 # Standort-Einzelabfrage: deterministischer Auswahl- und Callback-Vertrag (#28)
 
+## Verifizierter Integrationsstand – 01.12.2026, 21:20 MEZ
+
+- **Implementiert, aber noch isoliert:** `LocationFixSelection.selectBest()` wählt aus einer vollständigen Kandidatenmenge deterministisch. Das 5.000-ms-Fenster ist global an den jüngsten Fix gebunden; innerhalb entscheiden gültige gemeldete Genauigkeit, Alter und Providername. `prefers()` bleibt für paarweise Vergleiche erhalten und darf **nicht** als transitiver Comparator für Batch-Reduktion eingesetzt werden. Siehe Commits `b4a3b37`, `1595b7f` und die 15 JVM-Testmethoden in `LocationFixSelectionTest`.
+- **Nachweis:** [Android CI Run #812](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/46713818846) für `5c6dec7`: Fast-Push-CI mit JVM-Tests, Debug-Build, APK-Signaturprüfung und Lint erfolgreich (01.12.2026, 19:24 MEZ). Einzelne Testmethoden wurden nicht aus XML nachgezählt. API-35-Emulator, MVV-Live-Probes und Release-Abnahme waren **skipped**. Dieser Nachweis gilt nicht automatisch für spätere Dokumentationscommits.
+- **Noch offen in #28:** `CurrentLocationRepository.request()` verwendet den Batch-Selektor nicht. Vor produktiver Anbindung braucht es eine begrenzte Wartezeit für GPS/NETWORK, korrekte Berechtigungs-/Provider-Auswahl, frische monotone Zeitstempel, `CancellationSignal`-Abbruch, Lifecycle-Schutz und höchstens einen Ergebnis-Callback. Ein Providerfehler darf den anderen nicht verhindern. Rohfix-Auswahl darf weder Boarding bestätigen noch den Navigations-Sprungschutz umgehen.
+- **Kleinstes nächstes Arbeitspaket:** Eine separat testbare Request-Koordination mit Zustandsübergängen `pending → completed/cancelled` und Fake-Provider-Regressionen für NETWORK-vor-GPS, Timeout, doppelte Antworten, SecurityException und Cancel. Erst danach Android-Adapter integrieren und API-35-/S25-Gates ausführen. **Keine APK-Installationsfreigabe.** Signing/Secrets unverändert.
+
+---
+
+
 Stand: 30.11.2026. Grundlage: `CurrentLocationRepository.kt` auf `main` bei `b799332`. **Teilimplementierung seit 01.12.2026:** reiner, noch nicht in `request()` eingebundener `LocationFixSelection`-Vergleich mit 5-s-Qualitätsfenster und vier neuen JVM-Tests (`9b204ba`, `1231a81`). Tests nicht ausgeführt; Provider-Koordination, Timeout, Abbruch und Android-/API-35-Abnahme fehlen.
 
 ## Beobachteter Ist-Zustand
