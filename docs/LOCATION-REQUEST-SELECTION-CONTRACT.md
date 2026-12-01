@@ -32,3 +32,9 @@ Stand: 30.11.2026. Grundlage: `CurrentLocationRepository.kt` auf `main` bei `b79
 
 ## Reihenfolge / Gates
 Zuerst einen kleinen reinen Auswahlhelfer und JVM-Tests, dann Provider-Koordination mit Android-/Robolectric- oder Instrumentierungstests; anschließend API-35 und S25. Abhängigkeit zu #22 beachten. **Kein APK-/Release-Gate durch diese Spezifikation erfüllt.**
+
+## Entscheidungsblocker vor Multi-Provider-Integration (01.12.2026, 18:21 MEZ)
+
+**Nachvollziehbarer Gegenbeweis gegen eine iterative `prefers()`-Reduktion:** Drei frische Fixes mit identischer Zeitbasis: A (Alter 0 ms, Accuracy 100 m), B (Alter 4.000 ms, Accuracy 50 m), C (Alter 8.000 ms, Accuracy 1 m). Bei maximal 5.000 ms Altersdifferenz gewinnt B gegen A wegen Accuracy; C gegen B wegen Accuracy; A gegen C wegen Frische (8.000 ms Differenz). Das ist ein Zyklus, keine transitive Ordnung. Eine paarweise Schleife kann je nach Reihenfolge einen anderen Gewinner liefern. Dies ist ein **Spezifikations-/Integrationsrisiko**, kein Nachweis eines Fehlers in der noch nicht integrierten Provider-Abfrage.
+
+**Abnahmekriterien für das nächste kleine Codepaket:** (1) Eine explizite Batch-Auswahlfunktion für alle gültigen Kandidaten, die unabhängig von Eingabereihenfolge und Callback-Reihenfolge ist; (2) ein dokumentierter globaler Vorrang für Frische/Accuracy bei mehr als zwei Kandidaten, statt `prefers()` stillschweigend als Comparator zu verwenden; (3) Permutationstests für A/B/C sowie Gleichstände und ungültige Accuracy; (4) erst nach nachgewiesenen JVM-Tests die Android-Providerkoordination mit Timeout/Cancel/einmaligem Callback anbinden. Für zwei Kandidaten bleibt der bisherige Vergleichsvertrag zunächst unverändert. Kein API-35-, S25- oder APK-Freigabenachweis durch diese Dokumentation.
