@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 01.12.2026, 07:25 MEZ
+
+- **Quellen:** README, AGENTS, Roadmap, DECISIONS, Boarding-Abnahmeplan, Android-CI, offene Issues/PRs, letzte Commits, ViewModel und instrumentierte Tests erneut geprüft. Vollständige Main-/Schedule-Chats nicht direkt abrufbar.
+- **Testpaket #29:** Vierten instrumentierten Regressionstest ergänzt: ein gefälschter Journey-Key oder eine wertgleiche, aber nicht aktivierte JourneyOption-Instanz darf keine Boarding-Bestätigung auslösen und weder Generation noch Guard ändern; gültiges Boarding bleibt danach möglich. Commit `f63ab94`. Dies prüft die ViewModel-API, nicht den asynchronen MainActivity-Location-Callback.
+- **Nachweisgrenze:** Testdatei committed, **nicht ausgeführt**. Für vorherigen HEAD `70969a9` Combined-Status `statuses=[]` und PR-bezogene Workflow-Runs `workflow_runs=[]`; Push-CI damit nicht nachgewiesen. API-35 und S25 offen; keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+- **Nächste Priorität:** Instrumentierung auf API 35 mit SHA, Run-ID, Jobs und Test-XML nachweisen. Danach echte MainActivity-Callback-Generation und atomare Boarding-/ActiveLeg-/Dashboard-Integration #22/#29 inklusive Bus A → Fußweg → Bus B.
+
+---
+
 ## Entwicklungsabgleich – 01.12.2026, 05:23 MEZ
 
 - **Quellen:** README, AGENTS, DECISIONS, Roadmap, Boarding-Abnahmeplan, Android-CI, offene Issues/PRs, jüngste Commits, ViewModel und Instrumentierungstest live geprüft. Vollständige Main-/Schedule-Chats nicht direkt abrufbar.
