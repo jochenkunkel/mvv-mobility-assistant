@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 01.12.2026, 11:24 MEZ
+
+- **Live-Abgleich:** README, AGENTS, DECISIONS, CHAT-START, Roadmap, Boarding-Abnahme, UI-Testplan, Android-CI, sieben offene Issues, zwei PRs und jüngste Commits gelesen. Main-/Schedule-Chats sind nicht vollständig direkt lesbar; keine unbekannten Anforderungen behauptet.
+- **Korrigierte Agentenregel:** AGENTS.md verlangte noch, das bereits öffentliche Repository nicht ohne Freigabe auf public umzustellen, und behandelte die Lizenz als unentschieden. Die Regel wurde mit dem README-Stand (öffentlich seit 26.11.2026, Apache-2.0) abgeglichen und korrigiert, ohne Sicherheits- oder Installationsgates abzuschwächen. Commit `05ac197`.
+- **CI-Befund:** Für Ausgangs-SHA `bd9ebbc` ergab Combined Status `statuses=[]`, PR-bezogene Workflow-Abfrage `workflow_runs=[]`; beides belegt keine Push-CI. GitHub-Connector bietet hier keine allgemeine Actions-Run-Liste und keinen manuellen Workflow-Dispatch. Kein Test ausgeführt, API-35/S25 nicht nachgewiesen; keine APK-Freigabe. Signing/Secrets unverändert.
+- **Nächster Schritt:** Berechtigten `Android CI`-Release-Dispatch für aktuellen SHA außerhalb dieses Connectors ausführen, Run-ID, Jobs, fünf Boarding-Testfälle und XML belegen; dann generationgebundenen GPS-Callback und #22/#29 integrieren.
+
+---
+
 ## Entwicklungsabgleich – 01.12.2026, 09:23 MEZ
 
 - **Live-Quellen:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, BOARDING-REGRESSION-EXECUTION, Android-CI, sieben offene Issues, zwei PRs, aktuelle Commits, ViewModel und instrumentierter Test geprüft. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Inhalte angenommen.
