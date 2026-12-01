@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 02.12.2026, 00:24 MEZ
+
+- **Live-Abgleich:** README, AGENTS, Roadmap/DECISIONS, GPS-Vertrag, Android-Workflow, sieben offene Issues, zwei PRs und letzte Commits geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Anforderungen übernommen.
+- **Kleines Codepaket #28:** Rein JVM-testbarer `LocationRequestCoordinator<T>` hinzugefügt (Commit `485d95f`). Er sammelt qualifizierte Provider-Kandidaten, entscheidet bei explizitem `timeout()/complete()` mit `LocationFixSelection.selectBest()`, liefert maximal einen Terminal-Callback und verwirft nach `cancel()` späte Antworten ohne Callback. Der Aufrufer muss echte Android-Provider, Berechtigungsprüfung, monotone Zeitbasis, Deadline-Scheduling und CancellationSignals **noch anschließen**. Keine Änderung der produktiven Standortabfrage, Navigation oder Boarding.
+- **Regressionen:** Vier JVM-Tests für NETWORK-vor-GPS, doppelte/späte Ergebnisse, idempotenten Abbruch und ungültiges Alter (Commit `9ac57fc`). Tests wurden über GitHub committed, **hier nicht ausgeführt**. Eine reale Timeout-Uhr oder Android-Lifecycle-Abnahme ist damit ausdrücklich nicht implementiert.
+- **CI-Grenze:** Letzter dokumentiert belegter Fast-CI-Lauf #816 auf `6511149` erfolgreich; für die neuen Commits CI-Abschluss separat prüfen. API-35, S25, fünf Boarding-Regressionen und Release-Gate offen. **Keine APK-Installationsfreigabe.** Signing/Secrets unverändert.
+- **Nächster Schritt:** Android-Adapter für GPS/NETWORK, echte begrenzte Deadline und Provider-Cancel-Handles integrieren, Race-/Permission-Regressionen ergänzen und CI/API-35 für exakten SHA nachweisen. #29 kanonische Journey-ID vor #22 Bus A → Fußweg → Bus B bleibt P0.
+
+---
+
 ## Entwicklungsabgleich – 01.12.2026, 23:22 MEZ (Actions-Live-Nachweis)
 
 - **Live-Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, GPS-Auswahlvertrag, Android-Workflow, Issues #21–#25/#28/#29, PR #26/#27 und letzte Commits geprüft. Vollständige Main-/Schedule-Chats sind über diesen Zugriff nicht direkt lesbar; keine unbekannten Anforderungen übernommen.
