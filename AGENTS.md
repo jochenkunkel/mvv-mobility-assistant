@@ -16,9 +16,13 @@ documents; do not duplicate or contradict them.
 5. **Security:** never commit secrets, keystores, tokens, `.env` files, debug
    exports or personal data. Use GitHub Actions secrets for signing. Report
    vulnerabilities privately (`.github/SECURITY.md`).
-6. **Publication gate:** the repository may be prepared for public release,
-   but must not be switched to `public` without explicit owner approval. The
-   license is also an owner decision (see `docs/LICENSE-DECISION.md`).
+6. **Publication and installation gates:** GitHub repository visibility is
+   already **public** (since 2026-11-26), and the owner selected Apache-2.0
+   (`LICENSE`, `NOTICE`); do not treat historical private/license-decision
+   snapshots as current instructions. Public source visibility is **not** an
+   APK, release, signing or device-installation approval. Require actual CI,
+   API-35 instrumentation and device/UI evidence for the exact tested SHA
+   before any installation approval. Do not change signing or secrets.
 7. **Handoff:** update `docs/PROJECT_STATUS.md` after each relevant round with
    commit SHA, tests, CI status, open issues, blockers and next steps.
 8. **Language:** report to the owner in German, concise and factual.
