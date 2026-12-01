@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 01.12.2026, 17:21 MEZ
+
+- **Quellen:** README, AGENTS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, Standort-Einzelabfrage-Vertrag, LocationFixSelection und Tests, Android-Workflow, sieben offene Issues und zwei offene PRs geprüft. Die Commit-Suche lieferte teils ältere Ergebnisse; der tatsächlich gelesene Quelltext und die Datei-SHAs waren maßgeblich. Vollständige Main-/Schedule-Chats nicht direkt verfügbar.
+- **Testpaket #28:** Zwei JVM-Regressionen für tatsächlich gemeldete Accuracy 0 m (nicht als fehlend behandeln), negative Accuracy und negative Kandidaten-/Vergleichsalter (fail fast) ergänzt; Commit `87fa10b`. Damit zwölf Testmethoden in `LocationFixSelectionTest`. Nur Tests, keine produktive Provider-Koordination.
+- **Weiterer Prüfpunkt:** Die paarweise 5-s-Qualitätsregel ist potenziell nicht transitiv (A 0 ms/100 m, B 4.000 ms/50 m, C 8.000 ms/1 m). Vor Auswahl aus mehr als zwei Provider-Ergebnissen muss die Reihenfolgeunabhängigkeit geprüft und gegebenenfalls ein batchweiser deterministischer Selektor entworfen werden; kein unbelegter Produktivfehler, da der Helfer noch nicht eingebunden ist.
+- **Tests/CI:** Tests hier nicht ausgeführt. Combined-Status für vorherigen `711fc61`: `statuses=[]`, kein Push-CI-Beleg. Für neue SHA CI/Gradle/API-35 und S25 noch zu prüfen. Keine APK-Installationsfreigabe; Signing/Secrets unverändert.
+- **Nächster Schritt:** Zwölf JVM-Tests tatsächlich ausführen, dann nichttransitive Auswahl/Batch-Vertrag prüfen, erst danach GPS-/NETWORK-Request mit Timeout/Cancel/einmaligem Callback integrieren. P0 #22/#29 Bus A → Fußweg → Bus B und fünf API-35-Boarding-Regressionen bleiben offen.
+
+---
+
 ## Entwicklungsabgleich – 01.12.2026, 16:18 MEZ
 
 - **Quellen:** README, AGENTS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, Standort-Auswahlvertrag, tatsächlicher Auswahlhelfer und Tests, Android-CI, sieben offene Issues, zwei PRs und letzte Commits geprüft. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Anforderungen behauptet.
