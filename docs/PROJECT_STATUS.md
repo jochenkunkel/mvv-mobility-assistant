@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 01.12.2026, 04:23 MEZ
+
+- **Quellen:** Live-README, AGENTS, DECISIONS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, BOARDING-REGRESSION-EXECUTION, Android-Workflow, aktuelle offene Issues/PRs, jüngste Commits und tatsächlicher ViewModel-/Instrumentierungstest abgeglichen. Vorheriger dokumentierter Commit `238506a`. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Anforderungen behauptet.
+- **Präzise Testabdeckung #29:** `BoardingLegacyTransitionTest` prüft zwei ActivityScenario-Szenarien (Objekt→Legacy-Key mit Rotation und alte Generation; neues wertgleiches Objekt mit alter Generation). Die Assertions rufen `activeLegState.guardEnabled(...)` **direkt** auf. Sie prüfen **nicht**, ob ein real eintreffender asynchroner Standort-Callback in `MainActivity` diese Generation erfasst und gegen den aktuellen Sessionzustand validiert. Der Testname darf daher nicht als End-to-End-Nachweis für GPS-Callbacks verstanden werden.
+- **Weitere Integrationslücke #22:** Im live gelesenen `NavigationSessionViewModel` setzt `confirmBoarding(journey,stepIndex)` weiterhin nur `confirmedBoarding`, während `confirmActiveBoarding` beide Zustände aktualisiert; `isBoardingConfirmed` liest den Legacy-Pair. Ein grüner isolierter ActiveLegState-Test würde die Konsistenz des produktiven Legacy-Pfads nicht beweisen. Vor Umstellung sämtliche Activity-Aufrufer und GPS-Callback-Grenzen gemeinsam prüfen; keine isolierte Guard-Umstellung.
+- **CI-Nachweis:** Für `238506a` lieferten Combined-Status `statuses=[]` und commitbezogene PR-Workflow-Abfrage `workflow_runs=[]`; letzterer Endpunkt erfasst keine Push-Runs. Keine lokale Gradle-/Emulatorausführung in diesem Lauf. API-35, S25 und Push-CI für diesen SHA nicht nachgewiesen; keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+- **Nächstes kleines Codepaket:** Einen echten Callback-Generationstest an der Activity-/Location-Callback-Grenze ergänzen (alter Fix nach Journey-/Etappenwechsel darf weder Guard noch UI-Zustand ändern); dann `confirmBoarding`/aktive Etappe/Guard/Dashboard atomar migrieren und API-35-Release-Gate mit Run-ID und Job-XML nachweisen.
+
+---
+
 ## Entwicklungsabgleich – 01.12.2026, 00:25 MEZ
 
 - **Repo-/Kontextabgleich:** README, AGENTS, DECISIONS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, Android-Workflow, Issues #21–#25/#28/#29, PRs #26/#27 und letzte sechs Commits geprüft. Zu Beginn letzter per Commit-Suche sichtbarer Commit `8ab614d`. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
