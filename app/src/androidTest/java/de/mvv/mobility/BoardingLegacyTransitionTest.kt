@@ -112,4 +112,34 @@ class BoardingLegacyTransitionTest {
         }
     }
 
+
+    @Test fun rejectedForeignJourneyAndKeyNeverMutateActiveBoarding() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val intent = Intent(context, MainActivity::class.java)
+            .putExtra("mein_weg_test_fixture", true)
+        ActivityScenario.launch<MainActivity>(intent).use { scenario ->
+            scenario.onActivity { activity ->
+                val session = ViewModelProvider(activity)[NavigationSessionViewModel::class.java]
+                val selected = session.journeys.single()
+                val foreign = selected.copy()
+                val leg = selected.steps.indexOfFirst { !it.walking }
+                assertTrue(leg >= 0)
+                session.activateNavigationLeg(selected, leg)
+                val generation = session.activeLegState.generation
+
+                // Neither a forged key nor an equal-valued but unselected object
+                // may grant boarding or alter the active callback generation.
+                assertFalse(session.confirmActiveBoarding(selected, "forged-key", leg))
+                assertFalse(session.confirmActiveBoarding(foreign, selected.toString(), leg))
+                assertNull(session.confirmedBoarding)
+                assertTrue(session.activeLegState.generation == generation)
+                assertFalse(session.activeLegState.guardEnabled(true, generation))
+
+                // Rejections must not prevent a subsequent valid confirmation.
+                assertTrue(session.confirmActiveBoarding(selected, selected.toString(), leg))
+                assertTrue(session.activeLegState.generation == generation)
+                assertTrue(session.activeLegState.guardEnabled(true, generation))
+            }
+        }
+    }
 }
