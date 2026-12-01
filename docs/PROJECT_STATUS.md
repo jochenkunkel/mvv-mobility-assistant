@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 01.12.2026, 16:18 MEZ
+
+- **Quellen:** README, AGENTS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, Standort-Auswahlvertrag, tatsächlicher Auswahlhelfer und Tests, Android-CI, sieben offene Issues, zwei PRs und letzte Commits geprüft. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Anforderungen behauptet.
+- **Konkreter Fix #28:** In `LocationFixSelection.prefers` konnte `candidate.ageMillis - current.ageMillis` bei gültigen nichtnegativen `Long`-Extremwerten überlaufen und den Frischevorrang umkehren. Jetzt werden Differenzen ausschließlich in der jeweils nichtnegativen Richtung gebildet. Regressionen prüfen `Long.MAX_VALUE`, Alter 0/1 sowie die 5.000/5.001-ms-Grenze nahe `Long.MAX_VALUE`. Commits `7530de8` und `8411da5`. Der Helfer bleibt noch **nicht** mit Android-Providern verbunden; keine Änderung von GPS-Guard oder Boarding.
+- **Tests/CI:** Zwei neue JVM-Testmethoden hinzugefügt, hier nicht ausgeführt. GitHub-Statuschecks und Push-Workflow-/API-35-Resultate separat nachweisen; kein grüner Build behauptet. Keine APK-Installationsfreigabe, Signing/Secrets unverändert.
+- **Nächster Schritt:** `:app:testDebugUnitTest` einschließlich zehn `LocationFixSelectionTest`-Methoden für den aktuellen SHA ausführen und CI-Jobs/Logs prüfen; anschließend #28 Provider-Koordination mit Timeout/Cancel und höchstens einem Callback, sowie P0 #22/#29 Bus A → Fußweg → Bus B.
+
+---
+
 ## Entwicklungsabgleich – 01.12.2026, 15:21 MEZ
 
 - **Live-Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, Standortvertrag, Android-Workflow, sieben offene Issues und zwei offene PRs, letzte Commits sowie LocationFixSelection und JVM-Tests geprüft. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Anforderungen behauptet.
