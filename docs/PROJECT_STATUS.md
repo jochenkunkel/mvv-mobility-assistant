@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 01.12.2026, 19:21 MEZ
+
+- **Live-Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, GPS-Auswahlvertrag, tatsächlicher Kotlin-Code und JVM-Tests, Android-CI, sieben offene Issues, zwei offene PRs und letzte Commits geprüft. Vollständige Main-/Schedule-Chats sind hier nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
+- **Codepaket #28:** `LocationFixSelection.selectBest(Collection<Candidate>)` ergänzt (Commit `b4a3b37`). Anstatt den nichttransitiven paarweisen `prefers`-Vergleich zu reduzieren, wird ein globales 5.000-ms-Fenster relativ zum frischesten Fix gebildet. Innerhalb des Fensters entscheiden gültige gemeldete Accuracy, Alter und Providername. Negative Alter werden abgewiesen, `Long`-Differenzen bleiben überlaufsicher. `prefers` unverändert, Providerkoordination nicht angebunden.
+- **Regressionen:** Drei JVM-Testmethoden hinzugefügt (Commit `1595b7f`): sechs Permutationen des A/B/C-Zyklus, Gleichstände/ungültige Accuracy/leere Liste sowie negative Alter/`Long.MAX_VALUE`. Insgesamt nun 15 Methoden in `LocationFixSelectionTest`. Tests **nicht ausgeführt**; Kotlin-/Gradle-Compile noch nicht nachgewiesen.
+- **CI-/Freigabegrenze:** Für `1595b7f` Status-/PR-Workflow-Abfragen ohne belastbaren Push-CI-/API-35-Beleg. Vollständiger Release-Gate mit fünf Boarding-Regressionen und S25-Abnahme fehlt. Keine APK-Installationsfreigabe; Signing und Secrets unverändert.
+- **Nächster Schritt:** `:app:testDebugUnitTest` und `:app:lintDebug` für exakten SHA ausführen und Push-/Release-Run-ID/Jobs/Logs dokumentieren. Danach Android-GPS-/NETWORK-Request mit Timeout/Cancel/einmaligem Callback anbinden und #22/#29 Bus A → Fußweg → Bus B integrieren.
+
+---
+
 ## Entwicklungsabgleich – 01.12.2026, 17:21 MEZ
 
 - **Quellen:** README, AGENTS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, Standort-Einzelabfrage-Vertrag, LocationFixSelection und Tests, Android-Workflow, sieben offene Issues und zwei offene PRs geprüft. Die Commit-Suche lieferte teils ältere Ergebnisse; der tatsächlich gelesene Quelltext und die Datei-SHAs waren maßgeblich. Vollständige Main-/Schedule-Chats nicht direkt verfügbar.
