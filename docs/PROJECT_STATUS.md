@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 01.12.2026, 23:22 MEZ (Actions-Live-Nachweis)
+
+- **Live-Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, GPS-Auswahlvertrag, Android-Workflow, Issues #21–#25/#28/#29, PR #26/#27 und letzte Commits geprüft. Vollständige Main-/Schedule-Chats sind über diesen Zugriff nicht direkt lesbar; keine unbekannten Anforderungen übernommen.
+- **Neuer belastbarer CI-Nachweis:** [Android CI Run #816, ID 46747179143](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/46747179143) für HEAD `6511149fb25a24528cd3324bbcb3c79de535600b` (Push 01.12.2026 21:17 UTC; abgeschlossen 21:20 UTC) hat `conclusion=success`. Job-API bestätigt `preflight=success`, `build-and-test=success`; `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe`, `release-acceptance` sind **skipped**. Dies belegt Fast-CI für den HEAD vor diesem Dokumentationscommit, **keine** vollständige Release-/Geräteabnahme.
+- **Priorisierte nächste Codearbeit #28:** JVM-testbare Request-Zustandsmaschine (pending/completed/cancelled) mit Timeout, idempotentem Cancel und maximal einem Terminal-Callback; Fake-Provider-Regressionen für NETWORK-vor-GPS, doppelte/späte Ergebnisse, Permission-Entzug und SecurityException. Danach Android-Adapter für beide zulässigen Provider mit einheitlicher monotonic clock anbinden. Batch-Selektor bleibt bis dahin isoliert; keine blinde produktive Umstellung.
+- **Weitere P0-Gates:** #29 kanonische Journey-ID statt `toString()`/Objektidentität, danach #22 Activity-/GPS-/Boarding-Migration und Bus A → Fußweg → Bus B; API-35-Release-Dispatch mit fünf Boarding-Regressionen und S25-Praxistest für den exakt geprüften SHA. **Keine APK-Installationsfreigabe.** Signing/Secrets unverändert. In diesem Durchgang keine Tests lokal ausgeführt.
+
+---
+
 ## Entwicklungsabgleich – 01.12.2026, 22:16 MEZ
 
 - README, AGENTS, Roadmap, GPS-Vertrag, Android-Workflow, Issues #21–#25/#28/#29 und PR #26/#27 abgeglichen; CurrentLocationRepository und LocationFixSelection direkt gelesen. Vollständige Main-/Schedule-Chats nicht zugänglich; keine unbekannten Anforderungen behauptet.
