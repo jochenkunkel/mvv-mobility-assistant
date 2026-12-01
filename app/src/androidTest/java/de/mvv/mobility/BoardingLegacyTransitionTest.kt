@@ -88,4 +88,28 @@ class BoardingLegacyTransitionTest {
         }
     }
 
+    @Test fun repeatedActivationOfSameJourneyAndLegPreservesConfirmedBoarding() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val intent = Intent(context, MainActivity::class.java)
+            .putExtra("mein_weg_test_fixture", true)
+        ActivityScenario.launch<MainActivity>(intent).use { scenario ->
+            scenario.onActivity { activity ->
+                val session = ViewModelProvider(activity)[NavigationSessionViewModel::class.java]
+                val journey = session.journeys.single()
+                val leg = journey.steps.indexOfFirst { !it.walking }
+                assertTrue(leg >= 0)
+                session.activateNavigationLeg(journey, leg)
+                assertTrue(session.confirmActiveBoarding(journey, journey.toString(), leg))
+                val generation = session.activeLegState.generation
+
+                // Compose recomposition can select the same object and leg again.
+                // This must not revoke a real, explicitly confirmed boarding.
+                session.activateNavigationLeg(journey, leg)
+                assertTrue(session.activeLegState.generation == generation)
+                assertTrue(session.isBoardingConfirmed(journey, leg))
+                assertTrue(session.activeLegState.guardEnabled(true, generation))
+            }
+        }
+    }
+
 }
