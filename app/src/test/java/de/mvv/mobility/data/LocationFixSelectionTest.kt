@@ -28,4 +28,24 @@ class LocationFixSelectionTest {
         assertTrue(LocationFixSelection.prefers(fix(2_000, 10f, "gps"), fix(2_000, 10f, "network")))
         assertFalse(LocationFixSelection.prefers(fix(2_000, 10f, "network"), fix(2_000, 10f, "gps")))
     }
+    @Test fun exactlyFiveSecondsStillComparesReportedAccuracy() {
+        assertTrue(LocationFixSelection.prefers(fix(6_000, 3f), fix(1_000, 40f)))
+        assertFalse(LocationFixSelection.prefers(fix(1_000, 40f), fix(6_000, 3f)))
+    }
+
+    @Test fun oneMillisecondBeyondWindowPrefersFreshness() {
+        assertTrue(LocationFixSelection.prefers(fix(1_000, 40f), fix(6_001, 3f)))
+        assertFalse(LocationFixSelection.prefers(fix(6_001, 3f), fix(1_000, 40f)))
+    }
+
+    @Test fun infiniteAccuracyIsTreatedAsUnknown() {
+        assertTrue(LocationFixSelection.prefers(fix(2_000, 12f), fix(2_000, Float.POSITIVE_INFINITY)))
+        assertFalse(LocationFixSelection.prefers(fix(2_000, Float.NEGATIVE_INFINITY), fix(2_000, 12f)))
+    }
+
+    @Test fun identicalCandidatesDoNotReplaceEachOther() {
+        val candidate = fix(2_000, 12f)
+        assertFalse(LocationFixSelection.prefers(candidate, candidate))
+    }
+
 }
