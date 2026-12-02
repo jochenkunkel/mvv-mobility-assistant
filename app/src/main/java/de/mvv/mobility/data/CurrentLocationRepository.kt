@@ -10,6 +10,7 @@ import android.os.Looper
 import android.os.Build
 import android.os.SystemClock
 import android.os.CancellationSignal
+import java.util.concurrent.atomic.AtomicBoolean
 
 /** Foreground-only location helpers. No background tracking or persistence. */
 object CurrentLocationRepository {
@@ -117,7 +118,10 @@ object CurrentLocationRepository {
             onResult(null)
             return {}
         }
-        val listener = LocationListener { fix -> onResult(fix) }
+        val active = AtomicBoolean(true)
+        val listener = LocationListener { fix ->
+            if (active.get()) onResult(fix)
+        }
         val registered = mutableListOf<String>()
         for (provider in providers) {
             try {
@@ -141,8 +145,18 @@ object CurrentLocationRepository {
             }.getOrNull()
         }.filter { isFreshFix(it, 30_000L)
         }.minByOrNull { ageMillis(it) ?: Long.MAX_VALUE }
-        if (cached != null) onResult(cached)
-        val stop: () -> Unit = { manager.removeUpdates(listener) }
+        if (cached != null && active.get()) onResult(cached)
+        val stop: () -> Unit = {
+            if (active.getAndSet(false)) {
+                try {
+                    manager.removeUpdates(listener)
+                } catch (_: SecurityException) {
+                    // Permission may have been revoked while the UI was stopping.
+                } catch (_: IllegalArgumentException) {
+                    // Provider/listener state may already have been removed.
+                }
+            }
+        }
         return stop
     }
 
