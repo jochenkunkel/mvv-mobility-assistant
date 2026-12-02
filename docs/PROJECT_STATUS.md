@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 02.12.2026, 01:24 MEZ
+
+- **Quellen:** Live-`main`, README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, Standort-Vertrag, CurrentLocationRepository, Koordinator und JVM-Tests, Android-Workflow, sieben offene Issues, zwei PRs und jüngste Commits gelesen. Vollständige Main-/Schedule-Chats sind hier nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
+- **Kleines Testpaket #28:** Zwei JVM-Regressionen für (a) späten GPS-Callback nach bereits erfolgtem NETWORK-Abschluss und (b) reentranten Callback, der selbst `complete()/cancel()/offer()` aufruft, hinzugefügt (Commit `5d56c47`). Damit sechs Koordinator-Testmethoden. Produktive Android-Provider-Abfrage unverändert; echte Deadline und CancellationSignals fehlen weiterhin.
+- **Verifikation:** Tests in diesem Lauf **nicht ausgeführt**. Commit-Status-API und PR-gefilterte Workflow-Abfrage für vorherigen HEAD `d25de0a` lieferten jeweils leere Listen; daraus lässt sich kein Push-CI-Ergebnis ableiten. Für `5d56c47` muss der tatsächliche Actions-Push-Lauf mit Jobs/Schritten separat geprüft werden. Letzter dokumentiert erfolgreicher Fast-CI-Lauf #816 auf `6511149`, nicht auf neuem Code. API-35, S25, fünf Boarding-Regressionen und Release-Gate offen. **Keine APK-Installationsfreigabe.** Signing/Secrets unverändert.
+- **Nächste Priorität:** Koordinator mit GPS/NETWORK, zeitlich begrenztem Handler-Timeout und abbrechbaren Android-Requests verbinden; SecurityException/Permission-Entzug testen. Danach #29 Journey-ID und #22 Bus A → Fußweg → Bus B, Release-Dispatch/API-35/S25.
+
+---
+
 ## Entwicklungsabgleich – 02.12.2026, 00:24 MEZ
 
 - **Live-Abgleich:** README, AGENTS, Roadmap/DECISIONS, GPS-Vertrag, Android-Workflow, sieben offene Issues, zwei PRs und letzte Commits geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Anforderungen übernommen.
