@@ -51,4 +51,29 @@ class LocationRequestCoordinatorTest {
         request.timeout()
         assertEquals(listOf<String?>(null), results)
     }
+    @Test fun completedRequestRejectsLateProvidersAndKeepsSingleResult() {
+        val results = mutableListOf<String?>()
+        val request = LocationRequestCoordinator<String> { results.add(it) }
+        assertTrue(request.offer(quality(100, 25f, "network"), "network"))
+        request.complete()
+        assertFalse(request.offer(quality(0, 1f, "gps"), "late-gps"))
+        request.cancel()
+        request.timeout()
+        assertEquals(listOf("network"), results)
+    }
+
+    @Test fun callbackMayReenterCoordinatorWithoutSecondDelivery() {
+        val results = mutableListOf<String?>()
+        lateinit var request: LocationRequestCoordinator<String>
+        request = LocationRequestCoordinator { value ->
+            results.add(value)
+            request.complete()
+            request.cancel()
+            assertFalse(request.offer(quality(0, 1f, "gps"), "late"))
+        }
+        assertTrue(request.offer(quality(100, 10f, "network"), "network"))
+        request.complete()
+        assertEquals(listOf("network"), results)
+    }
+
 }
