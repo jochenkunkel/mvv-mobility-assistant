@@ -72,6 +72,26 @@ class LocationFreshnessInstrumentedTest {
     }
 
 
+    @Test fun cachedProviderSelectionPrefersAccuracyWithinFiveSeconds() {
+        val network = de.mvv.mobility.data.LocationFixSelection.Candidate(1_000L, 80f, "network")
+        val gps = de.mvv.mobility.data.LocationFixSelection.Candidate(4_000L, 8f, "gps")
+        assertEquals(gps, de.mvv.mobility.data.LocationFixSelection.selectBest(listOf(network, gps)))
+        assertEquals(gps, de.mvv.mobility.data.LocationFixSelection.selectBest(listOf(gps, network)))
+    }
+
+    @Test fun cachedProviderSelectionExcludesAccurateButTooOldFix() {
+        val network = de.mvv.mobility.data.LocationFixSelection.Candidate(500L, 90f, "network")
+        val staleGps = de.mvv.mobility.data.LocationFixSelection.Candidate(5_501L, 2f, "gps")
+        assertEquals(network, de.mvv.mobility.data.LocationFixSelection.selectBest(listOf(network, staleGps)))
+    }
+
+    @Test fun cachedProviderSelectionDoesNotChainQualityWindows() {
+        val fresh = de.mvv.mobility.data.LocationFixSelection.Candidate(0L, 100f, "network")
+        val middle = de.mvv.mobility.data.LocationFixSelection.Candidate(4_000L, 50f, "fused")
+        val tooOld = de.mvv.mobility.data.LocationFixSelection.Candidate(8_000L, 1f, "gps")
+        assertEquals(middle, de.mvv.mobility.data.LocationFixSelection.selectBest(listOf(tooOld, middle, fresh)))
+    }
+
     @Test fun foregroundFreshnessRejectsStaleAndFutureProviderFixes() {
         val now = SystemClock.elapsedRealtimeNanos()
         val wall = System.currentTimeMillis()
