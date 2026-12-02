@@ -92,6 +92,20 @@ class LocationFreshnessInstrumentedTest {
         assertEquals(middle, de.mvv.mobility.data.LocationFixSelection.selectBest(listOf(tooOld, middle, fresh)))
     }
 
+    @Test fun requestCacheFreshnessUsesThirtySecondBoundary() {
+        val now = SystemClock.elapsedRealtimeNanos()
+        val wall = System.currentTimeMillis()
+        val inside = fix(now - 29_000_000_000L, wall)
+        val outside = fix(now - 31_000_000_000L, wall)
+        val future = fix(now + 2_000_000_000L, wall)
+
+        // request() uses 30 seconds; foreground observation allows 120 seconds.
+        assertTrue(CurrentLocationRepository.isFreshFix(inside, 30_000L))
+        assertFalse(CurrentLocationRepository.isFreshFix(outside, 30_000L))
+        assertFalse(CurrentLocationRepository.isFreshFix(future, 30_000L))
+        assertTrue(CurrentLocationRepository.isFreshFix(outside))
+    }
+
     @Test fun foregroundFreshnessRejectsStaleAndFutureProviderFixes() {
         val now = SystemClock.elapsedRealtimeNanos()
         val wall = System.currentTimeMillis()
