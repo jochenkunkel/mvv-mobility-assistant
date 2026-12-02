@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 02.12.2026, 07:21 MEZ
+
+- **Live-Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, Android-Workflow, aktuelle Standortimplementierung, sieben offene Issues, zwei offene PRs und jüngste Commits geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Anforderungen übernommen.
+- **Codefix #28:** `CurrentLocationRepository.kt` schützt jetzt **alle** `isProviderEnabled`-Abfragen in `request()` und `observeForeground()` durch `isProviderAvailable` gegen `SecurityException` und `IllegalArgumentException`. Ein wegfallender Provider wird als nicht verfügbar behandelt, statt die Standortanforderung beim Providerstatus-Check unbehandelt abzubrechen. Commit `5915da680064d7817ea6fae27b02d4b75b550b9e`. Bestehende Registrierungscatches bleiben erhalten; Verhalten der GPS-/NETWORK-Updates unverändert.
+- **Grenzen:** Keine JVM-/Android-Tests in diesem Lauf ausgeführt; kein neuer CI-Erfolg belegt. `request()` hat weiterhin keinen Timeout, kein Cancel-Handle und keine gemeinsame GPS-/NETWORK-Auswahl. Eine Berechtigungsänderung beim `checkSelfPermission`-Aufruf ist separat zu bewerten. Der zuletzt dokumentierte Fast-CI-Erfolg #816 bezieht sich auf älteren Code. API-35, S25 und Release-Abnahme offen. **Keine APK-Installationsfreigabe.** Signing/Secrets unverändert.
+- **Nächster Schritt:** Testbare Permission-/Provider-Fakes und Regression für Exceptions beim Status-Check; anschließend Deadline, CancellationSignals und Koordinatorintegration. Danach #29 und #22 (Bus A → Fußweg → Bus B).
+
+---
+
 ## Entwicklungsabgleich – 02.12.2026, 06:16 MEZ
 
 - **Quellen:** Live-README, AGENTS, CHAT-START, DECISIONS, IMPLEMENTATION-ROADMAP, Android-Workflow, CurrentLocationRepository, LocationRequestCoordinator, LocationFixSelection, offene Issues #21–#25/#28/#29 und PRs #26/#27 abgeglichen. Die GitHub-Commit-Suche liefert ältere, nicht die jüngsten HEAD-Commits; Datei-API bestätigt den aktuellen Stand. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
