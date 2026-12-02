@@ -62,40 +62,81 @@ object CurrentLocationRepository {
             false
         }
 
+    /** One-shot foreground fix: race available providers with a shared deadline. */
+    @SuppressLint("MissingPermission")
     fun request(context: Context, onResult: (Location?) -> Unit) {
         if (!hasPermission(context)) {
             onResult(null)
             return
         }
         val manager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
-        val provider = when {
-            isProviderAvailable(manager, LocationManager.GPS_PROVIDER) &&
-                isGranted(context, Manifest.permission.ACCESS_FINE_LOCATION) ->
-                LocationManager.GPS_PROVIDER
-            isProviderAvailable(manager, LocationManager.NETWORK_PROVIDER) -> LocationManager.NETWORK_PROVIDER
-            else -> null
-        }
-        if (provider == null) {
+        val providers = listOfNotNull(
+            LocationManager.GPS_PROVIDER.takeIf {
+                isGranted(context, Manifest.permission.ACCESS_FINE_LOCATION) &&
+                    isProviderAvailable(manager, it)
+            },
+            LocationManager.NETWORK_PROVIDER.takeIf { isProviderAvailable(manager, it) }
+        )
+        if (providers.isEmpty()) {
             onResult(null)
             return
         }
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                manager.getCurrentLocation(provider, CancellationSignal(), context.mainExecutor) {
-                    // getCurrentLocation can return a cached fix; never present an
-                    // old position as current navigation input.
-                    onResult(it?.takeIf { fix -> isFreshFix(fix, 30_000L) })
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            val fixes = providers.mapNotNull { provider ->
+                try {
+                    @Suppress("DEPRECATION")
+                    manager.getLastKnownLocation(provider)
+                } catch (_: SecurityException) {
+                    null
+                } catch (_: IllegalArgumentException) {
+                    null
                 }
-            } else {
-                @Suppress("DEPRECATION")
-                onResult(manager.getLastKnownLocation(provider)?.takeIf {
-                    isFreshFix(it)
-                })
+            }.filter { isFreshFix(it, 30_000L) }
+            onResult(fixes.minByOrNull { ageMillis(it) ?: Long.MAX_VALUE })
+            return
+        }
+
+        val handler = android.os.Handler(Looper.getMainLooper())
+        val signals = providers.map { CancellationSignal() }
+        val finished = AtomicBoolean(false)
+        val coordinator = LocationRequestCoordinator<Location> { selected ->
+            if (finished.compareAndSet(false, true)) {
+                signals.forEach { it.cancel() }
+                onResult(selected)
             }
-        } catch (_: SecurityException) {
-            onResult(null)
-        } catch (_: IllegalArgumentException) {
-            onResult(null)
+        }
+        var pending = providers.size
+        val deadline = Runnable { coordinator.timeout() }
+        handler.postDelayed(deadline, 8_000L)
+        providers.forEachIndexed { index, provider ->
+            fun response(fix: Location?) {
+                if (!finished.get() && fix != null && isFreshFix(fix, 30_000L)) {
+                    val age = ageMillis(fix)
+                    if (age != null) {
+                        coordinator.offer(
+                            LocationFixSelection.Candidate(
+                                ageMillis = age,
+                                accuracyMeters = fix.accuracy.takeIf { fix.hasAccuracy() },
+                                provider = provider
+                            ), fix
+                        )
+                    }
+                }
+                pending--
+                if (pending == 0) {
+                    handler.removeCallbacks(deadline)
+                    coordinator.complete()
+                }
+            }
+            try {
+                manager.getCurrentLocation(provider, signals[index], context.mainExecutor) { fix ->
+                    response(fix)
+                }
+            } catch (_: SecurityException) {
+                response(null)
+            } catch (_: IllegalArgumentException) {
+                response(null)
+            }
         }
     }
     /**
