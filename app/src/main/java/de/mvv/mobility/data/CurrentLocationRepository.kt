@@ -13,9 +13,17 @@ import android.os.CancellationSignal
 
 /** Foreground-only location helpers. No background tracking or persistence. */
 object CurrentLocationRepository {
+    /** Permission can disappear while a foreground request is being prepared. */
+    private fun isGranted(context: Context, permission: String): Boolean =
+        try {
+            context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
+        } catch (_: SecurityException) {
+            false
+        }
+
     fun hasPermission(context: Context): Boolean =
-        context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
-        context.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+        isGranted(context, Manifest.permission.ACCESS_FINE_LOCATION) ||
+            isGranted(context, Manifest.permission.ACCESS_COARSE_LOCATION)
 
     fun ageMillis(fix: Location, nowElapsedNanos: Long = SystemClock.elapsedRealtimeNanos(),
         nowWallMillis: Long = System.currentTimeMillis()): Long? =
@@ -60,7 +68,7 @@ object CurrentLocationRepository {
         val manager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
         val provider = when {
             isProviderAvailable(manager, LocationManager.GPS_PROVIDER) &&
-                context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ->
+                isGranted(context, Manifest.permission.ACCESS_FINE_LOCATION) ->
                 LocationManager.GPS_PROVIDER
             isProviderAvailable(manager, LocationManager.NETWORK_PROVIDER) -> LocationManager.NETWORK_PROVIDER
             else -> null
@@ -100,8 +108,7 @@ object CurrentLocationRepository {
         val manager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
         // Listen to GPS and network concurrently. GPS-only updates can pause for
         // tens of seconds outdoors/near buildings even when network fixes exist.
-        val fine = context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) ==
-            PackageManager.PERMISSION_GRANTED
+        val fine = isGranted(context, Manifest.permission.ACCESS_FINE_LOCATION)
         val providers = listOfNotNull(
             LocationManager.GPS_PROVIDER.takeIf { fine && isProviderAvailable(manager, it) },
             LocationManager.NETWORK_PROVIDER.takeIf { isProviderAvailable(manager, it) }
