@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 02.12.2026, 14:20 MEZ
+
+- **Quellen:** README, Implementierungs-Roadmap, DECISIONS, PROJECT_STATUS, Android-Workflow, aktuelle GPS-Implementierung, LocationFixSelection, offene Issues/PRs und letzte Commits geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Inhalte übernommen.
+- **Codepaket #28:** Commit `a87a467` bindet `LocationFixSelection.selectBest` für den **Foreground-Cache** an: bei vollständig monotonic datierten, frischen GPS-/NETWORK-Fixes bevorzugt die Auswahl eine gemeldete bessere Genauigkeit innerhalb des 5-s-Qualitätsfensters statt blind den jüngsten Fix. Für Legacy-/gemischte Zeitbasen bleibt die bisherige Neueste-zuerst-Auswahl erhalten. Die Live-Listener- und Einzelrequest-Pfade wurden nicht umgestellt. Die Auswahl nutzt einen gemeinsamen monotonic Snapshot.
+- **Verifikation/Restrisiko:** Statische Änderung, **keine Tests ausgeführt**, keine bestätigte Push-CI für diesen SHA, keine API-35-/S25-Abnahme. Die Cache-Qualitätswahl braucht einen instrumentierten Regressionstest für zwei Provider, Zeitfenster und gemischte Zeitbasen. Keine APK-/Releasefreigabe. Signing/Secrets unverändert.
+- **Nächster Schritt:** Regression für Cache-Auswahl plus JVM-/API-35-Testlauf, danach `request()` mit echter Deadline, GPS/NETWORK und CancellationSignals integrieren; #29 und #22 bleiben P0.
+
+---
+
 ## Entwicklungsabgleich – 02.12.2026, 13:16 MEZ
 
 - **Live-Abgleich:** GitHub-`main` bei `f3e8b1d`, README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, Android-Workflow, Issues #21–#25/#28/#29, PRs #26/#27 und aktuelle GPS-Implementierung geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Inhalte übernommen.
