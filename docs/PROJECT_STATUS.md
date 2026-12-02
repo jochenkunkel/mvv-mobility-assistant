@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 02.12.2026, 15:20 MEZ
+
+- **Quellen:** README, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, Android-Workflow, GPS-Repository, LocationFixSelection, vorhandene Instrumentierungstests, offene Issues/PRs und jüngste Commits erneut geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Inhalte übernommen.
+- **Testpaket #28:** Commit `d177001` ergänzt drei Android-Instrumentierungstests in `LocationFreshnessInstrumentedTest`: Genauigkeit gewinnt innerhalb 5 s unabhängig von Provider-Reihenfolge; ein 5.001 s älterer Fix wird ausgeschlossen; Qualitätsfenster dürfen nicht über Zwischenfixes verkettet werden. Die Tests rufen `LocationFixSelection.selectBest` direkt auf und prüfen **nicht** die tatsächliche LocationManager-Registrierung oder gemischte Zeitbasen.
+- **Verifikation:** GitHub-Commit erfolgreich geschrieben; JVM-/Android-Tests in diesem Lauf **nicht ausgeführt**. Push-CI kann mit der verfügbaren PR-gefilterten Run-Abfrage nicht vollständig nachgewiesen werden. Für aktuellen SHA kein API-35-/S25-/Release-Nachweis; **keine APK-Installationsfreigabe**. Signing/Secrets unverändert.
+- **Nächster Schritt:** Instrumentierung auf API 35 ausführen und Job-Ergebnisse auf exakt aktuellem SHA sichern; danach `CurrentLocationRepository.request()` mit Deadline, GPS/NETWORK, CancellationSignals und Regressionen integrieren. #29 und #22 bleiben P0.
+
+---
+
 ## Entwicklungsabgleich – 02.12.2026, 14:20 MEZ
 
 - **Quellen:** README, Implementierungs-Roadmap, DECISIONS, PROJECT_STATUS, Android-Workflow, aktuelle GPS-Implementierung, LocationFixSelection, offene Issues/PRs und letzte Commits geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Inhalte übernommen.
