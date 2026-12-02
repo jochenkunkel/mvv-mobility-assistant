@@ -119,4 +119,21 @@ class LocationFixSelectionTest {
         }
     }
 
+    @Test fun batchSelectionFallsBackToFreshnessWhenEveryAccuracyIsInvalid() {
+        val older = fix(4_000, Float.NaN, "gps")
+        val fresher = fix(1_000, null, "network")
+        val negative = fix(2_000, -3f, "other")
+        val candidates = listOf(older, fresher, negative)
+        // No valid accuracy: the freshest fix must win, regardless of arrival order.
+        assertTrue(LocationFixSelection.selectBest(candidates) == fresher)
+        assertTrue(LocationFixSelection.selectBest(candidates.reversed()) == fresher)
+    }
+
+    @Test fun batchSelectionUsesProviderTieBreakIndependentOfInputOrder() {
+        val gps = fix(1_000, 10f, "gps")
+        val network = fix(1_000, 10f, "network")
+        assertTrue(LocationFixSelection.selectBest(listOf(network, gps)) == gps)
+        assertTrue(LocationFixSelection.selectBest(listOf(gps, network)) == gps)
+    }
+
 }
