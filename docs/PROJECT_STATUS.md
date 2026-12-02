@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 02.12.2026, 06:16 MEZ
+
+- **Quellen:** Live-README, AGENTS, CHAT-START, DECISIONS, IMPLEMENTATION-ROADMAP, Android-Workflow, CurrentLocationRepository, LocationRequestCoordinator, LocationFixSelection, offene Issues #21–#25/#28/#29 und PRs #26/#27 abgeglichen. Die GitHub-Commit-Suche liefert ältere, nicht die jüngsten HEAD-Commits; Datei-API bestätigt den aktuellen Stand. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
+- **Neuer statischer Fehlerbefund #28:** `CurrentLocationRepository.request()` prüft `manager.isProviderEnabled(...)` **vor** dem vorhandenen `try`-Block. `observeForeground()` macht dieselbe Providerprüfung vor seinen providerbezogenen `try`-Blöcken. Ein `SecurityException`/Providerstatus-Race in dieser Phase wird deshalb nicht von der vorgesehenen Fehlerbehandlung abgefangen. Zusätzlich ist der `getCurrentLocation`-Callback nicht gegen einen nachträglichen Permission-Entzug oder einen schon beendeten UI-Request abgesichert. Dies ist ein statisch identifizierter Robustheitsmangel, kein nachgewiesener Crash auf dem S25.
+- **Nächstes kleines Implementierungspaket:** Providerstatus/Permission-Snapshot durch eine testbare Adapter-Grenze kapseln; `SecurityException` und `IllegalArgumentException` bei *jeder* Providerstatusabfrage und Registrierung behandeln. Danach GPS/NETWORK mit gemeinsamer Deadline, idempotentem Cancel-Handle und dem vorhandenen `LocationRequestCoordinator` verbinden. Regressionen müssen Permission-Race **vor Registrierung**, nur Coarse, Provider-Deaktivierung, späte Antwort und Cancel vor/nach Timeout umfassen. `observeForeground()` darf dabei nicht versehentlich seine bisherigen parallelen Updates verlieren.
+- **Tests/CI:** In diesem Lauf keine JVM- oder Android-Tests ausgeführt, kein neuer CI-Erfolg belegt. Der zuletzt dokumentierte Fast-CI-Run #816 gilt nur für `6511149`. API-35, S25, fünf Boarding-Regressionen und Release-Gate bleiben offen. **Keine APK-Installationsfreigabe.** Signing/Secrets unverändert.
+- **P0 danach:** #29 stabile fachliche Journey-ID, anschließend #22 Bus A → Fußweg → Bus B und GPS-Generation-Guards.
+
+---
+
 ## Entwicklungsabgleich – 02.12.2026, 05:16 MEZ
 
 - **Live-Abgleich:** README, AGENTS, CHAT-START, DECISIONS, IMPLEMENTATION-ROADMAP, Standort-Auswahlvertrag, CurrentLocationRepository, LocationRequestCoordinator und zwölf JVM-Testmethoden, Android-Workflow, sieben offene Issues, zwei offene PRs und letzte Commits geprüft. Vollständige Main-/Schedule-Chats sind hier nicht direkt zugänglich; keine unbekannten Inhalte übernommen.
