@@ -1,3 +1,12 @@
+
+## Entwicklungsabgleich – 02.12.2026, 12:17 MEZ
+
+- **Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, GPS-Implementierung, Android-Freshness-Test, letzte Commits, offene Issues und PRs #26/#27 geprüft. Main-/Schedule-Chats sind nicht vollständig direkt lesbar; keine unbekannten Anforderungen behauptet.
+- **Codefix #28:** `CurrentLocationRepository.observeForeground` leitet Provider-Callbacks nur noch bei aktivem Listener **und frischem Fix** an den UI-Consumer weiter. Dadurch können veraltete oder in der Zukunft datierte Provider-Fixes nicht als Live-Position für Routenfortschritt erscheinen. Die vorhandene Grenze von `LocationFreshness.MAX_AGE_MILLIS` (120 s) bleibt unverändert. Commit `f9db8af`.
+- **Regression:** `LocationFreshnessInstrumentedTest.foregroundFreshnessRejectsStaleAndFutureProviderFixes` prüft 150 s alte, 2 s alte und 60 s zukünftige Fixes; Testfixture nach Abgleich mit dem tatsächlichen 120-s-Vertrag korrigiert. Commits `22da6f3`, `8819c35`. Dies ist ein Test der verwendeten Freshness-Bedingung, **kein** simulierter Android-Listener-Lifecycle-Test.
+- **Nachweisgrenzen:** Keine Gradle-/Android-/API-35-/S25-Tests in diesem Lauf ausgeführt. Combined Status für den bisherigen HEAD `82c1545` leer und PR-gefilterte Workflow-Abfrage leer; das beweist nichts über Push-CI. Aktuellen neuen HEAD und Push-Workflow gesondert prüfen. **Keine APK-Installations-/Releasefreigabe.** Signing/Secrets unverändert.
+- **Nächster Schritt:** Test auf API 35 ausführen und Push-CI mit Job-Conclusions belegen. Danach echten Foreground-Listener-Test (verspätete Callbacks, Stop, frische vs. alte Positionen) und den noch isolierten GPS/NETWORK-Einzelrequest-Koordinator mit Timeout/CancellationSignals integrieren; #29/#22 Boarding-Migration bleibt P0.
+
 ## Entwicklungsabgleich – 02.12.2026, 11:15 MEZ
 
 - **Quellen:** Live-README, AGENTS, Roadmap, Projektstatus, Android-Workflow, CurrentLocationRepository, LocationRequestCoordinator und Testdatei, offene Issues/PRs sowie Commit-Suche abgeglichen. Die Commit-Suche lieferte ältere Ergebnisse; der aktuelle Dateistand wurde über die Contents-API geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Inhalte behauptet.
