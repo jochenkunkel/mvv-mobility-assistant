@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 02.12.2026, 13:16 MEZ
+
+- **Live-Abgleich:** GitHub-`main` bei `f3e8b1d`, README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, Android-Workflow, Issues #21–#25/#28/#29, PRs #26/#27 und aktuelle GPS-Implementierung geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Inhalte übernommen.
+- **Konkreter Integrationsbefund #28 (statische Codeprüfung):** `CurrentLocationRepository.request()` verwendet weiterhin ausschließlich einen Provider (GPS bevorzugt), erzeugt ein nicht gespeichertes `CancellationSignal()`, liefert keinen Abbruch-Handle und besitzt keine eigene Deadline. Der bereits getestete `LocationRequestCoordinator` und `LocationFixSelection.selectBest()` werden dort noch nicht aufgerufen. Der Foreground-Cache wählt mit `minByOrNull(ageMillis)` nur den jüngsten Fix, obwohl der Kommentar Qualitätspräferenz verspricht; die separate Qualitätsauswahl ist nicht integriert. Kein Gerätefehler oder Testresultat daraus abgeleitet.
+- **Abgegrenztes nächstes Codepaket:** Alle `CurrentLocationRepository.request`-Aufrufer und Thread-/Lifecycle-Verträge prüfen. Dann API mit idempotentem Cancel-Handle, gemeinsamer endlicher Deadline und separaten GPS-/NETWORK-CancellationSignals auf API 30+ anbinden. Monotone Zeitbasis pro Abschluss, Permission-/Provider-Races, genau eine Terminal-Zustellung und konsequentes Aufräumen sicherstellen. Den Foreground-Cache erst nach gesondertem Auswahl-/Zeitbasis-Regressionstest umstellen; keine ungetestete Änderung am Live-GPS-Pfad.
+- **Testfälle:** NETWORK vor GPS; nur Coarse; beide Providerfehler; Entzug während Registrierung; Abbruch vor/nach Timeout; verspätete/duplizierte Callbacks; Cache mit frischer ungenauer und minimal älterer genauer Position; gemischte Zeitbasis. JVM-Tests, API-35-Instrumentierung und S25-Abnahme getrennt nachweisen.
+- **Verifikation:** In diesem Durchgang keine Gradle-/API-35-/S25-Tests ausgeführt. GitHub-Workflow enthält Push-Fast-CI; die verfügbare commitbezogene Run-Abfrage erfasst nur PR-Runs und ist kein Push-Nachweis. **Keine APK-/Releasefreigabe.** Signing/Secrets unverändert. #29 (kanonische Journey-ID) und #22 (Bus A → Fußweg → Bus B) bleiben P0.
+
+---
+
 
 ## Entwicklungsabgleich – 02.12.2026, 12:17 MEZ
 
