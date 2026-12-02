@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 02.12.2026, 17:25 MEZ
+
+- **Quellen:** README, AGENTS, CHAT-START, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, Android-Workflow, GPS-Qualitätsauswahl und JVM-Test, sieben offene Issues, zwei offene PRs und letzte Commits abgeglichen. Eine Datei `docs/ROADMAP.md` existiert nicht; maßgeblich ist `docs/IMPLEMENTATION-ROADMAP.md`. Main-/Schedule-Chatverläufe sind nicht vollständig direkt lesbar; keine unbekannten Anforderungen übernommen.
+- **Testpaket #28:** Commit `aefd253` ergänzt zwei JVM-Regressionen in `LocationFixSelectionTest`: ausschließlich ungültige/fehlende Genauigkeitswerte führen deterministisch zur frischesten Position; bei gleichem Alter und gleicher Genauigkeit entscheidet der Provider-Name unabhängig von der Eingangsreihenfolge. Produktivcode unverändert.
+- **CI-Nachweis:** `fetch_commit_workflow_runs(event=push)` für den vorherigen HEAD `341f8d7` lieferte keine Runs; der Connector kann Push explizit abfragen, ein leeres Ergebnis ist jedoch kein Erfolg. Für `aefd253` ebenfalls keine Push-Runs zurückgeliefert. In diesem Lauf **keine Tests tatsächlich ausgeführt**. API-35-Emulator nur bei manuellem Release-Lauf oder v*-Tag; keine S25-Abnahme, **keine APK-Installationsfreigabe**. Signing/Secrets unverändert.
+- **Nächster Schritt:** JVM-Tests `gradle :app:testDebugUnitTest` und API-35-Instrumentierung tatsächlich ausführen; Push-/Release-Run und Job-Ergebnisse für exakt denselben SHA dokumentieren. Danach GPS/NETWORK-Einzelrequest mit Deadline und CancellationSignals integrieren; #29 und #22 bleiben P0.
+
+---
+
 ## Entwicklungsabgleich – 02.12.2026, 16:17 MEZ
 
 - **Quellen:** README, AGENTS, CHAT-START, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, Android-Workflow, aktuelle GPS-Implementierung, Instrumentierungstests, offene Issues/PRs und jüngste Commits live abgeglichen. Main-/Schedule-Chats sind nicht vollständig direkt lesbar; keine unbekannten Anforderungen behauptet.
