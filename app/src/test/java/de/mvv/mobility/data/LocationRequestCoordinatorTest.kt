@@ -147,4 +147,29 @@ class LocationRequestCoordinatorTest {
         assertEquals(listOf("measured"), results)
     }
 
+    @Test fun concurrentCompletionAndCancellationNeverDeliverTwice() {
+        // Repeatedly race terminal operations without assuming which thread wins.
+        repeat(100) {
+            val results = java.util.concurrent.atomic.AtomicInteger(0)
+            val request = LocationRequestCoordinator<String> { results.incrementAndGet() }
+            request.offer(quality(100, 10f, "network"), "network")
+            val start = java.util.concurrent.CountDownLatch(1)
+            val workers = listOf(
+                Thread { start.await(); request.complete() },
+                Thread { start.await(); request.timeout() },
+                Thread { start.await(); request.cancel() }
+            )
+            workers.forEach { it.start() }
+            start.countDown()
+            workers.forEach {
+                it.join(2_000)
+                assertFalse("Terminal race must not deadlock", it.isAlive)
+            }
+            assertTrue("At most one callback after terminal race", results.get() <= 1)
+            assertFalse(request.offer(quality(0, 1f, "gps"), "late"))
+            request.complete()
+            assertTrue(results.get() <= 1)
+        }
+    }
+
 }
