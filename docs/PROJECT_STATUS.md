@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 02.12.2026, 11:15 MEZ
+
+- **Quellen:** Live-README, AGENTS, Roadmap, Projektstatus, Android-Workflow, CurrentLocationRepository, LocationRequestCoordinator und Testdatei, offene Issues/PRs sowie Commit-Suche abgeglichen. Die Commit-Suche lieferte ältere Ergebnisse; der aktuelle Dateistand wurde über die Contents-API geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Inhalte behauptet.
+- **Testpaket #28:** Commit `05bca8e66325b228430cd15803ce211160ab5d46` ergänzt einen JVM-Regressionstest für ein zeitgleich eintreffendes Provider-Angebot und Deadline-Abschluss (100 Wiederholungen). Erwartet: genau ein terminaler Callback, nur null oder rechtzeitig angebotener Fix, keine nachträgliche Annahme. Damit 14 Testmethoden in `LocationRequestCoordinatorTest`. Produktivcode unverändert.
+- **Statischer Befund:** `CurrentLocationRepository.request()` verwendet weiter nur einen Provider ohne wirksame Deadline oder Cancel-Handle; `observeForeground()` reicht Listener-Fixes ohne Frischeprüfung weiter. Koordinatorintegration ist weiterhin offen.
+- **Tests/CI:** JVM-/Android-Tests in diesem Lauf nicht ausgeführt. Commit-Workflow-Abfrage ist PR-gefiltert und kann Push-CI nicht vollständig belegen; kein neuer grüner Build behauptet. API-35, S25 und Release-Abnahme offen. **Keine APK-Installationsfreigabe.** Signing/Secrets unverändert.
+- **Nächster Schritt:** Produktive GPS-/NETWORK-Einzelrequestintegration mit Deadline, CancellationSignals und Permission-Race-Tests; anschließend #29 Journey-ID und #22 Bus A → Fußweg → Bus B.
+
+---
+
 ## Entwicklungsabgleich – 02.12.2026, 10:19 MEZ
 
 - **Quellen:** Live-README, AGENTS, PROJECT_STATUS, IMPLEMENTATION-ROADMAP, DECISIONS, CHAT-START, Standortcode und Koordinator, Android-CI-Workflow, sieben offene Issues, zwei offene PRs sowie jüngste Commit-Historie geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Anforderungen behauptet.
