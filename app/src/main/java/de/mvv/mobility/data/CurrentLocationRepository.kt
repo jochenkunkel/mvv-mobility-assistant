@@ -120,7 +120,9 @@ object CurrentLocationRepository {
         }
         val active = AtomicBoolean(true)
         val listener = LocationListener { fix ->
-            if (active.get()) onResult(fix)
+            // A provider can deliver an old cached position after registration.
+            // Never forward it as a live foreground fix for route progress.
+            if (active.get() && isFreshFix(fix)) onResult(fix)
         }
         val registered = mutableListOf<String>()
         for (provider in providers) {
