@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 02.12.2026, 08:24 MEZ
+
+- **Quellen:** Live-README, AGENTS, PROJECT_STATUS, IMPLEMENTATION-ROADMAP, DECISIONS, Android-Workflow, Standortimplementierung, Koordinator, offene Issues und PRs geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
+- **Codefix #28:** Permission-Abfragen in `CurrentLocationRepository.kt` über `isGranted()` zentralisiert. `SecurityException` beim `checkSelfPermission` wird als fehlende Berechtigung behandelt; `request()` und `observeForeground()` verwenden den sicheren Fine-Check. Commit `db4e217d0bfb4470bb977741879e3aa34ed94039`. Keine Änderung an Signing oder Secrets.
+- **Test-/Freigabegrenze:** Keine JVM-/Android-Tests in diesem Lauf ausgeführt. GitHub-PR-gefilterte Workflowabfrage ist kein vollständiger Push-CI-Nachweis. Letzter dokumentierter Fast-CI-Erfolg #816 bezieht sich auf älteren Code. Für den neuen HEAD sind CI, API-35, S25 und Release-Abnahme offen; **keine APK-Installationsfreigabe**.
+- **Nächster Schritt:** Testbare Permission-Fakes/Regressionen für Exception und Entzug während Setup; dann GPS/NETWORK-Adapter mit Deadline und CancellationSignals, anschließend #29 Journey-ID und #22 Bus A → Fußweg → Bus B.
+
+---
+
 ## Entwicklungsabgleich – 02.12.2026, 07:21 MEZ
 
 - **Live-Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, Android-Workflow, aktuelle Standortimplementierung, sieben offene Issues, zwei offene PRs und jüngste Commits geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Anforderungen übernommen.
