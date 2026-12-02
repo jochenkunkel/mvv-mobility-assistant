@@ -76,4 +76,32 @@ class LocationRequestCoordinatorTest {
         assertEquals(listOf("network"), results)
     }
 
+    @Test fun callbackRunsOutsideCoordinatorMonitor() {
+        var monitorHeld = true
+        lateinit var request: LocationRequestCoordinator<String>
+        request = LocationRequestCoordinator { monitorHeld = Thread.holdsLock(request) }
+        request.offer(quality(100, 10f, "network"), "network")
+        request.complete()
+        assertFalse("Application callbacks must not run under the coordinator lock", monitorHeld)
+    }
+
+    @Test fun throwingCallbackDoesNotReopenCompletedRequest() {
+        var callbacks = 0
+        val request = LocationRequestCoordinator<String> {
+            callbacks++
+            throw IllegalStateException("consumer failed")
+        }
+        request.offer(quality(100, 10f, "network"), "network")
+        try {
+            request.complete()
+            org.junit.Assert.fail("Callback failure should propagate")
+        } catch (_: IllegalStateException) {
+            // Terminal state must already be committed before invoking the callback.
+        }
+        request.timeout()
+        request.cancel()
+        assertFalse(request.offer(quality(0, 1f, "gps"), "late"))
+        assertEquals(1, callbacks)
+    }
+
 }
