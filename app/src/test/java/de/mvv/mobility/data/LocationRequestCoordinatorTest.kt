@@ -172,4 +172,33 @@ class LocationRequestCoordinatorTest {
         }
     }
 
+    @Test fun providerOfferRacingWithDeadlineNeverMutatesCompletedSelection() {
+        repeat(100) {
+            val delivered = java.util.concurrent.atomic.AtomicInteger(0)
+            val values = java.util.concurrent.CopyOnWriteArrayList<String?>()
+            val request = LocationRequestCoordinator<String> {
+                delivered.incrementAndGet()
+                values.add(it)
+            }
+            val start = java.util.concurrent.CountDownLatch(1)
+            val provider = Thread {
+                start.await()
+                request.offer(quality(100, 10f, "network"), "network")
+            }
+            val deadline = Thread { start.await(); request.timeout() }
+            provider.start()
+            deadline.start()
+            start.countDown()
+            provider.join(2_000)
+            deadline.join(2_000)
+            assertFalse("Provider worker must finish", provider.isAlive)
+            assertFalse("Deadline worker must finish", deadline.isAlive)
+            assertEquals("Exactly one terminal callback", 1, delivered.get())
+            assertTrue(values.single() == null || values.single() == "network")
+            assertFalse(request.offer(quality(0, 1f, "gps"), "late-gps"))
+            request.complete()
+            assertEquals(1, delivered.get())
+        }
+    }
+
 }
