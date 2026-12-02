@@ -146,7 +146,28 @@ object CurrentLocationRepository {
                 manager.getLastKnownLocation(provider)
             }.getOrNull()
         }.filter { isFreshFix(it, 30_000L)
-        }.minByOrNull { ageMillis(it) ?: Long.MAX_VALUE }
+        }.let { fixes ->
+            // Compare a single monotonic snapshot: prefer an accurate fix within
+            // five seconds of the freshest one, never an arbitrarily old fix.
+            // Legacy fixes without elapsed timestamps retain newest-first
+            // behavior because mixed wall/elapsed time bases are not comparable.
+            val nowElapsed = SystemClock.elapsedRealtimeNanos()
+            if (fixes.all { it.elapsedRealtimeNanos > 0L }) {
+                val candidates = fixes.mapNotNull { fix ->
+                    ageMillis(fix, nowElapsed)?.let { age ->
+                        LocationFixSelection.Candidate(
+                            ageMillis = age,
+                            accuracyMeters = fix.accuracy.takeIf { fix.hasAccuracy() },
+                            provider = fix.provider ?: ""
+                        ) to fix
+                    }
+                }
+                val best = LocationFixSelection.selectBest(candidates.map { it.first })
+                candidates.firstOrNull { it.first == best }?.second
+            } else {
+                fixes.minByOrNull { ageMillis(it) ?: Long.MAX_VALUE }
+            }
+        }
         if (cached != null && active.get()) onResult(cached)
         val stop: () -> Unit = {
             if (active.getAndSet(false)) {
