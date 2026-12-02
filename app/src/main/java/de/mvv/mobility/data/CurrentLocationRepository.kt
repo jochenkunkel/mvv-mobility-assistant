@@ -1,6 +1,7 @@
 package de.mvv.mobility.data
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.PackageManager
 import android.location.Location
@@ -101,6 +102,9 @@ object CurrentLocationRepository {
      * Receives fresh positions while the caller is foreground-active.
      * Call the returned function on STOP/disposal to prevent background updates.
      */
+    // Permission is checked before registration; every LocationManager call is guarded
+    // against revocation races with SecurityException handling or runCatching.
+    @SuppressLint("MissingPermission")
     fun observeForeground(context: Context, onResult: (Location?) -> Unit): () -> Unit {
         if (!hasPermission(context)) {
             onResult(null)
