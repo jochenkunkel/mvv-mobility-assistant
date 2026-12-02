@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 02.12.2026, 04:21 MEZ
+
+- **Quellen:** Live-README, AGENTS, CHAT-START, IMPLEMENTATION-ROADMAP, DECISIONS, Standortvertrag, CurrentLocationRepository, Koordinator/Selektor und Tests, Android-CI-Workflow, sieben offene Issues und zwei offene PRs geprüft. Die GitHub-Commit-Suche liefert nicht zuverlässig die jüngsten HEAD-Commits; Datei-API und explizite Commit-SHAs sind belastbarer. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
+- **Testpaket #28:** Zwei neue JVM-Regressionen für Reihenfolgeunabhängigkeit dreier Provider-Kandidaten und Bevorzugung gemeldeter Accuracy gegenüber fehlender Accuracy innerhalb des Qualitätsfensters (b9e1401). Damit zwölf Testmethoden in LocationRequestCoordinatorTest. Produktivcode unverändert.
+- **Offener Funktionsblocker:** Der Koordinator ist weiter isoliert; CurrentLocationRepository.request() nutzt nur einen Provider, gibt kein Cancel-Handle zurück und hat keine eigene Deadline. Die neuen Tests belegen keine Android-Integration. Nächster konkreter Code-Schritt: Request-API mit idempotentem Cancel-Handle und Handler-Deadline; GPS und NETWORK nach Permission/Providerstatus parallel anfragen, CancellationSignals aufräumen, monotone Zeitbasis erzwingen und genau einen Terminal-Callback ausliefern.
+- **Tests/CI:** JVM-Tests in diesem Durchgang nicht ausgeführt. GitHub-Workflow für Push ist anhand der hier verfügbaren PR-gefilterten Run-Abfrage nicht vollständig nachweisbar. Letzter dokumentiert erfolgreicher Fast-CI-Run #816 auf altem SHA 6511149; für b9e1401 kein bestätigter Erfolg. API-35, S25, Release und Boarding-End-to-End offen. **Keine APK-Installationsfreigabe.** Signing/Secrets unverändert.
+- **Weitere P0:** #29 kanonische Journey-ID vor #22 Bus A → Fußweg → Bus B, inklusive Generation-/Callback-Races und API-35-Boarding-Regression.
+
+---
+
 ## Entwicklungsabgleich – 02.12.2026, 03:20 MEZ
 
 - **Quellen:** Live-README, AGENTS, Implementierungs-Roadmap, Standort-Vertrag, Projektstatus, offene Issues #21–#25/#28/#29, PRs #26/#27, Commit-Suche und Koordinator samt Tests gelesen. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
