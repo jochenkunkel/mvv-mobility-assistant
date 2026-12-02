@@ -123,4 +123,28 @@ class LocationRequestCoordinatorTest {
         request.complete()
         assertEquals(listOf("network"), results)
     }
+    @Test fun providerArrivalOrderDoesNotChangeSelection() {
+        val samples = listOf(
+            quality(300, 75f, "network") to "network",
+            quality(600, 8f, "gps") to "gps",
+            quality(6_500, 1f, "stale") to "stale"
+        )
+        for (order in listOf(samples, samples.reversed(), listOf(samples[1], samples[2], samples[0]))) {
+            val results = mutableListOf<String?>()
+            val request = LocationRequestCoordinator<String> { results.add(it) }
+            order.forEach { (candidate, value) -> assertTrue(request.offer(candidate, value)) }
+            request.timeout()
+            assertEquals(listOf("gps"), results)
+        }
+    }
+
+    @Test fun missingAccuracyDoesNotOutrankReportedAccuracyWithinWindow() {
+        val results = mutableListOf<String?>()
+        val request = LocationRequestCoordinator<String> { results.add(it) }
+        assertTrue(request.offer(LocationFixSelection.Candidate(0, null, "network"), "unknown"))
+        assertTrue(request.offer(quality(1_000, 30f, "gps"), "measured"))
+        request.complete()
+        assertEquals(listOf("measured"), results)
+    }
+
 }
