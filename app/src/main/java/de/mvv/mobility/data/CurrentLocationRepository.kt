@@ -42,6 +42,16 @@ object CurrentLocationRepository {
         else fix.time > previous.time
     }
 
+    /** Provider availability can race with permission revocation or provider removal. */
+    private fun isProviderAvailable(manager: LocationManager, provider: String): Boolean =
+        try {
+            manager.isProviderEnabled(provider)
+        } catch (_: SecurityException) {
+            false
+        } catch (_: IllegalArgumentException) {
+            false
+        }
+
     fun request(context: Context, onResult: (Location?) -> Unit) {
         if (!hasPermission(context)) {
             onResult(null)
@@ -49,10 +59,10 @@ object CurrentLocationRepository {
         }
         val manager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
         val provider = when {
-            manager.isProviderEnabled(LocationManager.GPS_PROVIDER) &&
+            isProviderAvailable(manager, LocationManager.GPS_PROVIDER) &&
                 context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ->
                 LocationManager.GPS_PROVIDER
-            manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER) -> LocationManager.NETWORK_PROVIDER
+            isProviderAvailable(manager, LocationManager.NETWORK_PROVIDER) -> LocationManager.NETWORK_PROVIDER
             else -> null
         }
         if (provider == null) {
@@ -93,8 +103,8 @@ object CurrentLocationRepository {
         val fine = context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) ==
             PackageManager.PERMISSION_GRANTED
         val providers = listOfNotNull(
-            LocationManager.GPS_PROVIDER.takeIf { fine && manager.isProviderEnabled(it) },
-            LocationManager.NETWORK_PROVIDER.takeIf { manager.isProviderEnabled(it) }
+            LocationManager.GPS_PROVIDER.takeIf { fine && isProviderAvailable(manager, it) },
+            LocationManager.NETWORK_PROVIDER.takeIf { isProviderAvailable(manager, it) }
         )
         if (providers.isEmpty()) {
             onResult(null)
