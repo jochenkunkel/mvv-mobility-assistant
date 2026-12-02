@@ -104,4 +104,23 @@ class LocationRequestCoordinatorTest {
         assertEquals(1, callbacks)
     }
 
+
+    @Test fun staleAccurateFixDoesNotBeatFreshNetworkOutsideWindow() {
+        val results = mutableListOf<String?>()
+        val request = LocationRequestCoordinator<String> { results.add(it) }
+        assertTrue(request.offer(quality(6_001, 1f, "gps"), "old-gps"))
+        assertTrue(request.offer(quality(0, 60f, "network"), "fresh-network"))
+        request.timeout()
+        assertEquals(listOf("fresh-network"), results)
+    }
+
+    @Test fun cancelAfterCompletionDoesNotRevokeDeliveredResult() {
+        val results = mutableListOf<String?>()
+        val request = LocationRequestCoordinator<String> { results.add(it) }
+        assertTrue(request.offer(quality(100, 10f, "network"), "network"))
+        request.complete()
+        request.cancel()
+        request.complete()
+        assertEquals(listOf("network"), results)
+    }
 }
