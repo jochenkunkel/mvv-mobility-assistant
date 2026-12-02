@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 02.12.2026, 02:22 MEZ
+
+- **Quellen:** Live-`main` (zu Beginn `eedd80d`), README, AGENTS, PROJECT_STATUS, IMPLEMENTATION-ROADMAP, DECISIONS, CHAT-START, Standort-Vertrag, Android-Workflow, sieben offene Issues, zwei offene PRs, letzte Commits sowie `LocationRequestCoordinator` und seine JVM-Tests. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine erfundenen Anforderungen.
+- **Testpaket #28:** Zwei neue JVM-Regressionen in `LocationRequestCoordinatorTest` committed (`b33c01a`): Callback darf den Koordinator-Monitor nicht halten; eine Exception aus dem Consumer-Callback darf einen abgeschlossenen Request nicht erneut öffnen oder einen zweiten Callback verursachen. Damit acht Koordinator-Testmethoden. Kein produktiver Android-Code geändert.
+- **CI-/Teststand:** Tests in diesem Lauf **nicht ausgeführt**. Für `b33c01a` liefern Combined-Status und PR-gefilterte Workflow-Abfrage leere Listen; **Push-CI ist damit unbekannt, nicht fehlgeschlagen und nicht erfolgreich bestätigt**. Letzter dokumentiert erfolgreicher Fast-CI-Lauf bleibt #816 auf `6511149`. API-35, S25 und Release-Abnahme fehlen. **Keine APK-Installationsfreigabe.** Signing/Secrets unverändert.
+- **Nächste Priorität:** Tatsächlichen Push-Actions-Lauf mit Jobs/Schritten prüfen und JVM-Tests ausführen; dann Android-GPS/NETWORK-Adapter mit Deadline, Provider-CancellationSignals und Permission-Races implementieren. #29 kanonische Journey-ID vor #22 Bus A → Fußweg → Bus B bleibt P0.
+
+---
+
 ## Entwicklungsabgleich – 02.12.2026, 01:24 MEZ
 
 - **Quellen:** Live-`main`, README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, Standort-Vertrag, CurrentLocationRepository, Koordinator und JVM-Tests, Android-Workflow, sieben offene Issues, zwei PRs und jüngste Commits gelesen. Vollständige Main-/Schedule-Chats sind hier nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
