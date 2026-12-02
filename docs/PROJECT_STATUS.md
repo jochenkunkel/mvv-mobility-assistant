@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 02.12.2026, 03:20 MEZ
+
+- **Quellen:** Live-README, AGENTS, Implementierungs-Roadmap, Standort-Vertrag, Projektstatus, offene Issues #21–#25/#28/#29, PRs #26/#27, Commit-Suche und Koordinator samt Tests gelesen. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
+- **Testpaket #28:** Zwei neue JVM-Regressionen prüfen (1) dass ein >5 s älterer genauer GPS-Fix den frischen NETWORK-Fix nicht verdrängt und (2) dass `cancel()` nach erfolgreichem Abschluss die bereits erfolgte einmalige Zustellung nicht widerruft. Commit `3ad2833`; damit zehn Testmethoden in `LocationRequestCoordinatorTest`. Produktivcode unverändert.
+- **Test-/CI-Grenze:** Keine JVM-Tests in diesem Lauf ausgeführt. Commit-Status und PR-gefilterte Workflow-Abfrage für `3ad2833` sind keine vollständige Push-Actions-Abfrage; ohne tatsächlichen Push-Run samt Jobs/Logs kein neuer CI-Erfolgsnachweis. Letzter dokumentiert erfolgreicher Fast-CI-Run #816 auf älterem SHA `6511149`. API-35, S25, Release und Boarding-End-to-End weiterhin offen. **Keine APK-Installationsfreigabe.** Signing/Secrets unverändert.
+- **Nächste Priorität:** Tatsächlichen Push-Actions-Run zum exakten SHA nachweisen, dann GPS/NETWORK-Android-Adapter mit Deadline, Permission-Races und CancellationSignals anschließen und testen; anschließend #29 Journey-ID und #22 Bus A → Fußweg → Bus B.
+
+---
+
 ## Entwicklungsabgleich – 02.12.2026, 02:22 MEZ
 
 - **Quellen:** Live-`main` (zu Beginn `eedd80d`), README, AGENTS, PROJECT_STATUS, IMPLEMENTATION-ROADMAP, DECISIONS, CHAT-START, Standort-Vertrag, Android-Workflow, sieben offene Issues, zwei offene PRs, letzte Commits sowie `LocationRequestCoordinator` und seine JVM-Tests. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine erfundenen Anforderungen.
