@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 02.12.2026, 10:19 MEZ
+
+- **Quellen:** Live-README, AGENTS, PROJECT_STATUS, IMPLEMENTATION-ROADMAP, DECISIONS, CHAT-START, Standortcode und Koordinator, Android-CI-Workflow, sieben offene Issues, zwei offene PRs sowie jüngste Commit-Historie geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Anforderungen behauptet.
+- **Testpaket #28:** Commit `a2f35357f06992eb9c53f88670f41ad8d441741d` ergänzt einen JVM-Concurrency-Test: 100 zeitgleich gestartete Races aus `complete()`, `timeout()` und `cancel()`; höchstens eine Zustellung, keine Annahme verspäteter Provider-Fixes, kein Deadlock. Testdatei aus GitHub zurückgelesen; damit 13 Testmethoden. Android-Produktivcode unverändert.
+- **Tests/CI:** JVM-Test **nicht ausgeführt**. Combined-Status `statuses=[]` und PR-gefilterte Workflowabfrage `workflow_runs=[]` für `a2f3535`; beide sind **kein Push-CI-Nachweis**. Der letzte dokumentiert erfolgreiche Fast-CI-Lauf #816 auf altem SHA `6511149`. API-35, S25, Release und Boarding-End-to-End weiter offen. **Keine APK-Installationsfreigabe.** Signing/Secrets unverändert.
+- **Nächster konkreter Schritt:** Tatsächlichen Push-Actions-Lauf und JVM-Testergebnis für neuen HEAD prüfen; danach Android-GPS/NETWORK-Einzelrequest mit Deadline, CancellationSignals und Permission-Races produktiv integrieren, anschließend #29 Journey-ID vor #22 Bus A → Fußweg → Bus B.
+
+---
+
 ## Entwicklungsabgleich – 02.12.2026, 08:24 MEZ
 
 - **Quellen:** Live-README, AGENTS, PROJECT_STATUS, IMPLEMENTATION-ROADMAP, DECISIONS, Android-Workflow, Standortimplementierung, Koordinator, offene Issues und PRs geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
