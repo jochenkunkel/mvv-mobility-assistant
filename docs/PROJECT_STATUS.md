@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 02.12.2026, 19:20 MEZ
+
+- **Quellen:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, Android-Workflow, sieben offene Issues, zwei offene PRs und letzte Commits geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
+- **CI-Nachweis für GPS-Lint-Fix:** GitHub Actions meldet für Code-Commit `8f19fc4b9d33e9842a53886495c041677dd7f3e3` einen abgeschlossenen **erfolgreichen Push-Workflow**: [Run #46933025517](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/46933025517). Damit ist die zuvor dokumentierte rote Fast-CI nach dem Lint-Fix auf diesem SHA wieder grün. Der Workflow ist **Fast-CI**: Preflight, Unit/Debug-Build, Signaturprüfung und Lint; API-35-Emulator, MVV-Live-Probes und Release-Gates werden bei normalen Pushes nicht ausgeführt.
+- **Aktueller HEAD vor diesem Status-Commit:** `ef66f5f676abfbf6f022b15fa119a0c93a9da432`; `fetch_commit_workflow_runs(event=push)` liefert für diesen Dokumentations-Commit keine Runs. Daher kein CI-Erfolg für HEAD behauptet. In diesem Durchgang keine Tests lokal ausgeführt.
+- **Arbeitspaket:** CI-Blockade aufgelöst und Nachweis in der gemeinsamen Übergabe dokumentiert; kein Produktivcode verändert. Nächster Schritt: aktuellen HEAD samt CI prüfen, danach GPS-Einzelrequest GPS/NETWORK mit gemeinsamer Deadline/CancellationSignals und Integrationstests. #29 (Journey-ID) und #22 (Bus A → Fußweg → Bus B) bleiben P0.
+- **Freigabe:** Keine API-35-/S25-Abnahme für den aktuellen Stand, **keine APK-Installationsfreigabe**. Signing/Secrets unverändert.
+
+---
+
 ## Entwicklungsabgleich – 02.12.2026, 18:21 MEZ
 
 - **Quellen:** README, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, Android-Workflow, Issues/PRs, GPS-Code und GitHub-Actions-Push-Run #853 für `cd7a160` geprüft. Die Commit-Suche lieferte veraltete Treffer; die Dateien wurden direkt aus dem Default-Branch gelesen. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Inhalte angenommen.
