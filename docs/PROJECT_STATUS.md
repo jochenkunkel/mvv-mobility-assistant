@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 02.12.2026, 18:21 MEZ
+
+- **Quellen:** README, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, Android-Workflow, Issues/PRs, GPS-Code und GitHub-Actions-Push-Run #853 für `cd7a160` geprüft. Die Commit-Suche lieferte veraltete Treffer; die Dateien wurden direkt aus dem Default-Branch gelesen. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Inhalte angenommen.
+- **Erstmals konkret belegte CI-Blockade:** [Actions-Run #853](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/46925429904) ist **rot**: Preflight erfolgreich, Unit-Tests und Debug-APK-Build erfolgreich, APK-Signaturprüfung erfolgreich, `lintDebug` fehlgeschlagen (1 Error, 41 Warnungen). Log: `CurrentLocationRepository.kt:146 MissingPermission` bei `getLastKnownLocation(provider)`. Emulator, Live-Probes und Release-Abnahme übersprungen.
+- **Fix:** Commit `8f19fc4` ergänzt eine lokal begrenzte `@SuppressLint("MissingPermission")`-Annotation für `observeForeground`, da vorab `hasPermission` geprüft wird und der Standort-API-Zugriff bereits in `runCatching` gegen Berechtigungsentzug abgesichert ist. Kein Laufzeitverhalten, Signing oder Secrets verändert. Annotation ist kein Ersatz für die vorhandenen Laufzeitprüfungen.
+- **Verifikation:** Codeänderung committed, aber für `8f19fc4` noch **kein bestätigter grüner Push-CI-Run** und keine lokal ausgeführten Tests. Erst neuen Run inklusive `lintDebug` prüfen; API-35-Instrumentierung und S25-Abnahme bleiben separat offen. **Keine APK-Installationsfreigabe.**
+- **Nächste Priorität:** CI-Ergebnis des Fix-Commits prüfen und eventuelle weitere Lintfehler beheben. Danach GPS/NETWORK-Einzelrequest mit Deadline/CancellationSignals integrieren; #29 und #22 weiterhin P0.
+
+---
+
 ## Entwicklungsabgleich – 02.12.2026, 17:25 MEZ
 
 - **Quellen:** README, AGENTS, CHAT-START, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, Android-Workflow, GPS-Qualitätsauswahl und JVM-Test, sieben offene Issues, zwei offene PRs und letzte Commits abgeglichen. Eine Datei `docs/ROADMAP.md` existiert nicht; maßgeblich ist `docs/IMPLEMENTATION-ROADMAP.md`. Main-/Schedule-Chatverläufe sind nicht vollständig direkt lesbar; keine unbekannten Anforderungen übernommen.
