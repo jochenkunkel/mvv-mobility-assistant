@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 02.12.2026, 16:17 MEZ
+
+- **Quellen:** README, AGENTS, CHAT-START, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, Android-Workflow, aktuelle GPS-Implementierung, Instrumentierungstests, offene Issues/PRs und jüngste Commits live abgeglichen. Main-/Schedule-Chats sind nicht vollständig direkt lesbar; keine unbekannten Anforderungen behauptet.
+- **Testpaket #28:** Commit `c84a655` ergänzt `requestCacheFreshnessUsesThirtySecondBoundary` in `LocationFreshnessInstrumentedTest`: 29 s alter Fix wird für den Einzelrequest akzeptiert, 31 s alter und zukünftiger Fix abgewiesen; 31 s bleibt innerhalb des separaten 120-s-Foreground-Vertrags. Dies testet die verwendete Freshness-Hilfsfunktion, **nicht** die tatsächliche LocationManager-Callback-Integration.
+- **Verifikation:** GitHub-Schreiboperation bestätigt. Gradle/JVM/API-35/S25-Tests in diesem Durchgang **nicht ausgeführt**. Der Push-CI-Status ist ohne zugehörigen vollständigen Actions-Run und Job-Ergebnisse nicht belegt. Keine APK-Installations-/Releasefreigabe; Signing und Secrets unverändert.
+- **Nächster Schritt:** Test auf API 35 ausführen und Job/Run-ID für exakt aktuellen HEAD dokumentieren; danach `CurrentLocationRepository.request()` mit parallelen GPS-/NETWORK-Requests, Deadline, Cancel-Handle und Permission-Race-Regressionen integrieren. #29 und #22 bleiben P0.
+
+---
+
 ## Entwicklungsabgleich – 02.12.2026, 15:20 MEZ
 
 - **Quellen:** README, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, Android-Workflow, GPS-Repository, LocationFixSelection, vorhandene Instrumentierungstests, offene Issues/PRs und jüngste Commits erneut geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Inhalte übernommen.
