@@ -71,4 +71,15 @@ class LocationFreshnessInstrumentedTest {
         assertFalse(CurrentLocationRepository.isNewer(first, monotonic))
     }
 
+
+    @Test fun foregroundFreshnessRejectsStaleAndFutureProviderFixes() {
+        val now = SystemClock.elapsedRealtimeNanos()
+        val wall = System.currentTimeMillis()
+        val stale = fix(now - 45_000_000_000L, wall)
+        val recent = fix(now - 2_000_000_000L, wall)
+        val future = fix(now + 60_000_000_000L, wall)
+        assertFalse(CurrentLocationRepository.isFreshFix(stale))
+        assertTrue(CurrentLocationRepository.isFreshFix(recent))
+        assertFalse(CurrentLocationRepository.isFreshFix(future))
+    }
 }
