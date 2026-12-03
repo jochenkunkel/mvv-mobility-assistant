@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 03.12.2026, 13:24 MEZ
+
+- **Quellen:** README, AGENTS, CHAT-START, DECISIONS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, aktuelle `CurrentLocationRepository.kt`, sieben offene Issues, zwei PRs und letzte Commits geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt verfügbar; keine neuen Chat-Anforderungen behauptet.
+- **Neuer verifizierter CI-Nachweis:** [Android CI #881](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47094803039) für HEAD `97af0e109c16a8dd9a270ff0e790f29ff76f4d58` ist `completed/success`. Jobs `preflight` und `build-and-test` erfolgreich; darin Unit-Tests/Debug-APK, APK-Signatur-/Paketprüfung und Lint erfolgreich. `emulator-smoke-test`, beide MVV-Live-Probes und `release-acceptance` **skipped**. Keine API-35-/S25-Abnahme, **keine APK-Installationsfreigabe**.
+- **Gezielter Quellcodebefund #28:** Die One-Shot-API `request()` liefert einen idempotenten Cancel-Handle; Providerantworten, Registrierungsfehler und Timeout werden auf den Main-Looper serialisiert. `responded[index]` verhindert doppeltes Herunterzählen von `pending`. Der `cancel`-Handle setzt `finished` sofort und plant Signal-/Deadline-Cleanup auf dem Main-Looper. In `MainActivity` verwendet der dokumentierte Vordergrundpfad hingegen `observeForeground` mit `DisposableEffect`; die repositoryweite One-Shot-Callsite-Abdeckung ist weiterhin **nicht nachgewiesen**. GitHub-Code-Suche nach `currentLocationRepository.request` fand keinen belastbaren Aufrufnachweis (Groß-/Kleinschreibung/andere Aufrufsyntax möglich), deshalb keine blinde UI-Änderung.
+- **Nächstes kleines Code-/Testpaket:** Vollständige Callsite-Suche über lokalen Checkout oder GitHub-Tree; nur tatsächlich aktive One-Shot-Aufrufer mit Cancel-Handle im passenden Lifecycle verbinden. Anschließend deterministische Fake-LocationManager-/Looper-Tests für doppelte GPS-Callbacks vor NETWORK, Cancel vor Callback, Timeout, Berechtigungsentzug und verspätete Ergebnisse. P0 #29 (kanonische Journey-ID) und #22 (Bus A → Fußweg → Bus B) bleiben offen.
+- **Ausführung:** Präzise CI-/Codeanalyse und Statuspflege; keine lokalen Gradle-/Gerätetests, keine Produktivcodeänderung. Signing/Secrets unverändert. Für diesen Dokumentationscommit liegt noch kein eigener CI-Nachweis vor.
+
+---
+
 ## Entwicklungsabgleich – 03.12.2026, 12:19 MEZ
 
 - **Quellen:** README, DECISIONS, IMPLEMENTATION-ROADMAP, CHAT-START, PROJECT_STATUS, GPS-Repository, MainActivity-Callsite, sieben offene Issues (#21–#25, #28, #29), zwei PRs (#26/#27) und Push-Actions-Jobliste geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Anforderungen übernommen. Die Commit-Suche lieferte ältere Treffer, daher aktuelle Dateien direkt aus main gelesen.
