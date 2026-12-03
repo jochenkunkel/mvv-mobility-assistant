@@ -99,10 +99,10 @@ object CurrentLocationRepository {
         val handler = android.os.Handler(Looper.getMainLooper())
         val signals = providers.map { CancellationSignal() }
         val finished = AtomicBoolean(false)
-        var deadline: Runnable? = null
+        lateinit var deadline: Runnable
         val coordinator = LocationRequestCoordinator<Location> { selected ->
             if (finished.compareAndSet(false, true)) {
-                deadline?.let(handler::removeCallbacks)
+                handler.removeCallbacks(deadline)
                 signals.forEach { it.cancel() }
                 onResult(selected)
             }
