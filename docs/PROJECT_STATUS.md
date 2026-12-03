@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 03.12.2026, 03:23 MEZ
+
+- **Quellen:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, offene Issues #21–#25/#28/#29, PRs #26/#27 und SHA-bezogene Push-Actions erneut geprüft. Die Commit-Suche lieferte ältere Treffer; vollständige Main-/Schedule-Chats waren nicht direkt zugänglich.
+- **GPS-CI:** [Push-Run #864](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47011007237) für Code-SHA 1a81596 wurde abgebrochen (cancelled), nicht erfolgreich. [Push-Run #865](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47011019078) für nachfolgenden Status-SHA 9179f04 ist completed/success: preflight und build-and-test erfolgreich; Emulator, beide MVV-Live-Probes und Release-Abnahme übersprungen. Dieser Branchstand enthält den GPS-Serialisierungsfix, ist aber keine API-35- oder S25-Abnahme.
+- **Nächster Schritt:** Echte Regressionen für gleichzeitige Provider-Callbacks, Timeout und Callback nach Abbruch im Requestpfad; danach Lifecycle-Cancellation. P0 #29 (Journey-ID) und #22 (Bus A → Fußweg → Bus B) bleiben offen.
+- **Ausführung:** Keine lokalen Gradle-/Emulator-/Gerätetests, keine Produktivcodeänderung. Keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+
+---
+
 ## Entwicklungsabgleich – 03.12.2026, 02:22 MEZ
 
 - **Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, GPS-Quellcode, offene Issues #21–#25/#28/#29, PRs #26/#27 und Push-Actions geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
