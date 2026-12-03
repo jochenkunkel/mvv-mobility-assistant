@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 03.12.2026, 17:24 MEZ
+
+- **Quellen:** README, DECISIONS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, offene Issues und PRs, letzte Commits sowie Push-Actions für `c8af4b3` geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Chat-Inhalte angenommen.
+- **Neuer offener Nutzerbefund:** [Issue #30](https://github.com/jochenkunkel/mvv-mobility-assistant/issues/30) beschreibt den fehlenden kompakten **Design-5-In-Bus-Fahrmodus** nach „Eingestiegen“: irreführendes „Abfahrt vorbei“, fehlende Restzeit bis zum richtigen Ausstieg, Haltestellenfortschritt und Warnungen. Das ist eine neue **P1-Produktpriorität** neben den bestehenden P0 #29/#22; ohne Journey-/Etappenidentität keine blind implementierte Haltestellen- oder ETA-Anzeige. Nächstes risikoarmes UI-Paket: bestätigten Boarding-Zustand gegen die vorhandenen Screen-Callsites prüfen, falsche Pre-Boarding-Karte im bestätigten Zustand unterdrücken und einen UI-Zustandstest ergänzen. Danach auf echte Journey-Stopdaten gestützten Countdown/Stopfortschritt mit expliziter Prognosekennzeichnung aufbauen und Screenshot-Abnahme gegen Design 5.
+- **CI-Nachweis:** [Android CI #886](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47137681073) für `c8af4b362d28b6a1ffe025d21d31909988cef43f`: completed/success; preflight und build-and-test (Unit, Debug-APK, Signatur-/Paketprüfung, Lint) erfolgreich; emulator-smoke-test, beide MVV-Live-Probes und release-acceptance **skipped**. Damit ist der GPS-Main-Looper-Fix `60d849e` im Fast-CI kompiliert und getestet, aber die neue Callback-Semantik **nicht** durch spezifische Android-/Looper-Regressionen abgenommen.
+- **Ausführung:** Repositoryweite Priorisierung und CI-Jobprüfung dokumentiert; keine lokalen Tests oder Produktivcodeänderungen. Für diesen Dokumentationscommit ist CI separat zu prüfen. **Keine APK-Installationsfreigabe.** Signing/Secrets unverändert.
+- **Nächste Priorität:** (1) Main-Looper-/Cancel-vor-Auslieferung-Regression für #28, (2) #29 kanonische Journey-ID und #22 Bus A → Fußweg → Bus B, (3) #30 Design-5-Fahrmodus mit echten Daten und Zustands-/Screenshottests, (4) API-35 und S25-Abnahme.
+
+---
+
 ## Entwicklungsabgleich – 03.12.2026, 16:21 MEZ
 
 - **Abgleich:** README, DECISIONS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, GPS-Quellcode, sieben offene Issues, zwei PRs und jüngste Commits gelesen. Main-/Schedule-Chats nicht vollständig zugänglich; keine unbelegten Anforderungen.
