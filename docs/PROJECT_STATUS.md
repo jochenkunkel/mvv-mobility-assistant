@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 03.12.2026, 22:25 MEZ
+
+- **Quellen:** Live-`main`, README, AGENTS, Projektstatus, GPS-Testplan und aktuelle GPS-Implementierung, offene Issues/PRs und Actions geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Chat-Inhalte angenommen.
+- **CI-Nachweis:** Android CI [#47194551753](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47194551753) für `e634cdbe63ec7763f62ec8270d2fc84ed61824af`: completed/success; preflight und build-and-test (Unit, Debug-APK, APK-Signatur-/Paketprüfung, Lint) erfolgreich; Emulator, MVV-Live-Probes und Release-Abnahme skipped. Vorherige Zwischencommits wurden durch Workflow-Concurrency abgebrochen, nicht als fehlerhafte Builds gewertet.
+- **Kleines Testpaket:** [`fb2a05b`](https://github.com/jochenkunkel/mvv-mobility-assistant/commit/fb2a05bec2bfe09fcd0875d8780b18b055d33f1e) ergänzt zwei JVM-Regressionen für NETWORK-vor-GPS und Callback-Bursts bei drei Provider-Slots. Sie prüfen ausschließlich den ProviderResponseTracker, **nicht** Android-Looper, Timeout oder echte LocationManager-Callbacks. Kein Produktivcode geändert.
+- **Verifikation der neuen Tests:** Kein lokaler Gradle-/Emulator-/S25-Test; für den neuen Testcommit und diesen Statuscommit ist die Push-CI separat zu prüfen. **Keine APK-Installationsfreigabe.** Signing/Secrets unverändert.
+- **Nächste Priorität:** Android-Provider-/Scheduler-Testadapter mit steuerbaren Looper-/Deadline-Callbacks implementieren; danach Cancel-vor-Dispatch, Timeout, SecurityException und verspätete Callbacks instrumentiert prüfen. P0 #29 (Journey-ID) und #22 (Etappenwechsel), danach P1 #30 (Design-5-Fahrmodus).
+
+---
+
 ## Entwicklungsabgleich – 03.12.2026, 18:16 MEZ
 
 - **Live-Abgleich:** README, AGENTS, CHAT-START, DECISIONS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, GitHub-Tree, sieben offene Issues einschließlich #30, zwei offene PRs #26/#27 und letzte Commits geprüft. Main-/Schedule-Chats sind nicht direkt lesbar; neue Anforderungen nur aus dem verifizierten Issue #30 übernommen.
