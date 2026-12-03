@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 03.12.2026, 02:22 MEZ
+
+- **Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, GPS-Quellcode, offene Issues #21–#25/#28/#29, PRs #26/#27 und Push-Actions geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
+- **CI vor Änderung:** [Push-Run #863](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47002216529) für `b47c3f4`: preflight und build-and-test (Unit, Debug-APK, Signaturprüfung, Lint) erfolgreich; API-35-Emulator, MVV-Live-Probes und Release-Abnahme übersprungen.
+- **Fix #28:** Commit `1a81596b79b237e6703eb96cfb64074edd1b90df` serialisiert die Verarbeitung von Provider-Callbacks und synchronen Registrierungsfehlern über `Handler(Looper.getMainLooper())`. Dadurch werden `pending`, `LocationRequestCoordinator` und die gemeinsame Deadline nicht mehr von unterschiedlichen Callback-Threads verändert. Der Abschluss bleibt durch `AtomicBoolean` geschützt. Keine Signing-/Secret-Änderung.
+- **Offene Tests/Restrisiken:** Für den Fix noch kein grüner CI-Nachweis; API-35-Regressionen für Timeout, doppelte/späte Callbacks und Berechtigungsentzug fehlen. Ein expliziter Lifecycle-Abbruch des One-Shot-Requests ist weiter offen. Keine APK-Installationsfreigabe. Nächste Priorität: CI für `1a81596` prüfen, anschließend instrumentierte Callback-/Timeout-Regressionen und Lifecycle-Cancel; #29 und #22 bleiben P0.
+
+---
+
 ## Entwicklungsabgleich – 02.12.2026, 22:17 MEZ
 
 - **Live-Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, GPS-Quellcode, offene Issues/PRs, jüngste Commits und Android-Workflow gelesen. Aktueller main vor diesem Commit: `d02836a14a538e5dc88f5b3b5f521dc744b35b7b`. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
