@@ -99,14 +99,16 @@ object CurrentLocationRepository {
         val handler = android.os.Handler(Looper.getMainLooper())
         val signals = providers.map { CancellationSignal() }
         val finished = AtomicBoolean(false)
+        var deadline: Runnable? = null
         val coordinator = LocationRequestCoordinator<Location> { selected ->
             if (finished.compareAndSet(false, true)) {
+                deadline?.let(handler::removeCallbacks)
                 signals.forEach { it.cancel() }
                 onResult(selected)
             }
         }
         var pending = providers.size
-        val deadline = Runnable { coordinator.timeout() }
+        deadline = Runnable { coordinator.timeout() }
         handler.postDelayed(deadline, 8_000L)
         providers.forEachIndexed { index, provider ->
             // Serialize provider callbacks, registration failures and the deadline
@@ -114,7 +116,10 @@ object CurrentLocationRepository {
             // race a provider callback while updating pending/coordinator.
             fun response(fix: Location?) {
                 handler.post {
-                if (!finished.get() && fix != null && isFreshFix(fix, 30_000L)) {
+                // Ignore callbacks queued after timeout/completion, including
+                // providers that race with CancellationSignal cancellation.
+                if (finished.get()) return@post
+                if (fix != null && isFreshFix(fix, 30_000L)) {
                     val age = ageMillis(fix)
                     if (age != null) {
                         coordinator.offer(
@@ -128,7 +133,6 @@ object CurrentLocationRepository {
                 }
                 pending--
                 if (pending == 0) {
-                    handler.removeCallbacks(deadline)
                     coordinator.complete()
                 }
                 }
