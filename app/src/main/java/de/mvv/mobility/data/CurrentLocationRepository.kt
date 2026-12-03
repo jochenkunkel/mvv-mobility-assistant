@@ -81,7 +81,7 @@ object CurrentLocationRepository {
         )
         if (providers.isEmpty()) {
             onResult(null)
-            return
+            return {}
         }
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
             val fixes = providers.mapNotNull { provider ->
