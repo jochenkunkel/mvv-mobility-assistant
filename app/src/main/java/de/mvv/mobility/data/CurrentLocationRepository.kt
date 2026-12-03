@@ -120,9 +120,8 @@ object CurrentLocationRepository {
                 onResult(selected)
             }
         }
-        var pending = providers.size
-        // A provider can invoke its callback more than once; count each only once.
-        val responded = BooleanArray(providers.size)
+        // Main-looper confined: duplicate callbacks must not decrement pending twice.
+        val responses = ProviderResponseTracker(providers.size)
         deadline = Runnable { coordinator.timeout() }
         handler.postDelayed(deadline, 8_000L)
         // Cancellation is idempotent and suppresses future delivery. Cleanup runs
@@ -143,8 +142,7 @@ object CurrentLocationRepository {
                 handler.post {
                 // Ignore callbacks queued after timeout/completion, including
                 // providers that race with CancellationSignal cancellation.
-                if (finished.get() || responded[index]) return@post
-                responded[index] = true
+                if (finished.get() || !responses.accept(index)) return@post
                 if (fix != null && isFreshFix(fix, 30_000L)) {
                     val age = ageMillis(fix)
                     if (age != null) {
@@ -157,8 +155,7 @@ object CurrentLocationRepository {
                         )
                     }
                 }
-                pending--
-                if (pending == 0) {
+                if (responses.remaining == 0) {
                     coordinator.complete()
                 }
                 }
