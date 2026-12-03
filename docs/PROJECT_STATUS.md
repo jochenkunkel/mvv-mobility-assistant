@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 03.12.2026, 11:20 MEZ
+
+- **Quellen:** README, Projektstatus, GPS-Quellcode, offene Issues #21–#25/#28/#29, PRs #26/#27 und GitHub-Actions-Joblogs geprüft. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
+- **Akuter CI-Fehler:** Push-Run [#878](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47075694560) auf `2b73988` ist **failure**: Preflight erfolgreich, `build-and-test` scheitert bei `:app:compileDebugKotlin` an `CurrentLocationRepository.kt:84:13 Return type mismatch: expected Function0<Unit>, actual Unit`. Daher Unit-Tests, APK, Lint, Emulator und Release-Abnahme für diesen Stand nicht erfolgreich nachgewiesen.
+- **Behebung:** Commit [`d367add`](https://github.com/jochenkunkel/mvv-mobility-assistant/commit/d367add076828702486c2033442407d925a037a7) korrigiert im leeren Providerpfad `return` zu `return {}` passend zur neuen Cancel-Handle-Signatur. Nur dieser gezielte Kotlin-Kompilierfix; keine Änderung von Signing/Secrets.
+- **Verifikation:** Kein lokaler Gradle-/Emulatorlauf. Push-CI für Fix und anschließenden Statuscommit separat prüfen; bis dahin **rot/unbestätigt**, keine APK-Installationsfreigabe.
+- **Nächste Priorität:** Fast-CI nach Fix prüfen; danach Callsite-Lifecycle-Cancellation und deterministische Provider-/Looper-Regressionen, anschließend API-35 und P0 #29/#22.
+
+---
+
 ## Entwicklungsabgleich – 03.12.2026, 09:16 MEZ
 
 - **Quellen:** README, CHAT-START, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, aktuelle `CurrentLocationRepository.kt`, sieben offene Issues und zwei offene PRs geprüft; die Commit-Suche lieferte ältere Treffer, daher den aktuellen Dateiinhalt direkt aus `main` gelesen. Vollständige Main-/Schedule-Chats sind hier nicht direkt zugänglich; keine unbekannten Anforderungen behauptet.
