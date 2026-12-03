@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 04.12.2026, 00:25 MEZ
+
+- **Live-Abgleich:** README, AGENTS, CHAT-START, DECISIONS, IMPLEMENTATION-ROADMAP, GPS-One-Shot-Testplan, acht offene Issues, zwei offene PRs, letzte Commits und Android-Actions geprüft. Vollständige Main-/Schedule-Chats sind hier nicht direkt abrufbar; keine unbekannten Anforderungen übernommen.
+- **Neu bestätigter CI-Nachweis:** [Android CI #897 / Run 47217196197](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47217196197) für `c0771cf340336d139d0b9938d63965d8cfec6257` ist **completed/success**. Die Jobs `preflight` und `build-and-test` sind **success**; `emulator-smoke-test`, `door-to-door-live-probe`, `mvv-live-probe` und `release-acceptance` sind **skipped**. Damit ist der zuvor noch unbestätigte Statuscommit Fast-CI-geprüft; die fünf ProviderResponseTracker-JVM-Testfälle sind in diesem SHA enthalten, aber es gibt weiterhin **keinen Android-Looper-/Provider-Regressionstest**.
+- **Konkretisierte Testlücke:** Der bestehende Plan `docs/GPS-ONESHOT-ANDROID-REGRESSION.md` verlangt zunächst einen kleinen steuerbaren Provider-/Scheduler-Seam und danach Cancel-vor-Dispatch, Deadline/Timeout, verspätete Antworten und Berechtigungsrennen. Dies ist noch nicht implementiert; in diesem Lauf keine lokalen Tests und keine Produktivcodeänderung. Keine unbelegte Aussage über tatsächliche Testfallzahl oder API-35.
+- **Priorität:** (1) Aktuelle `CurrentLocationRepository`-Implementierung und Android-Test-Dependencies vollständig lesen; minimalen Fake-Scheduler/Provider mit deterministischen JVM- und Android-Tests implementieren, (2) #29 kanonische Journey-ID, (3) #22 Bus A → Fußweg → Bus B, (4) #30 Design-5-In-Bus-Fahrmodus. Für jeden neuen SHA Push-CI und erforderliche API-35-/S25-Gates gesondert nachweisen.
+- **Freigabe:** Keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+
+---
+
 ## Entwicklungsabgleich – 03.12.2026, 23:25 MEZ
 
 - **Live-Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, GPS-Regressionstestplan, offene Issues (8), PRs (2) und aktuelle Commits geprüft. Main-/Schedule-Chats sind nicht vollständig direkt lesbar; keine unbekannten Anforderungen behauptet.
