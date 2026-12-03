@@ -62,12 +62,14 @@ object CurrentLocationRepository {
             false
         }
 
-    /** One-shot foreground fix: race available providers with a shared deadline. */
+    /** One-shot foreground fix: race providers with a shared deadline.
+     * Returns an idempotent cancel handle; cancellation never invokes onResult.
+     */
     @SuppressLint("MissingPermission")
-    fun request(context: Context, onResult: (Location?) -> Unit) {
+    fun request(context: Context, onResult: (Location?) -> Unit): () -> Unit {
         if (!hasPermission(context)) {
             onResult(null)
-            return
+            return {}
         }
         val manager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
         val providers = listOfNotNull(
@@ -93,7 +95,7 @@ object CurrentLocationRepository {
                 }
             }.filter { isFreshFix(it, 30_000L) }
             onResult(fixes.minByOrNull { ageMillis(it) ?: Long.MAX_VALUE })
-            return
+            return {}
         }
 
         val handler = android.os.Handler(Looper.getMainLooper())
@@ -112,6 +114,16 @@ object CurrentLocationRepository {
         val responded = BooleanArray(providers.size)
         deadline = Runnable { coordinator.timeout() }
         handler.postDelayed(deadline, 8_000L)
+        // Cancellation is idempotent and suppresses future delivery. Cleanup runs
+        // on the same looper as deadline and provider responses.
+        val cancel: () -> Unit = {
+            if (finished.compareAndSet(false, true)) {
+                handler.post {
+                    handler.removeCallbacks(deadline)
+                    signals.forEach { it.cancel() }
+                }
+            }
+        }
         providers.forEachIndexed { index, provider ->
             // Serialize provider callbacks, registration failures and the deadline
             // on the main looper. A synchronous registration failure must not
@@ -150,6 +162,7 @@ object CurrentLocationRepository {
                 response(null)
             }
         }
+        return cancel
     }
     /**
      * Receives fresh positions while the caller is foreground-active.
