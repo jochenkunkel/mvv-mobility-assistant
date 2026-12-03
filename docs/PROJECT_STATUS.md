@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 03.12.2026, 09:16 MEZ
+
+- **Quellen:** README, CHAT-START, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, aktuelle `CurrentLocationRepository.kt`, sieben offene Issues und zwei offene PRs geprüft; die Commit-Suche lieferte ältere Treffer, daher den aktuellen Dateiinhalt direkt aus `main` gelesen. Vollständige Main-/Schedule-Chats sind hier nicht direkt zugänglich; keine unbekannten Anforderungen behauptet.
+- **Verifizierter Push-CI-Nachweis:** [Android CI #875](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47056894692) für `af7a9448990bbd186187689263117b463507dbb0`: `completed/success`; Jobs `preflight` und `build-and-test` erfolgreich (Unit-Tests, Debug-APK, Signatur-/Paketprüfung, Lint); `emulator-smoke-test`, beide MVV-Live-Probes und `release-acceptance` **skipped**. Keine API-35-/S25-Abnahme, keine APK-Installationsfreigabe.
+- **Konkreter Codebefund #28:** Die One-Shot-API `request(context,onResult)` gibt weiterhin `Unit` zurück und bietet dem aufrufenden Lifecycle keinen expliziten Cancel-Handle. Bei API 30+ werden zwar interne `CancellationSignal`s bei Abschluss abgebrochen, nicht aber bei Verlassen des Screens vor Abschluss. Die Main-Looper-Serialisierung schützt `pending`/Doppelcallbacks; sie ersetzt keine Lifecycle-Abmeldung. Außerdem muss die Testbarkeit des Android-Adapters mit kontrollierten Providerantworten hergestellt werden, bevor deterministische Integrationstests für GPS-doppelt-vor-NETWORK, Registrierungsausnahme, Timeout und verspäteten Callback möglich sind. Dies ist ein statischer Befund, kein reproduzierter Gerätefehler.
+- **Nächstes kleines Codepaket:** Alle `request(`-Callsites auf Lebensdauer prüfen; rückwärtskompatibel einen idempotenten Cancel-Handle zurückgeben und im jeweiligen Lifecycle aufrufen, der Deadline und Signale entfernt und spätere Callbacks verwirft. Anschließend Fake-Provider-/Looper-Regressionen und API-35-Instrumentierung. Keine blinde Änderung am Ride-GPS-Guard; #29 und #22 bleiben P0.
+- **Ausführung:** Dokumentations-/Fehleranalysepaket; keine lokalen Gradle- oder Gerätetests und keine Produktivcodeänderung. Signing/Secrets unverändert.
+
+---
+
 
 ## Entwicklungsabgleich – 03.12.2026, 07:20 MEZ
 
