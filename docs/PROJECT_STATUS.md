@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 03.12.2026, 16:21 MEZ
+
+- **Abgleich:** README, DECISIONS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, GPS-Quellcode, sieben offene Issues, zwei PRs und jüngste Commits gelesen. Main-/Schedule-Chats nicht vollständig zugänglich; keine unbelegten Anforderungen.
+- **CI vor Änderung:** [Android CI #884](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47126004763) für `b189018`: completed/success; preflight und build-and-test (Unit, Debug-APK, Signatur-/Paketprüfung, Lint) erfolgreich. Emulator, beide Live-Probes und Release-Abnahme skipped.
+- **Gezielter GPS-Fix:** [`60d849e`](https://github.com/jochenkunkel/mvv-mobility-assistant/commit/60d849e2ed419f90bcd4b297df049d00764fea90) vereinheitlicht den Callback-Thread der frühen One-Shot-Ergebnisse (keine Berechtigung, keine Provider, API < 30): Auslieferung über Main-Looper; zurückgegebener Cancel-Handle unterdrückt noch nicht ausgeführte Lieferung. API-30+-Providerpfad unverändert. Damit ändert sich die bisher synchrone Rückgabe in diesen Zweigen absichtlich zu asynchron; Aufrufer und Regressionen müssen diese Semantik prüfen.
+- **Testgrenze:** Für `60d849e` beim ersten Check noch kein Push-Workflow gefunden; keine lokalen Gradle-/Emulator-/S25-Tests. Der aktuelle Dokumentationscommit ist ebenfalls noch nicht CI-bestätigt. **Keine APK-Installationsfreigabe.** Signing/Secrets unverändert.
+- **Nächstes kleines Paket:** JVM-/Robolectric- oder API-35-Tests für Main-Looper-Callback und Cancel-vor-Auslieferung, danach Android-Provider-Regressionen (doppelte Antworten, Timeout, Permission-Race), repositoryweite One-Shot-Callsite-Suche und #29/#22.
+
+---
+
 ## Entwicklungsabgleich – 03.12.2026, 13:24 MEZ
 
 - **Quellen:** README, AGENTS, CHAT-START, DECISIONS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, aktuelle `CurrentLocationRepository.kt`, sieben offene Issues, zwei PRs und letzte Commits geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt verfügbar; keine neuen Chat-Anforderungen behauptet.
