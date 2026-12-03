@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 03.12.2026, 12:19 MEZ
+
+- **Quellen:** README, DECISIONS, IMPLEMENTATION-ROADMAP, CHAT-START, PROJECT_STATUS, GPS-Repository, MainActivity-Callsite, sieben offene Issues (#21–#25, #28, #29), zwei PRs (#26/#27) und Push-Actions-Jobliste geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Anforderungen übernommen. Die Commit-Suche lieferte ältere Treffer, daher aktuelle Dateien direkt aus main gelesen.
+- **Bestätigte CI nach Kotlin-Fix:** [Android CI #880](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47085019132) für `d20045c2acfa802f11d123e4a6ba7899880bd7ff` ist **completed/success**. Jobs `preflight` und `build-and-test` erfolgreich, darin Unit-Tests, Debug-APK, APK-Signatur-/Paketprüfung und Lint erfolgreich; `emulator-smoke-test`, beide MVV-Live-Probes und `release-acceptance` **skipped**. Damit ist der zuvor rote Kotlin-Fehler aus #878 im Fast-CI behoben, aber keine API-35-/S25-Abnahme erfolgt.
+- **Lifecycle-Audit #28:** `CurrentLocationRepository.request` liefert nun einen idempotenten Cancel-Handle; in der gelesenen `MainActivity.kt` wird stattdessen `observeForeground` in einem `DisposableEffect(appForeground, locationPermissionGranted, fixture)` verwendet und der zurückgegebene Stop-Handle verwaltet. Das ist **kein Beleg**, dass sämtliche weiteren One-Shot-Callsites bereits Cancellation verwenden. Vor einem Eingriff alle weiteren Aufrufer repositoryweit finden und die tatsächliche Lifecycle-Lebensdauer nachweisen. Die Provider-/Looper-Regressionen für doppelte, verspätete und ausbleibende Antworten fehlen weiterhin.
+- **Ausführung:** Präzise CI-/Callsite-Analyse dokumentiert; keine Produktivcodeänderung, keine lokalen Tests, keine Änderung an Signing/Secrets. Dieser Dokumentationscommit hat noch keinen eigenen CI-Nachweis. **Keine APK-Installationsfreigabe.**
+- **Nächstes kleines Paket:** Repositoryweite One-Shot-Callsite-Suche und Lifecycle-Anbindung mit Regressionstests; danach kontrollierte Android-Provider-/Timeout-Tests und API-35-Workflow. P0 #29 (kanonische Journey-ID) und #22 (Bus A → Fußweg → Bus B) bleiben offen.
+
+---
+
 ## Entwicklungsabgleich – 03.12.2026, 11:20 MEZ
 
 - **Quellen:** README, Projektstatus, GPS-Quellcode, offene Issues #21–#25/#28/#29, PRs #26/#27 und GitHub-Actions-Joblogs geprüft. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
