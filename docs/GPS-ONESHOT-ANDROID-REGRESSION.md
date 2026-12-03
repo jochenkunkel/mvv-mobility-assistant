@@ -1,0 +1,41 @@
+# GPS One-Shot: deterministische Android-Regression (#28)
+
+Stand: 03.12.2026, 20:17 MEZ. Dieser Testplan beschreibt **noch nicht implementierte** Android-Tests und ist keine Freigabe.
+
+## Ist-Vertrag (CurrentLocationRepository.request)
+
+- Rückgabe: idempotentes `() -> Unit` zum Abbrechen; nach Cancel keine Zustellung.
+- Frühe Rückgaben (fehlende Permission, keine Provider, API < 30): `dispatchOneShotResult` postet auf den Main-Looper und lässt Cancel vor Dispatch zu.
+- API >= 30: GPS und NETWORK (soweit verfügbar), gemeinsame Deadline 8000 ms, pro Provider maximal eine berücksichtigte Antwort, genau ein terminaler Callback.
+- `observeForeground` ist **ein anderer Vertrag** und darf in diesen Tests nicht mit `request` verwechselt werden.
+
+## Minimaler Test-Seam (vor Implementierung überprüfen)
+
+1. Android-Abhängigkeiten für One-Shot in eine kleine interne Schnittstelle auslagern: `availableProviders`, `requestCurrentLocation(provider, callback): Cancel`, `postMain`, `postDelayed`, `removeScheduled`. Produktionsadapter bleibt bei LocationManager/Handler; keine neue Berechtigung und kein Hintergrundtracking.
+2. In Tests Fake-Provider und manuell voranschreitende Scheduler-Uhr verwenden. Keine Sleeps oder echte Satellitenfixes; alle Callback-Reihenfolgen explizit steuerbar.
+3. Genau einmal zählen: `resultCount`, `resultValue`, `cancelCount` je Provider und noch ausstehende Tasks. Android-Looper-Vertrag separat auf einem instrumentierten Gerät prüfen.
+
+## Verbindliche Regressionen
+
+| Fall | Ereignisfolge | Erwartung |
+| --- | --- | --- |
+| GPS doppelt | GPS(gut), GPS(schlecht), NETWORK(gut) | Genau ein Ergebnis; zweiter GPS-Callback zählt nicht als NETWORK |
+| NETWORK wartet | GPS(gut), Zeit < 8 s | Noch kein terminaler Callback |
+| Timeout | GPS(gut), Uhr + 8 s, NETWORK(spät) | Genau eine Zustellung; verspätete Antwort ignoriert |
+| Cancel vor Ergebnis | request, cancel, GPS, NETWORK, Deadline | Keine Zustellung, Cleanup genau einmal |
+| Cancel vor Early-Dispatch | keine Permission, request, cancel, Main-Queue leeren | Keine Zustellung |
+| Early-Dispatch | keine Permission, request von Hintergrundthread, Main-Queue leeren | Genau ein `null`-Callback auf Main |
+| Permission-Race | GPS-Registrierung wirft SecurityException, NETWORK antwortet | Kein Crash; genau ein terminaler Callback |
+| Provider-Race | Provider deaktiviert zwischen Abfrage und Registrierung | Kein Crash, kein Doppelcallback |
+| Lifecycle | Activity STOP/dispose nach Start | Cancel-Handle ausgeführt; keine UI-Änderung nach STOP |
+
+## Ausführungs- und Freigabegates
+
+- JVM-Tests und Android-Instrumentierung für die Adaptergrenze; API-35-Emulator mit exaktem Commit-SHA.
+- Fast-CI (Unit, Debug-Build, Lint) ist **nicht** Ersatz für Instrumentierung.
+- Vor APK-Installation: reale S25-Abnahme, Journey-Wechsel Bus A → Fußweg → Bus B, GPS-Lücke, Rotation, Berechtigungsentzug; dokumentierte Run-ID/Testergebnisse.
+- Keine Änderung von Signing/Secrets. #29 (kanonische Journey-ID) vor vollständiger #22-Integration.
+
+## Offene Integrationsfrage
+
+`MainActivity` verwendet nach bisherigem Audit `observeForeground`; ein produktiver Aufrufer von `request()` wurde dort nicht belegt. Vor Lifecycle-Verkabelung den vollständigen Quellbaum nach Aufrufen prüfen. Keine künstliche Integration ohne realen Consumer.
