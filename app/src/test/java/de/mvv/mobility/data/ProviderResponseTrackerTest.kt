@@ -34,4 +34,28 @@ class ProviderResponseTrackerTest {
         assertFalse(tracker.accept(0))
         assertEquals(0, tracker.remaining)
     }
+    @Test fun networkResponseBeforeGpsStillWaitsForGps() {
+        val tracker = ProviderResponseTracker(2)
+        assertTrue(tracker.accept(1))
+        assertEquals(1, tracker.remaining)
+        assertFalse(tracker.accept(1))
+        assertEquals(1, tracker.remaining)
+        assertTrue(tracker.accept(0))
+        assertEquals(0, tracker.remaining)
+    }
+
+    @Test fun repeatedResponsesCannotConsumeOtherProvidersSlots() {
+        val tracker = ProviderResponseTracker(3)
+        repeat(5) { attempt ->
+            assertEquals(attempt == 0, tracker.accept(0))
+        }
+        assertEquals(2, tracker.remaining)
+        assertTrue(tracker.accept(2))
+        assertEquals(1, tracker.remaining)
+        assertFalse(tracker.accept(2))
+        assertEquals(1, tracker.remaining)
+        assertTrue(tracker.accept(1))
+        assertEquals(0, tracker.remaining)
+    }
+
 }
