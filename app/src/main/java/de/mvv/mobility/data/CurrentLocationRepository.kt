@@ -62,14 +62,27 @@ object CurrentLocationRepository {
             false
         }
 
+    /** Deliver early one-shot results on the main looper, allowing disposal to suppress them. */
+    private fun dispatchOneShotResult(onResult: (Location?) -> Unit, fix: Location?): () -> Unit {
+        val handler = android.os.Handler(Looper.getMainLooper())
+        val active = AtomicBoolean(true)
+        val delivery = Runnable {
+            if (active.compareAndSet(true, false)) onResult(fix)
+        }
+        handler.post(delivery)
+        return {
+            active.set(false)
+            handler.removeCallbacks(delivery)
+        }
+    }
+
     /** One-shot foreground fix: race providers with a shared deadline.
      * Returns an idempotent cancel handle; cancellation never invokes onResult.
      */
     @SuppressLint("MissingPermission")
     fun request(context: Context, onResult: (Location?) -> Unit): () -> Unit {
         if (!hasPermission(context)) {
-            onResult(null)
-            return {}
+            return dispatchOneShotResult(onResult, null)
         }
         val manager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
         val providers = listOfNotNull(
@@ -80,8 +93,7 @@ object CurrentLocationRepository {
             LocationManager.NETWORK_PROVIDER.takeIf { isProviderAvailable(manager, it) }
         )
         if (providers.isEmpty()) {
-            onResult(null)
-            return {}
+            return dispatchOneShotResult(onResult, null)
         }
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
             val fixes = providers.mapNotNull { provider ->
@@ -94,8 +106,7 @@ object CurrentLocationRepository {
                     null
                 }
             }.filter { isFreshFix(it, 30_000L) }
-            onResult(fixes.minByOrNull { ageMillis(it) ?: Long.MAX_VALUE })
-            return {}
+            return dispatchOneShotResult(onResult, fixes.minByOrNull { ageMillis(it) ?: Long.MAX_VALUE })
         }
 
         val handler = android.os.Handler(Looper.getMainLooper())
