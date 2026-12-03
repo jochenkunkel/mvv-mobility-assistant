@@ -108,6 +108,8 @@ object CurrentLocationRepository {
             }
         }
         var pending = providers.size
+        // A provider can invoke its callback more than once; count each only once.
+        val responded = BooleanArray(providers.size)
         deadline = Runnable { coordinator.timeout() }
         handler.postDelayed(deadline, 8_000L)
         providers.forEachIndexed { index, provider ->
@@ -118,7 +120,8 @@ object CurrentLocationRepository {
                 handler.post {
                 // Ignore callbacks queued after timeout/completion, including
                 // providers that race with CancellationSignal cancellation.
-                if (finished.get()) return@post
+                if (finished.get() || responded[index]) return@post
+                responded[index] = true
                 if (fix != null && isFreshFix(fix, 30_000L)) {
                     val age = ageMillis(fix)
                     if (age != null) {
