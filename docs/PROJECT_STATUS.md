@@ -1,3 +1,14 @@
+## Entwicklungsabgleich – 03.12.2026, 18:16 MEZ
+
+- **Live-Abgleich:** README, AGENTS, CHAT-START, DECISIONS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, GitHub-Tree, sieben offene Issues einschließlich #30, zwei offene PRs #26/#27 und letzte Commits geprüft. Main-/Schedule-Chats sind nicht direkt lesbar; neue Anforderungen nur aus dem verifizierten Issue #30 übernommen.
+- **Verifizierte CI für vorherigen HEAD:** [Android CI #887](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47150279483), SHA `8587009415a828baa4e569ba71000439ddd0db81`, `completed/success`; Jobs `preflight` und `build-and-test` erfolgreich, `emulator-smoke-test`, `door-to-door-live-probe`, `mvv-live-probe` und `release-acceptance` **skipped**. Keine API-35-/S25-Abnahme, keine APK-Installationsfreigabe.
+- **Gezielter GPS-Callsite-Audit:** Die aktuell gelesene `MainActivity.kt` ruft `CurrentLocationRepository.observeForeground(...)` innerhalb des vorhandenen Foreground-/Lifecycle-Pfads auf; in dieser Datei gibt es **keinen** Aufruf von `CurrentLocationRepository.request(...)`. Die bisherige Formulierung „One-Shot-Lifecycle-Anbindung in MainActivity“ ist daher **kein belegter unmittelbarer Implementierungsbedarf**. Vor jeder neuen Anbindung andere Produktionsdateien über den vollständigen Git-Tree/Checkout nach `request(` und Alias-/Import-Aufrufen prüfen; bei keinem Aufrufer keine künstliche UI-Verknüpfung erzeugen. Das neue `request()`-API ist separat per Android-Looper-/Provider-Regression zu testen.
+- **Codebefund und nächstes kleines Paket:** `dispatchOneShotResult()` postet auf den Main-Looper und der Cancel-Handle entfernt den noch nicht ausgeführten Runnable. Der API-30+-Pfad serialisiert Providerantworten und Deadline über den Main-Looper, zählt jeden Provider dank `responded[index]` nur einmal und unterdrückt nach Cancel/Abschluss verspätete Rückgaben. Dies ist ein **statischer Codebefund**, kein ausgeführter Android-Regressionstest. Nächster Schritt: deterministische Instrumentierung für fehlende Berechtigung und Cancel-vor-Main-Looper-Auslieferung, danach doppelte Providerantworten/Timeout. Bestehende JVM-Koordinatortests ersetzen diesen Nachweis nicht.
+- **Produktpriorität:** #29 (kanonische Journey-ID) und #22 (Bus A → Fußweg → Bus B) bleiben P0; #30 (Design-5-Fahrmodus nach Einstieg) P1. Vor ETA-/Haltestellenanzeige echte Etappen- und Haltestellendaten sicherstellen. Keine Änderungen an Signing/Secrets.
+- **Ausführung:** Quellcode-/CI-Audit und präzisierte Priorisierung dokumentiert; keine lokalen Tests oder Produktivcodeänderungen. CI dieses Dokumentationscommits erst nach Push separat prüfen.
+
+---
+
 ## Entwicklungsabgleich – 03.12.2026, 17:24 MEZ
 
 - **Quellen:** README, DECISIONS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, offene Issues und PRs, letzte Commits sowie Push-Actions für `c8af4b3` geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Chat-Inhalte angenommen.
