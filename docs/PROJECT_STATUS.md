@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 03.12.2026, 23:25 MEZ
+
+- **Live-Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, GPS-Regressionstestplan, offene Issues (8), PRs (2) und aktuelle Commits geprüft. Main-/Schedule-Chats sind nicht vollständig direkt lesbar; keine unbekannten Anforderungen behauptet.
+- **Neuer belastbarer CI-Nachweis:** Push-Workflow [47206550217](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47206550217) für HEAD `1624367b9c059912ca25a54a232ffbc109080373` ist **completed/success**. Der vorherige Workflow [47206516117](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47206516117) für `fb2a05b` ist **cancelled**, nicht failed; dessen zwei neue Tracker-Tests liegen jedoch im erfolgreichen Nachfolge-HEAD. Die einzelnen Job-Ergebnisse wurden bei diesem Lauf nicht separat abgefragt: keine Aussage über Emulator, Live-Probes oder Release-Abnahme.
+- **Arbeitsstand:** Fünf JVM-Fälle für `ProviderResponseTracker` eingecheckt; Android-Looper-/Provider-/Scheduler-Regressionen weiterhin nicht implementiert. Keine neuen Produktivcodeänderungen, keine lokalen Tests. **Keine APK-Installationsfreigabe.**
+- **Nächstes kleines Implementierungspaket:** Kontrollierbare One-Shot-Provider-/Scheduler-Abstraktion in `CurrentLocationRepository` mit Fake für Cancel-vor-Dispatch, Timeout und verspätete Antwort. Vor Refactoring vorhandene Android-Abhängigkeiten und Teststruktur vollständig lesen; nach Codeänderung JVM-/Android-Tests und CI für exakten SHA belegen. Danach #29/#22, anschließend #30. Signing/Secrets unverändert.
+
+---
+
 ## Entwicklungsabgleich – 03.12.2026, 22:25 MEZ
 
 - **Quellen:** Live-`main`, README, AGENTS, Projektstatus, GPS-Testplan und aktuelle GPS-Implementierung, offene Issues/PRs und Actions geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Chat-Inhalte angenommen.
