@@ -1,3 +1,12 @@
+
+## Entwicklungsabgleich – 03.12.2026, 07:20 MEZ
+
+- **Abgleich:** README, Implementierungs-Roadmap, Projektstatus, aktuelle GPS-Implementierung, Testklasse, sieben offene Issues, zwei PRs und letzte Commits geprüft. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
+- **CI-Nachweis:** Android CI [#872](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47041420854) für vorherigen HEAD `110a1976ba6aa090cff277c0de03254d40d35b26` meldet `completed/success`. Einzelne Job-Ergebnisse nicht separat abgerufen; insbesondere kein API-35-/S25-/Release-Nachweis daraus abgeleitet.
+- **Kleines Testpaket #28:** Commit `a349f26` ergänzt zwei JVM-Regressionen in `LocationRequestCoordinatorTest`: extrem großer Altersabstand (`Long.MAX_VALUE`) darf das Frischefenster nicht durch Überlauf umgehen; `Float.NaN`-Accuracy darf einen gemessenen NETWORK-Fix nicht überholen. Keine Änderung an Android-Produktivcode, keine lokalen Tests ausgeführt; Push-CI für diesen Testcommit ist separat zu prüfen.
+- **Nächster Schwerpunkt:** Nicht weitere reine Koordinator-Tests stapeln: Android-Adapter über kontrollierbare Provider-/Looper-Fixtures auf doppelte GPS-Callbacks vor NETWORK, Registrierungsausnahme, Timeout und verspätete Ergebnisse prüfen; anschließend expliziten Lifecycle-Abbruch integrieren. Danach #29 kanonische Journey-ID und #22 Bus A → Fußweg → Bus B.
+- **Freigabe:** Keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+
 ## Entwicklungsabgleich – 03.12.2026, 03:23 MEZ
 
 - **Quellen:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, offene Issues #21–#25/#28/#29, PRs #26/#27 und SHA-bezogene Push-Actions erneut geprüft. Die Commit-Suche lieferte ältere Treffer; vollständige Main-/Schedule-Chats waren nicht direkt zugänglich.
