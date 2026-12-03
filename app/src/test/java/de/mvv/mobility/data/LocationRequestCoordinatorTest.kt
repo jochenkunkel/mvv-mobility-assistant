@@ -201,4 +201,22 @@ class LocationRequestCoordinatorTest {
         }
     }
 
+    @Test fun extremeAgeGapCannotOverflowQualityWindow() {
+        val results = mutableListOf<String?>()
+        val request = LocationRequestCoordinator<String> { results.add(it) }
+        assertTrue(request.offer(quality(Long.MAX_VALUE, 1f, "gps"), "ancient"))
+        assertTrue(request.offer(quality(0, 60f, "network"), "fresh"))
+        request.complete()
+        assertEquals(listOf("fresh"), results)
+    }
+
+    @Test fun invalidAccuracyCannotOutrankMeasuredNetworkFix() {
+        val results = mutableListOf<String?>()
+        val request = LocationRequestCoordinator<String> { results.add(it) }
+        assertTrue(request.offer(quality(100, Float.NaN, "gps"), "nan"))
+        assertTrue(request.offer(quality(200, 30f, "network"), "measured"))
+        request.complete()
+        assertEquals(listOf("measured"), results)
+    }
+
 }
