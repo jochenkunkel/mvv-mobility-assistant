@@ -109,7 +109,11 @@ object CurrentLocationRepository {
         val deadline = Runnable { coordinator.timeout() }
         handler.postDelayed(deadline, 8_000L)
         providers.forEachIndexed { index, provider ->
+            // Serialize provider callbacks, registration failures and the deadline
+            // on the main looper. A synchronous registration failure must not
+            // race a provider callback while updating pending/coordinator.
             fun response(fix: Location?) {
+                handler.post {
                 if (!finished.get() && fix != null && isFreshFix(fix, 30_000L)) {
                     val age = ageMillis(fix)
                     if (age != null) {
@@ -126,6 +130,7 @@ object CurrentLocationRepository {
                 if (pending == 0) {
                     handler.removeCallbacks(deadline)
                     coordinator.complete()
+                }
                 }
             }
             try {
