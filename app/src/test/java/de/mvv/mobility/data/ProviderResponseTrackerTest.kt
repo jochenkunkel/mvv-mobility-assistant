@@ -58,4 +58,22 @@ class ProviderResponseTrackerTest {
         assertEquals(0, tracker.remaining)
     }
 
+    @Test fun everyThreeProviderArrivalOrderCompletesOnlyAfterAllUniqueResponses() {
+        val orders = listOf(
+            listOf(0, 1, 2), listOf(0, 2, 1),
+            listOf(1, 0, 2), listOf(1, 2, 0),
+            listOf(2, 0, 1), listOf(2, 1, 0)
+        )
+        for (order in orders) {
+            val tracker = ProviderResponseTracker(3)
+            for ((position, provider) in order.withIndex()) {
+                assertTrue(tracker.accept(provider))
+                assertEquals(2 - position, tracker.remaining)
+                assertFalse(tracker.accept(provider))
+                assertEquals(2 - position, tracker.remaining)
+            }
+            assertEquals(0, tracker.remaining)
+        }
+    }
+
 }
