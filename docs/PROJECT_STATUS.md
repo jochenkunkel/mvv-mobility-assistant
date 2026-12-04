@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 04.12.2026, 14:22 MEZ
+
+- **Live-Repository:** `main` HEAD `708a87b74d16015417f17dcb5c51dfeca4a46563`; README, AGENTS, Roadmap, DECISIONS, One-Shot-Android-Testplan, Projektstatus, offene Issues/PRs, Commits und Actions erneut geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen behauptet. #30 bleibt die dokumentierte Design-5-/„Eingestiegen“-Anforderung.
+- **Exakter neuer CI-Nachweis:** [Android CI #919 / 47333270774](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47333270774) für `708a87b` ist `completed/success`; `preflight` und `build-and-test` erfolgreich, `emulator-smoke-test`, beide MVV-Live-Probes und `release-acceptance` **skipped**. Dies bestätigt die vorherigen GPS-Deadline-Tests im Fast-CI, nicht den Android-Looper oder ein reales Gerät.
+- **Konkretisierte Implementierungsgrenze:** `docs/GPS-ONESHOT-ANDROID-REGRESSION.md` verlangt zwei unabhängig steuerbare Queues (Android-Provider-Executor und Main-Handler). Der erste Adapter-Schritt muss die tatsächlich von `CurrentLocationRepository.request()` verwendete Registrierung, Deadline und Cancel-Cleanup kapseln; reine weitere `OneShotProviderFlowTest`-Vertragstests schließen diese Lücke nicht. Vor dem Refactoring die tatsächlichen `request()`-Aufrufer prüfen, `observeForeground` unberührt lassen und Cancel-vor-Dispatch als ersten integrierten Test anlegen.
+- **Arbeit dieses Laufs:** Repo-/CI-/Planabgleich und dokumentierter Nachweis; kein Produktivcode, kein neuer Test, keine lokale Gradle-/API-35-/S25-Ausführung. Dieser Dokumentationscommit hat bis zum eigenen Push-CI keinen grünen Nachweis. **Keine APK-Installationsfreigabe.** Signing/Secrets unverändert.
+- **Nächste Priorität:** injizierbarer Provider-/Scheduler-Transport mit zwei Fake-Queues und Android-Looper-Instrumentierung; danach #29 → #22 → #30.
+
+---
+
 ## Entwicklungsabgleich – 04.12.2026, 13:19 MEZ
 
 - **Live-Abgleich:** GitHub-`main` HEAD `0e3b5dac4d04d3ac115b2b869a83d2e80316f994`; README, AGENTS, Roadmap, GPS-One-Shot-Regression, Projektstatus, offene Issues #21–#30 (10), offene PRs #26/#27 und letzte Actions geprüft. Die vollständigen Main-/Schedule-Chatverläufe sind hier nicht direkt zugänglich; neue Chat-Anforderungen wurden nicht erfunden. #30 dokumentiert die bekannte Design-5-/In-Bus-Anforderung.
