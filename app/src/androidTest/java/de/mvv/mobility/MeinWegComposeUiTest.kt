@@ -328,7 +328,8 @@ class MeinWegComposeUiTest {
                 )
                 session.journeys = listOf(journey)
                 session.dashboardJourney = 0
-                session.confirmBoarding(journey, 0)
+                session.activateNavigationLeg(journey, 0)
+                session.confirmActiveBoarding(journey, 0)
                 session.location = Location("test").apply {
                     latitude = 48.1394
                     longitude = 11.5615

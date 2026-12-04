@@ -336,10 +336,14 @@ class MainActivity : ComponentActivity() {
                     } ?: if (fixture) 0L else null
                     val gpsFixAccuracy = location?.takeIf { it.hasAccuracy() }?.accuracy
                         ?: if (fixture) 5f else null
+                    // #22: the active leg is a session transition, not the first
+                    // vehicle step in display order and never a GPS inference.
+                    fun confirmedLegIndex(journey: JourneyOption?): Int? =
+                        journey?.let { session.confirmedActiveTransitLeg(it) }
+
                     fun journeyGpsStatus(journey: JourneyOption?): de.mvv.mobility.data.RideGpsStatus {
-                        val vehicleIndex = journey?.steps?.indexOfFirst { !it.walking } ?: -1
-                        val boardingConfirmed = vehicleIndex >= 0 && journey != null &&
-                            session.isBoardingConfirmed(journey, vehicleIndex)
+                        val vehicleIndex = confirmedLegIndex(journey) ?: -1
+                        val boardingConfirmed = vehicleIndex >= 0 && journey != null
                         val estimate = if (boardingConfirmed && journey != null) {
                             de.mvv.mobility.data.TransitProgressEstimator.estimate(
                                 journey.steps[vehicleIndex], clockMillis
@@ -1565,7 +1569,9 @@ class MainActivity : ComponentActivity() {
                         if (dashboardJourney != null) {
                             val chosen = journeys.getOrNull(dashboardJourney!!)
                             if (chosen != null) {
-                                val boarding = chosen.steps.firstOrNull { !it.walking }
+                                val boarding = session.activeTransitLeg(chosen)
+                                    ?.let { chosen.steps.getOrNull(it) }
+                                    ?: chosen.steps.firstOrNull { !it.walking }
                                 val firstWalk = chosen.steps.takeWhile { it.walking }
                                 val walkMinutes = firstWalk.sumOf { it.minutes }
                                 val approximateMeters = (walkMinutes * walkingSpeed * 1000f / 60f).toInt()
@@ -2177,20 +2183,27 @@ class MainActivity : ComponentActivity() {
                             if (fullscreenMode == FullscreenMode.DASHBOARD) {
                                 val chosen = journeys.getOrNull(dashboardJourney ?: 0)
                                 val upcoming = displayConnection
-                                val firstVehicleIndex = chosen?.steps?.indexOfFirst { !it.walking } ?: -1
-                                val firstVehicle = chosen?.steps?.getOrNull(firstVehicleIndex)
-                                val boardingConfirmed = chosen != null && firstVehicleIndex >= 0 &&
-                                    session.isBoardingConfirmed(chosen, firstVehicleIndex)
-                                val transitProgressEstimate = if (boardingConfirmed && firstVehicle != null) {
+                                val activeVehicleIndex = confirmedLegIndex(chosen) ?: -1
+                                val activeVehicle = chosen?.steps?.getOrNull(activeVehicleIndex)
+                                val boardingConfirmed = activeVehicleIndex >= 0 && activeVehicle != null
+                                val transitProgressEstimate = if (boardingConfirmed && activeVehicle != null) {
                                     de.mvv.mobility.data.TransitProgressEstimator.estimate(
-                                        firstVehicle, clockMillis
+                                        activeVehicle, clockMillis
                                     )
                                 } else null
                                 val rideGpsStatus = journeyGpsStatus(chosen)
                                 val departureClock = upcoming?.step?.departure
                                     ?: chosen?.departure.orEmpty()
-                                val boardingName = chosen?.steps?.firstOrNull { !it.walking }?.from.orEmpty()
-                                val boardingStop = chosen?.boardingStop()
+                                val boardingName = activeVehicle?.from.orEmpty()
+                                // The boarding button may target the currently upcoming
+                                // vehicle leg, not necessarily the first one in the trip.
+                                val candidateBoardingIndex = when {
+                                    upcoming?.stepIndex != null &&
+                                        chosen?.steps?.getOrNull(upcoming.stepIndex)?.walking == false ->
+                                        upcoming.stepIndex
+                                    else -> chosen?.steps?.indexOfFirst { !it.walking } ?: -1
+                                }
+                                val boardingStop = activeVehicle?.fromStop ?: chosen?.boardingStop()
                                 val platform = boardingStop?.platform.orEmpty()
                                 val boardingDistance = walkingRoute
                                     ?.takeIf { it.destination != null && it.destination == boardingStop }
@@ -2250,14 +2263,19 @@ class MainActivity : ComponentActivity() {
                                     warnings = warningsFull,
                                     upcoming = upcoming,
                                     checkState = displayConnection?.stepIndex?.let { connectionChecks[it] },
-                                    boardingAvailable = firstVehicleIndex >= 0,
+                                    boardingAvailable = candidateBoardingIndex >= 0,
                                     boardingConfirmed = boardingConfirmed,
                                     rideEstimateText = transitProgressEstimate?.description,
                                     onBack = { fullscreenMode = FullscreenMode.NONE },
                                     onBoardingToggle = {
-                                        if (boardingConfirmed) session.clearBoardingConfirmation()
-                                        else if (chosen != null && firstVehicleIndex >= 0)
-                                            session.confirmBoarding(chosen, firstVehicleIndex)
+                                        if (boardingConfirmed) {
+                                            session.clearBoardingConfirmation()
+                                        } else if (chosen != null && candidateBoardingIndex >= 0) {
+                                            // Explicit user action transitions the session leg
+                                            // before any boarding confirmation is accepted.
+                                            session.activateNavigationLeg(chosen, candidateBoardingIndex)
+                                            session.confirmActiveBoarding(chosen, candidateBoardingIndex)
+                                        }
                                     },
                                     onCheckIn = { upcoming?.let { session.checkIn(it.stepIndex) } },
                                     onMissed = { upcoming?.let { session.markConnectionMissed(it.stepIndex) } },

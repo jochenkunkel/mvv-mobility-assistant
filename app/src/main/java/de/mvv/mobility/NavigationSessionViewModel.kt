@@ -208,7 +208,20 @@ class NavigationSessionViewModel(
 
     fun isBoardingConfirmed(journey: JourneyOption, stepIndex: Int): Boolean =
         stepIndex in journey.steps.indices && !journey.steps[stepIndex].walking &&
-            confirmedBoarding?.let { it.first == journey && it.second == stepIndex } == true
+            confirmedBoarding?.let {
+                it.first.canonicalKey() == journey.canonicalKey() && it.second == stepIndex
+            } == true
+
+    /** Active vehicle leg bound to the selected journey; never inferred from display order. */
+    fun activeTransitLeg(journey: JourneyOption): Int? {
+        val index = activeLegState.activeLegIndex ?: return null
+        if (activeLegState.journeyKey != journey.canonicalKey()) return null
+        if (index !in journey.steps.indices || journey.steps[index].walking) return null
+        return index
+    }
+
+    fun confirmedActiveTransitLeg(journey: JourneyOption): Int? =
+        activeTransitLeg(journey)?.takeIf { isBoardingConfirmed(journey, it) }
 
     fun resolveRideGpsStatus(
         journey: JourneyOption?,
