@@ -137,4 +137,24 @@ class OneShotProviderFlowTest {
         }
     }
 
+    @Test fun deadlineWithoutAnyFixDeliversNullAndRejectsLateResponses() {
+        val delivered = mutableListOf<String?>()
+        val coordinator = LocationRequestCoordinator<String> { delivered.add(it) }
+        val tracker = ProviderResponseTracker(2)
+
+        // Neither Android provider responded before the shared deadline.
+        coordinator.timeout()
+        assertEquals(listOf<String?>(null), delivered)
+
+        // Responses queued on the main looper after the deadline cannot
+        // resurrect the completed request or deliver a second result.
+        assertTrue(tracker.accept(0))
+        assertFalse(coordinator.offer(quality(100, 4f, "gps"), "gps"))
+        assertTrue(tracker.accept(1))
+        assertFalse(coordinator.offer(quality(200, 8f, "network"), "network"))
+        coordinator.complete()
+        coordinator.timeout()
+        assertEquals(listOf<String?>(null), delivered)
+    }
+
 }
