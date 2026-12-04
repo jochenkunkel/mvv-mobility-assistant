@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 04.12.2026, 04:19 MEZ
+
+- **Live-Abgleich:** README, AGENTS, Roadmap, DECISIONS, GPS-Testplan, zentrale GPS-Implementierung, acht offene Issues, zwei offene PRs und sechs letzte Commits geprüft. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Chat-Inhalte angenommen.
+- **CI-Nachweis:** Android CI [#902](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47250466229) für vorherigen HEAD `92e6cc2` ist laut Workflow-Abfrage **completed/success**. Einzelne Jobs und Emulator-/Live-Probe-Gates wurden in diesem Lauf nicht separat gelesen; aus dem Gesamtergebnis folgt keine Gerätefreigabe.
+- **Testpaket:** [`9ff46ae`](https://github.com/jochenkunkel/mvv-mobility-assistant/commit/9ff46ae54bdf0231a8e8a00afb0501327618f43e) fügt `OneShotProviderFlowTest.kt` mit zwei JVM-Vertragstests hinzu: (1) doppelte GPS-Antwort + Deadline + verspätete NETWORK-Antwort; (2) wiederholter Registrierungsfehler + erfolgreicher NETWORK-Provider. Beide kombinieren `ProviderResponseTracker` und `LocationRequestCoordinator`. **Nicht** getestet sind Android Handler, echte Registrierung, Cancel-Signal oder Looper; dies ist keine Android-End-to-End-Regression.
+- **Verifikation:** Tests per GitHub committed, **nicht lokal ausgeführt**. CI für Testcommit `9ff46ae` und diesen Statuscommit gesondert prüfen; kein Test-Erfolg ohne Beleg. API-35, S25 und Release-Abnahme offen. **Keine APK-Installationsfreigabe.** Signing/Secrets unverändert.
+- **Nächstes Paket:** Nach CI den Android-Provider-/Scheduler-Seam implementieren, deterministische Cancel-vor-Dispatch-, Timeout- und Permission-Race-Tests ergänzen; anschließend #29 Journey-ID, #22 Etappenwechsel und #30 Design-5-Fahrmodus.
+
+---
+
 ## Entwicklungsabgleich – 04.12.2026, 02:24 MEZ
 
 - **Quellen:** Live-README, PROJECT_STATUS, IMPLEMENTATION-ROADMAP, DECISIONS, GPS-One-Shot-Regressionstestplan, offene Issues (#22/#29/#30 eingeschlossen), zwei offene PRs und Actions für die beiden jüngsten bekannten Commits geprüft. Die vollständigen Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Inhalte übernommen.
