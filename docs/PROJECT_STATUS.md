@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 04.12.2026, 07:22 MEZ
+
+- **Live-Abgleich:** README, AGENTS-Verweise, Roadmap, DECISIONS, GPS-One-Shot-Plan, `CurrentLocationRepository` und `LocationRequestCoordinator`, acht offene Issues, zwei PRs, aktuelle Commits und Actions erneut geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; die bekannte „Eingestiegen“-/Design-5-Anforderung bleibt in #30.
+- **CI-Nachweis:** Push-Run [47272609230](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47272609230) für `48cc569` ist **completed/success**; Jobs `preflight` und `build-and-test` erfolgreich, `emulator-smoke-test`, beide MVV-Live-Probes und `release-acceptance` übersprungen.
+- **Codekorrektur:** [9f43494](https://github.com/jochenkunkel/mvv-mobility-assistant/commit/9f434944c46a65814a195a0d75de23baa7d2a68f) ergänzt `coordinator.cancel()` im Main-Looper-Cleanup von `CurrentLocationRepository.request()`. Vorher wurde bei Caller-Cancel nur das atomare Delivery-Gate geschlossen und die Android-Signale/Deadline entfernt; der JVM-Koordinator verblieb intern in `PENDING` bis zu einem späteren terminalen Ereignis. Die Korrektur räumt diesen Zustand explizit auf; das bestehende Delivery-Gate bleibt unverändert. `observeForeground` unberührt.
+- **Verifikation:** Kein lokaler Gradle-/Emulator-/S25-Test; CI für `9f43494` und diesen Dokumentationscommit ist **noch nicht bestätigt**. Vorherige JVM-Cancel-Vertragstests decken das terminale Verhalten des Koordinators ab, nicht den Android-Looper. API-35, S25, visuelle Design-5-Abnahme und Release bleiben offen. **Keine APK-Installationsfreigabe.** Signing/Secrets unverändert.
+- **Nächste Priorität:** CI des neuen SHA prüfen, dann injizierbaren Android-Provider-/Scheduler-Seam und deterministische Cancellation-/Deadline-/Permission-Race-Tests implementieren; danach #29 → #22 → #30.
+
+---
+
 ## Entwicklungsabgleich – 04.12.2026, 06:15 MEZ
 
 - **Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, GPS-One-Shot-Testplan, PROJECT_STATUS, offene Issues (acht) und PRs (zwei) sowie GitHub-Commits/Actions gelesen. Die GitHub-Commit-Suche lieferte auch ältere Ergebnisse und ist kein verlässlicher Beleg für den aktuellen Branch-HEAD; daher keine HEAD-Behauptung allein aus dieser Suche. Vollständige Main-/Schedule-Chats sind hier nicht direkt zugänglich; Issue #30 dokumentiert die bekannte Design-5-/„Eingestiegen“-Anforderung.
