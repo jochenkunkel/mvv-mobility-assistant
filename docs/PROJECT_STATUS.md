@@ -1,3 +1,16 @@
+## Ticketrunde 04.12.2026 – Branch `fix/gps-oneshot-android-transport`, PR #31
+
+- **Commits:** `5d49381` GPS-One-Shot-Transport (#28, Teilpaket), `34afa3e` kanonische Journey-Identität (#29), `281470c` aktive Etappe für GPS-Status/Dashboard (#22, Teilpaket), `011ad0b` Filter „Start mit Linie“ (#25-A). Kein Push auf `main`, keine Signing-/Secrets-Änderung.
+- **Lokal ausgeführt (exakt HEAD `011ad0b`):** `:app:testDebugUnitTest` **231 Tests, 0 Fehler**; `:app:lintDebug`, `:app:assembleDebug`, `:app:assembleDebugAndroidTest` erfolgreich; `git diff --check` sauber. **Nur API-35-Emulator** `meinweg-qa-api35`: `:app:connectedDebugAndroidTest` **54/54 bestanden** (zusätzliche Regression Bus A → Fußweg → Bus B inkl. Rotation und veralteter Generation). Ein Zwischenlauf mit einem nicht gescrollten Filter-Chip war rot; nach `performScrollTo()` wieder grün.
+- **#28:** `OneShotLocationTransport` mit getrennten Provider-/Main-Queues, neun JVM-Fälle. Offen: eigene Android-Looper-Instrumentierung des Produktionsadapters und Geräteabnahme.
+- **#29:** `JourneyOption.canonicalKey()` aus faktischen Feldern (inkl. Instants, Stop-ID, Steig, Koordinaten), length-prefixed gegen Trennzeichen-Kollisionen. Boarding akzeptiert nur die kanonisch gebundene aktive Etappe; kein UI-gelieferter Key und kein `toString()`. Reload mit identischen Daten erhält die Bestätigung, geänderte Journey revokiert sie atomar.
+- **#22 (nicht geschlossen):** `MainActivity` nutzt `confirmedActiveTransitLeg()` statt `indexOfFirst { !it.walking }` für GPS-Status, Schätzung, Dashboard-Warnungen und Boarding-Button; „Eingestiegen“ aktiviert explizit die Etappe. Keine echte Busfahrt und keine S25-Abnahme – Ticket bleibt offen.
+- **#25-A:** vierter Filter „Start mit Linie“ mit JVM-Regressionen; Fußweg vor der ersten ÖPNV-Etappe und spätere Umstiege bleiben erlaubt. **#25-B/C** (Etappe einzeln zu Fuß, automatische Kurzfahrtenvermeidung) nicht implementiert.
+- **Nicht bearbeitet bzw. blockiert:** #21 und #30 benötigen die vom Nutzer freigegebene Design-5-Vorlage im Repository und visuelle Abnahme; #23 hat `clipToBounds()` im Code und einen bestehenden API-35-Test, aber keine eigene ÜberlappungsAssertion; #24 ist auf API 35 instrumentiert bestanden, die manuelle S25-Drei-Tasten-/Gestenabnahme steht aus. **S10 und S25 werden auf ausdrückliche Anweisung des Eigentümers nicht angefasst.**
+- **CI:** Für `22348f1` Push-Run [47368203581](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47368203581) `success` (Preflight, Build/Lint; Emulator/Live/Release übersprungen). CI für die späteren Commits `34afa3e`, `281470c`, `011ad0b` nach Push gesondert prüfen. Keine APK-/Release-Freigabe; alle Issues offen.
+
+---
+
 ## GPS-One-Shot-Transport – 04.12.2026 (Branch `fix/gps-oneshot-android-transport`)
 
 - **Code-Commit:** `5d493817cd4c670600dda27a2ec130932c4e282c`. `OneShotLocationTransport.kt` kapselt Providerregistrierung, Main-Posting, Deadline und Cancel; `OneShotRequestFlow` ist Android-frei und koordiniert zwei unabhängige Provider- und Main-Queues. `CurrentLocationRepository.request()` nutzt den Transport, `observeForeground()` und Berechtigungen bleiben unverändert. Vorherige JVM-Vertragstests bleiben erhalten.
