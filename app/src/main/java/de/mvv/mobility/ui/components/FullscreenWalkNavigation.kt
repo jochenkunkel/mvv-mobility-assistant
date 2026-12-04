@@ -61,8 +61,11 @@ fun FullscreenWalkNavigation(
                 walkedSegments = walkedSegments,
                 modifier = Modifier.fillMaxSize().testTag("fullscreen_navigation_map"))
         }
+        // Navigation mode intentionally keeps the Android system bars visible.
+        // Reserve their inset so the primary actions are not overlapped (#23).
         Column(Modifier.fillMaxWidth().background(Color.White)
             .padding(horizontal = 12.dp, vertical = 8.dp)
+            .navigationBarsPadding()
             .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(6.dp)) {
             InfoRow("Reststrecke", distanceText, "nav_remaining_distance")
