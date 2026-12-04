@@ -39,3 +39,15 @@ Stand: 03.12.2026, 20:17 MEZ. Dieser Testplan beschreibt **noch nicht implementi
 ## Offene Integrationsfrage
 
 `MainActivity` verwendet nach bisherigem Audit `observeForeground`; ein produktiver Aufrufer von `request()` wurde dort nicht belegt. Vor Lifecycle-Verkabelung den vollständigen Quellbaum nach Aufrufen prüfen. Keine künstliche Integration ohne realen Consumer.
+
+## Implementierungsnotiz – 04.12.2026, 03:17 MEZ (Codeabgleich)
+
+Der aktuelle `CurrentLocationRepository.request()`-Pfad registriert `LocationManager.getCurrentLocation(provider, signal, context.mainExecutor)` direkt und erzeugt `Handler(Looper.getMainLooper())`, `CancellationSignal` sowie den 8-s-Deadline-Task innerhalb der Methode. Die sechs vorhandenen `ProviderResponseTrackerTest`-Methoden prüfen ausschließlich das Zählen eindeutiger Providerantworten; sie beweisen **nicht** das terminale `onResult`-/Cancel-/Timeout-Verhalten des Android-Adapters.
+
+**Nächstes kleines Codepaket, in dieser Reihenfolge:**
+
+1. Einen paketinternen One-Shot-Adapter definieren, der `getCurrentLocation`-Registrierung mit Abbruchsignal und `post/postDelayed/removeCallbacks` kapselt. Produktion verwendet unverändert `LocationManager` und Main-`Handler`; der Test-Fake speichert Registrierungen und Runnable-Queues. Keine neue Berechtigung und keine Änderung an `observeForeground`.
+2. Zuerst eine Ende-zu-Ende-JVM-Regression durch die tatsächlich von `request` verwendete Koordination: GPS liefert zweimal, NETWORK antwortet nicht, manuelle Uhr erreicht 8000 ms, NETWORK antwortet danach. Erwartung: vor Deadline null Zustellungen, danach genau eine, verspätete Antwort ignoriert, Signale abgebrochen. Ohne injizierbaren Android-Kontext ggf. den One-Shot-Koordinator als Android-freie Klasse extrahieren und dessen Integration separat instrumentieren.
+3. Anschließend Cancel-vor-Dispatch, doppelte Cancel-Aufrufe und SecurityException bei Providerregistrierung prüfen. Für Main-Looper-Thread-Zusage zusätzlich `connectedDebugAndroidTest` auf API 35 ausführen.
+
+**CI-Grenze:** Der GitHub-Commit-Status-Endpunkt meldete für `43d7446` keine klassischen Status-Einträge (`statuses=[]`). Das ist **kein** Nachweis für fehlgeschlagene oder erfolgreiche GitHub-Actions-Checks. Push-Workflow/Job-Gates und exakter SHA müssen gesondert geprüft werden; keine APK-Freigabe.
