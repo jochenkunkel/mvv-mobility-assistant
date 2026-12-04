@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 04.12.2026, 09:18 MEZ
+
+- **Live-Abgleich:** README, Implementierungs-Roadmap, zentraler Status, GPS-Android-Testplan, tatsächlicher `CurrentLocationRepository.request()`-Code, acht offene Issues, zwei PRs und letzte Commits geprüft. Vollständige Main-/Schedule-Chattranskripte nicht direkt zugänglich; Issue #30 dokumentiert die bekannte Design-5-Abweichung.
+- **CI-Nachweis:** [Android CI #910 / 47289136267](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47289136267) für `5a32b4f` ist `completed/success`; Jobs `preflight` und `build-and-test` erfolgreich (Unit, Debug-APK, Signatur-/Paketprüfung, Lint), API-35-Emulator, beide MVV-Live-Probes und Release-Abnahme **skipped**.
+- **Erledigtes Arbeitspaket:** [8d69abf](https://github.com/jochenkunkel/mvv-mobility-assistant/commit/8d69abf70bf97af7e9280a7e61013ad28f721a2f) präzisiert in `docs/GPS-ONESHOT-ANDROID-REGRESSION.md` die bisher ungetestete Interleaving-Lücke zwischen `context.mainExecutor`, erneutem `Handler.post`, Cancel-Cleanup und Timeout. Explizite Dual-Queue-Fake-Testfälle ergänzt; **statischer Risikobefund, kein bewiesener Fehler**. Keine Produktivcodeänderung oder lokale Tests.
+- **Prüfstatus:** Push-Workflow für `8d69abf` bei Abfrage noch nicht vorhanden; kein grüner Build für diesen neuen SHA behauptet. Keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+- **Nächster Schritt:** injizierbaren One-Shot-Provider-/Scheduler-Transport implementieren und beide Queues deterministisch testen; danach API-35-Looper-Gate, #29 Journey-ID → #22 Etappenwechsel → #30 dynamischer Fahrmodus.
+
+---
+
 ## Entwicklungsabgleich – 04.12.2026, 08:25 MEZ
 
 - **Quellenabgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, GPS-One-Shot-Android-Testplan, `CurrentLocationRepository.kt`, `OneShotProviderFlowTest.kt`, offene Issues und PRs geprüft. Die GitHub-Commit-Suche liefert teils ältere Ergebnisse und ist kein HEAD-Beleg; vollständige Main-/Schedule-Chattranskripte sind nicht direkt zugänglich. Die bekannte Design-5-/„Eingestiegen“-Anforderung bleibt in #30 dokumentiert.
