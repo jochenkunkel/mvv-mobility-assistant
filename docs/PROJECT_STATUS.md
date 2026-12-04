@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 04.12.2026, 06:15 MEZ
+
+- **Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, GPS-One-Shot-Testplan, PROJECT_STATUS, offene Issues (acht) und PRs (zwei) sowie GitHub-Commits/Actions gelesen. Die GitHub-Commit-Suche lieferte auch ältere Ergebnisse und ist kein verlässlicher Beleg für den aktuellen Branch-HEAD; daher keine HEAD-Behauptung allein aus dieser Suche. Vollständige Main-/Schedule-Chats sind hier nicht direkt zugänglich; Issue #30 dokumentiert die bekannte Design-5-/„Eingestiegen“-Anforderung.
+- **Neuer CI-Beleg:** Push-Workflow [47266166692](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47266166692) für `1c8faaa6fd96a87b85dd0d4d3ad9cfc7d1fb880c` meldet **completed/success**. Einzelne Jobs wurden in diesem Durchgang nicht separat abgerufen; daher keine Behauptung über Emulator, Live-Probes oder Release. Der vorherige Cancel-Regressionstest `2d15d35` ist in diesem Folge-SHA enthalten.
+- **Code-/Testgrenze:** Die JVM-Tests `ProviderResponseTrackerTest` und `OneShotProviderFlowTest` testen deterministische Zustandsverträge, nicht die tatsächlichen Android-`LocationManager`-/`Handler`-Callbacks. Der Adapter aus `GPS-ONESHOT-ANDROID-REGRESSION.md` ist weiterhin offen. In diesem Durchgang keine lokalen Gradle- oder Gerätetests und keine Produktivcodeänderung.
+- **Nächstes überprüfbares Paket:** (1) Den vollständigen `CurrentLocationRepository.request()`-Pfad und alle Aufrufer lesen, (2) kleinen injizierbaren Provider-/Scheduler-Adapter mit unverändertem Produktionsverhalten implementieren, (3) Fake-Scheduler-Regression für Cancel-vor-Dispatch, Deadline, Late Callback und SecurityException, (4) Push-CI und API-35-Test für exakt denselben SHA belegen. Danach #29 → #22 → #30.
+- **Freigabe:** Keine APK-Installationsfreigabe; S25 und visuelle Design-5-Abnahme weiterhin ausstehend. Signing und Secrets unverändert.
+
+---
+
 ## Entwicklungsabgleich – 04.12.2026, 05:22 MEZ
 
 - **Live-Repository:** README, AGENTS, Roadmap, DECISIONS, GPS-Testplan, Quellcode, offene Issues (insbesondere #22/#29/#30), zwei PRs, sechs jüngste Commits und Actions erneut geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Chat-Inhalte angenommen. Issue #30 dokumentiert die Design-5-Abweichung und fehlende dynamische Restzeit nach „Eingestiegen“.
