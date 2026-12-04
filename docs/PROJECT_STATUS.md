@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 04.12.2026, 11:19 MEZ
+
+- **Live-Repository:** README, AGENTS, zentrale Roadmap/Status und GPS-Testplan, offene Issues/PRs, Commits und Actions erneut geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; #30 dokumentiert die Design-5-Fahrmodus-Anforderung.
+- **Verifizierte CI:** [Android CI #914 / 47305936202](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47305936202) für `79d647e` ist `completed/success`. Dieser SHA enthält die GPS-Grenzfalltests `a9c4a98`; daraus folgt keine API-35- oder S25-Freigabe. Die einzelnen Job-Gates sind für diesen Lauf noch gesondert zu prüfen.
+- **Neuer JVM-Regressionstest:** [f88704f](https://github.com/jochenkunkel/mvv-mobility-assistant/commit/f88704f72f3a5110912ec20c8fe30855354a8da5) ergänzt in `OneShotProviderFlowTest.kt` beide Callback-Reihenfolgen für GPS/NETWORK, Qualitätswahl zugunsten des präziseren NETWORK-Fix innerhalb des 5-s-Fensters, Duplikatunterdrückung und idempotente Deadline. Per GitHub-Datei-API committed; **nicht lokal ausgeführt**. Dies ist kein Android-Looper-Test.
+- **Gates:** Push-CI für `f88704f` bei Erstellung nicht bestätigt. API-35-Emulator, reales S25, visuelle #30-Abnahme und Release offen; **keine APK-Installationsfreigabe**. Signing/Secrets unverändert.
+- **Nächstes Codepaket:** One-Shot-Provider-/Scheduler-Transport tatsächlich injizierbar extrahieren, getrennte Executor-/Handler-Queues mit Cancel/Deadline/Permission-Race testen und API-35-Instrumentierung auf identischem SHA ausführen. Danach #29 → #22 → #30.
+
+---
+
 ## Entwicklungsabgleich – 04.12.2026, 10:22 MEZ
 
 - **Live-Abgleich:** README, AGENTS, Roadmap, DECISIONS, GPS-One-Shot-Testplan und tatsächlichen One-Shot-Code, acht offene Issues, zwei offene PRs, letzte Commits sowie Actions geprüft. Vollständige Main-/Schedule-Chattranskripte nicht direkt zugänglich; Issue #30 bleibt maßgebliche dokumentierte Design-5-/In-Bus-Anforderung.
