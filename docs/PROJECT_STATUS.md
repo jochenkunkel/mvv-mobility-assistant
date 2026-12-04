@@ -1,3 +1,15 @@
+## GPS-One-Shot-Transport – 04.12.2026 (Branch `fix/gps-oneshot-android-transport`)
+
+- **Code-Commit:** `5d493817cd4c670600dda27a2ec130932c4e282c`. `OneShotLocationTransport.kt` kapselt Providerregistrierung, Main-Posting, Deadline und Cancel; `OneShotRequestFlow` ist Android-frei und koordiniert zwei unabhängige Provider- und Main-Queues. `CurrentLocationRepository.request()` nutzt den Transport, `observeForeground()` und Berechtigungen bleiben unverändert. Vorherige JVM-Vertragstests bleiben erhalten.
+- **Neue Regressionen:** `OneShotRequestFlowTest.kt` mit neun deterministischen Fällen (Cancel vor Provider-Dispatch, bereits eingereihte Antwort nach Cancel, Deadline versus verspäteter Fix, doppelter Provider-Callback, `SecurityException` bei Registrierung, idempotentes Cancel, alle Provider ohne Fix, Early-Dispatch mit/ohne Cancel).
+- **Lokal ausgeführt:** `:app:testDebugUnitTest` **223 Tests, 0 Fehler**; `:app:lintDebug`, `:app:assembleDebug`, `:app:assembleDebugAndroidTest` erfolgreich; `git diff --check` sauber. Zwei **vorbestehende** Compile-Fehler in den Android-Testquellen (`BoardingLegacyTransitionTest` Long/Int-Generation, nicht mehr existierende Compose-`assertExists`-Importe) wurden behoben; ohne diese Korrektur war der API-35-Gate nicht ausführbar.
+- **API 35:** `:app:connectedDebugAndroidTest` auf `meinweg-qa-api35` mit Fenster auf `:0`: **53/53 bestanden**. Ein erster Lauf mit `-no-window` scheiterte nur am `PixelCopy`-Screenshot-Test (fehlende Fensterfläche), nicht an App-Logik; mit Fenster bestand auch dieser Test.
+- **S25 (SM-S931B, Android 17 / API 37):** QA-Debug-Build `0.2.6-qa` (`de.mvv.mobility.qa`) installiert; `:app:connectedDebugAndroidTest` **29/53 bestanden**, 24 UI-/Espresso-Tests scheitern mit `NoSuchMethodException: android.hardware.input.InputManager.getInstance` in `Espresso.onIdle`. Die reinen ViewModel-/GPS-/Journey-Tests bestanden auf dem Gerät. Das ist eine Test-Framework-/API-37-Inkompatibilität, **kein** nachgewiesener App-Fehler und **keine** Geräteabnahme. Keine GPS-Busfahrt und keine Design-5-Sichtabnahme ausgeführt.
+- **Grenzen:** Push-CI für `5d49381` und diesen Statuscommit nach Erstellung noch nicht geprüft. Keine APK-/Release-Freigabe; keine Signing-/Secrets-Änderung. #28, #22 und #30 bleiben offen.
+- **Nächster Schritt:** CI-Ergebnis für genau diesen SHA prüfen; danach #29 kanonische Journey-Identität und #22 aktive-Etappen-Bindung. Für die S25-UI-Abnahme zuerst die Espresso-/API-37-Kompatibilität klären, nicht die App unter Verachtung der Fehler als abgenommen markieren.
+
+---
+
 ## Entwicklungsabgleich – 04.12.2026, 14:22 MEZ
 
 - **Live-Repository:** `main` HEAD `708a87b74d16015417f17dcb5c51dfeca4a46563`; README, AGENTS, Roadmap, DECISIONS, One-Shot-Android-Testplan, Projektstatus, offene Issues/PRs, Commits und Actions erneut geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen behauptet. #30 bleibt die dokumentierte Design-5-/„Eingestiegen“-Anforderung.
