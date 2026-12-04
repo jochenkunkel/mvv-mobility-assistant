@@ -42,6 +42,9 @@ class MapOverlayInstrumentedTest {
                     .fetchSemanticsNode().boundsInRoot
                 val footer = compose.onNodeWithTag("fullscreen_nav_back_footer")
                     .fetchSemanticsNode().boundsInRoot
+                val root = compose.onNodeWithTag("fullscreen_navigation")
+                    .fetchSemanticsNode().boundsInRoot
+                assertTrue("bottom actions overlap system navigation", footer.bottom < root.bottom)
                 assertTrue("map overlaps back button", map.top >= back.bottom)
                 assertTrue("map overlaps turn banner", map.top >= banner.bottom)
                 assertTrue("map overlaps bottom actions", map.bottom <= footer.top)
