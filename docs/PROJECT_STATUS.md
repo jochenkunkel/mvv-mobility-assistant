@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 04.12.2026, 10:22 MEZ
+
+- **Live-Abgleich:** README, AGENTS, Roadmap, DECISIONS, GPS-One-Shot-Testplan und tatsächlichen One-Shot-Code, acht offene Issues, zwei offene PRs, letzte Commits sowie Actions geprüft. Vollständige Main-/Schedule-Chattranskripte nicht direkt zugänglich; Issue #30 bleibt maßgebliche dokumentierte Design-5-/In-Bus-Anforderung.
+- **Neuer CI-Beleg:** [Android CI #912 / 47296441398](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47296441398) für `7bd2a489` ist `completed/success`. Dieser SHA enthält die letzte GPS-Dual-Queue-Dokumentation, nicht die neue Teständerung. Fast-CI ersetzt keine API-35-/S25-Abnahme.
+- **Testarbeit:** [a9c4a98](https://github.com/jochenkunkel/mvv-mobility-assistant/commit/a9c4a9891121bb7f376d8a6764413c1065e800a3) ergänzt zwei JVM-Vertragstests in `OneShotProviderFlowTest.kt`: (1) beide Provider liefern keinen Fix/Registrierungsfehler → exakt eine null-Zustellung, auch nach erneutem Timeout; (2) Cancel vor jeder Providerantwort → spätere Angebote/Deadline lösen keine Zustellung aus. **Keine Android-Transport-/Looper-Tests und keine Produktivcodeänderung.** Die neuen Tests wurden per GitHub-Datei-API committed, nicht lokal ausgeführt.
+- **CI-/Freigabestatus:** Beim ersten Nachabruf noch kein Actions-Lauf für `a9c4a98` sichtbar; kein grüner Build für diesen SHA behauptet. API-35, S25, visuelle Design-5- und Release-Abnahme offen. **Keine APK-Installationsfreigabe.** Signing/Secrets unverändert.
+- **Nächster konkreter Schritt:** CI für `a9c4a98` prüfen; anschließend endlich Provider-/Scheduler-Transport mit getrennt steuerbaren Executor-/Handler-Queues extrahieren, Race-Regressionen und API-35-Looper-Test durchführen. Danach #29 → #22 → #30.
+
+---
+
 ## Entwicklungsabgleich – 04.12.2026, 09:18 MEZ
 
 - **Live-Abgleich:** README, Implementierungs-Roadmap, zentraler Status, GPS-Android-Testplan, tatsächlicher `CurrentLocationRepository.request()`-Code, acht offene Issues, zwei PRs und letzte Commits geprüft. Vollständige Main-/Schedule-Chattranskripte nicht direkt zugänglich; Issue #30 dokumentiert die bekannte Design-5-Abweichung.
