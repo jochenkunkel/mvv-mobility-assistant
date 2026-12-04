@@ -2005,6 +2005,39 @@ class MainActivity : ComponentActivity() {
                                                         Text("${step.from.ifBlank { "Startpunkt" }} → ${step.to.ifBlank { "Zielpunkt" }}",
                                                             style = MaterialTheme.typography.bodyMedium,
                                                             fontWeight = FontWeight.Medium)
+                                                        if (!step.walking) {
+                                                            TextButton(
+                                                                onClick = {
+                                                                    val from = step.fromStop
+                                                                    val to = step.toStop
+                                                                    if (from == null || to == null) {
+                                                                        routeStatus = "Etappe ohne Haltestellenkoordinaten – Fußweg nicht berechenbar"
+                                                                    } else {
+                                                                        val origin = Location("manual").apply {
+                                                                            latitude = from.latitude
+                                                                            longitude = from.longitude
+                                                                        }
+                                                                        WalkingNavigation.fetch(origin, to) { result ->
+                                                                            result.fold(
+                                                                                onSuccess = { route ->
+                                                                                    routeStatus = if (session.replaceLegWithWalk(
+                                                                                        index, stepIndex, route, walkingSpeed
+                                                                                    )) "Etappe durch OSM-Fußweg ersetzt"
+                                                                                    else "Fußweg würde Folgeverbindung gefährden – nicht übernommen"
+                                                                                },
+                                                                                onFailure = { error ->
+                                                                                    routeStatus = error.localizedMessage
+                                                                                        ?: "Fußweg nicht verfügbar"
+                                                                                }
+                                                                            )
+                                                                        }
+                                                                    }
+                                                                },
+                                                                modifier = Modifier.testTag(
+                                                                    "replace_leg_with_walk_${index}_${stepIndex}"
+                                                                )
+                                                            ) { Text("Diese Etappe zu Fuß") }
+                                                        }
                                                     }
                                                     if (step.departure.isNotBlank() || step.arrival.isNotBlank()) {
                                                         Column(horizontalAlignment = Alignment.End) {
@@ -2018,6 +2051,12 @@ class MainActivity : ComponentActivity() {
                                                 }
                                             }
                                         }
+                                    }
+                                    if (session.hasWalkOverride(index)) {
+                                        TextButton(
+                                            onClick = { session.undoLegWalk(index) },
+                                            modifier = Modifier.fillMaxWidth().testTag("undo_leg_walk_$index")
+                                        ) { Text("Etappe wiederherstellen") }
                                     }
                                     OutlinedButton(
                                         onClick = {

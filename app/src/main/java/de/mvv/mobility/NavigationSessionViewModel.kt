@@ -72,6 +72,38 @@ class NavigationSessionViewModel(
 
     var routeStatus by mutableStateOf("")
     var journeys by mutableStateOf<List<JourneyOption>>(emptyList())
+
+    /** #25-B: keep the original trip so a manual leg replacement can be undone. */
+    private data class WalkOverride(val original: JourneyOption, val replacedKey: String)
+    private var walkOverrides by mutableStateOf<Map<Int, WalkOverride>>(emptyMap())
+
+    fun hasWalkOverride(index: Int): Boolean = walkOverrides.containsKey(index)
+
+    fun replaceLegWithWalk(index: Int, legIndex: Int, route: WalkingRoute, speedKmh: Float): Boolean {
+        val original = walkOverrides[index]?.original ?: journeys.getOrNull(index) ?: return false
+        val replaced = de.mvv.mobility.data.JourneyLegReplacement.replace(
+            original, legIndex, route, speedKmh
+        ) ?: return false
+        val updated = journeys.toMutableList()
+        if (index !in updated.indices) return false
+        updated[index] = replaced
+        journeys = updated
+        walkOverrides = walkOverrides + (index to WalkOverride(original, replaced.canonicalKey()))
+        return true
+    }
+
+    fun undoLegWalk(index: Int): Boolean {
+        val override = walkOverrides[index] ?: return false
+        val current = journeys.getOrNull(index) ?: return false
+        // A new search or another edit invalidates the stored undo.
+        if (current.canonicalKey() != override.replacedKey) return false
+        val updated = journeys.toMutableList()
+        updated[index] = override.original
+        journeys = updated
+        walkOverrides = walkOverrides - index
+        return true
+    }
+
     var expandedJourney by mutableStateOf<Int?>(null)
     var dashboardJourney by mutableStateOf<Int?>(null)
     var walkingRoute by mutableStateOf<WalkingRoute?>(null)
@@ -251,6 +283,7 @@ class NavigationSessionViewModel(
     }
 
     fun resetConnectionChecksForNewJourney() {
+        walkOverrides = emptyMap()
         connectionChecks = emptyMap()
         confirmedBoarding = null
         activeLegState = activeLegState.reset()
