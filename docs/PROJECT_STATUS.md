@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 04.12.2026, 08:25 MEZ
+
+- **Quellenabgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, GPS-One-Shot-Android-Testplan, `CurrentLocationRepository.kt`, `OneShotProviderFlowTest.kt`, offene Issues und PRs geprüft. Die GitHub-Commit-Suche liefert teils ältere Ergebnisse und ist kein HEAD-Beleg; vollständige Main-/Schedule-Chattranskripte sind nicht direkt zugänglich. Die bekannte Design-5-/„Eingestiegen“-Anforderung bleibt in #30 dokumentiert.
+- **Exakter CI-Nachweis:** Android CI [Run #909 / 47280866639](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47280866639) für `0448eee8e308d9ef72ed24d383e83b9e94ba56e3` meldet `completed/success`. Jobs separat geprüft: `preflight=success`, `build-and-test=success`; `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe` und `release-acceptance` jeweils `skipped`. Damit ist die GPS-Cancel-Cleanup-Korrektur `9f43494` in einem erfolgreichen Folge-SHA enthalten; dies belegt **keine** Android-Provider-/Looper-Instrumentierung.
+- **Codeabgleich #28:** `request()` ruft beim Cancel auf dem Main-Looper `coordinator.cancel()` auf und entfernt Deadline sowie Provider-Signale. Der echte `LocationManager.getCurrentLocation`-Aufruf, `CancellationSignal` und `Handler` sind jedoch noch direkt in der Methode verdrahtet; die vorhandenen `OneShotProviderFlowTest`-Tests decken ausschließlich JVM-Koordinator/Tracker ab. Der Adapter aus `docs/GPS-ONESHOT-ANDROID-REGRESSION.md` ist weiterhin nicht implementiert.
+- **Konkretes nächstes Codepaket:** (1) Providerregistrierung und Scheduler über eine paketinterne Schnittstelle injizierbar machen, ohne `observeForeground` zu ändern; (2) Fake-Uhr/-Provider für Cancel-vor-Dispatch, doppelte Providerantwort, Deadline und SecurityException; (3) API-35-Looper-Regression auf exakt gleichem SHA. Anschließend #29 Journey-ID → #22 Etappenwechsel → #30 dynamischer Fahrmodus. Keine Änderung an Signing/Secrets.
+- **Ausführung/Freigabe:** Dieser Durchgang ist ein verifizierter CI-/Code-Audit mit Statuspflege, **kein** neuer Produktivcode oder lokaler Gradle-/Emulator-/S25-Test. CI für diesen Statuscommit erst nach Push belegen. **Keine APK-Installationsfreigabe.**
+
+---
+
 ## Entwicklungsabgleich – 04.12.2026, 07:22 MEZ
 
 - **Live-Abgleich:** README, AGENTS-Verweise, Roadmap, DECISIONS, GPS-One-Shot-Plan, `CurrentLocationRepository` und `LocationRequestCoordinator`, acht offene Issues, zwei PRs, aktuelle Commits und Actions erneut geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; die bekannte „Eingestiegen“-/Design-5-Anforderung bleibt in #30.
