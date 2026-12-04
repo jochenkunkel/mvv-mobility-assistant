@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 04.12.2026, 05:22 MEZ
+
+- **Live-Repository:** README, AGENTS, Roadmap, DECISIONS, GPS-Testplan, Quellcode, offene Issues (insbesondere #22/#29/#30), zwei PRs, sechs jüngste Commits und Actions erneut geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Chat-Inhalte angenommen. Issue #30 dokumentiert die Design-5-Abweichung und fehlende dynamische Restzeit nach „Eingestiegen“.
+- **Verifizierte CI:** Push-Run [47258340272](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47258340272) für `66fd186` ist **completed/success**; Jobs `preflight` und `build-and-test` erfolgreich, `emulator-smoke-test`, beide Live-Probes und `release-acceptance` **skipped**. Der vorangehende Run [47258326047](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47258326047) für `9ff46ae` war **cancelled**, nicht failed. Seine Tests sind im erfolgreichen Nachfolge-SHA enthalten.
+- **Neuer Testcommit:** [`2d15d35`](https://github.com/jochenkunkel/mvv-mobility-assistant/commit/2d15d35eb6d8cdc6536c0b666617853d18bf4509) ergänzt `OneShotProviderFlowTest` um Cancel nach erster GPS-Antwort, gefolgt von verspäteter NETWORK-Antwort und Deadline. Erwartet: keine Zustellung, keine Wiederöffnung des terminalen Zustands. Dies ist ein **JVM-Vertragstest**, kein Android-Looper-/CancellationSignal-Test; keine Produktivcodeänderung.
+- **Prüfstatus:** Beim Abruf noch kein Push-Workflow für `2d15d35` gefunden; keine lokalen Tests ausgeführt. CI für Test- und Statuscommit separat prüfen. API-35, S25, visuelle Design-5-Abnahme und Release weiterhin offen; **keine APK-Installationsfreigabe**. Signing/Secrets unverändert.
+- **Nächstes Paket:** Nach CI den realen `CurrentLocationRepository.request`-Pfad über einen minimalen steuerbaren Provider-/Scheduler-Adapter testbar machen (Cancel vor Dispatch, Timeout, Permission-Race, Looper), ohne `observeForeground` zu ändern. Danach #29 Journey-Identität, #22 Etappenwechsel und #30 dynamischen Fahrmodus implementieren.
+
+---
+
 ## Entwicklungsabgleich – 04.12.2026, 04:19 MEZ
 
 - **Live-Abgleich:** README, AGENTS, Roadmap, DECISIONS, GPS-Testplan, zentrale GPS-Implementierung, acht offene Issues, zwei offene PRs und sechs letzte Commits geprüft. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Chat-Inhalte angenommen.
