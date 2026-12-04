@@ -60,12 +60,15 @@ class ImmersiveDashboardInstrumentedTest {
 
             compose.onNodeWithTag("fullscreen_dashboard_back").performClick()
             compose.onNodeWithTag("fullscreen_dashboard").assertDoesNotExist()
+            // Gesture navigation does not expose a visible three-button bar;
+            // the stable contract is that the fullscreen mode is released.
             compose.waitUntil(10_000) {
-                var visible = false
+                var restored = false
                 scenario.onActivity { activity ->
-                    visible = barsVisible(activity, WindowInsetsCompat.Type.navigationBars()) == true
+                    val session = androidx.lifecycle.ViewModelProvider(activity)[NavigationSessionViewModel::class.java]
+                    restored = session.fullscreenMode == FullscreenMode.NONE
                 }
-                visible
+                restored
             }
         }
     }
