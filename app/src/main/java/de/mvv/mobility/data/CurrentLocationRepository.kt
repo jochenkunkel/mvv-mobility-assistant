@@ -129,6 +129,9 @@ object CurrentLocationRepository {
         val cancel: () -> Unit = {
             if (finished.compareAndSet(false, true)) {
                 handler.post {
+                    // Keep the coordinator terminal too: late provider responses and
+                    // deadlines must not retain candidates after caller cancellation.
+                    coordinator.cancel()
                     handler.removeCallbacks(deadline)
                     signals.forEach { it.cancel() }
                 }
