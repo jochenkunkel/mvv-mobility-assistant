@@ -106,4 +106,35 @@ class OneShotProviderFlowTest {
         assertTrue(delivered.isEmpty())
     }
 
+    @Test fun bothProvidersRespondAndBestQualityWinsRegardlessOfCallbackOrder() {
+        for (gpsFirst in listOf(true, false)) {
+            val delivered = mutableListOf<String?>()
+            val coordinator = LocationRequestCoordinator<String> { delivered.add(it) }
+            val tracker = ProviderResponseTracker(2)
+
+            fun respond(index: Int, provider: String, age: Long, accuracy: Float) {
+                if (!tracker.accept(index)) return
+                assertTrue(coordinator.offer(quality(age, accuracy, provider), provider))
+                if (tracker.remaining == 0) coordinator.complete()
+            }
+
+            // Both fixes are within the 5-second quality window; the more
+            // accurate NETWORK fix wins despite the GPS fix being newer.
+            if (gpsFirst) {
+                respond(0, "gps", 100, 45f)
+                assertTrue(delivered.isEmpty())
+                respond(1, "network", 1200, 8f)
+            } else {
+                respond(1, "network", 1200, 8f)
+                assertTrue(delivered.isEmpty())
+                respond(0, "gps", 100, 45f)
+            }
+            assertEquals(listOf("network"), delivered)
+            assertFalse(tracker.accept(0))
+            assertFalse(tracker.accept(1))
+            coordinator.timeout()
+            assertEquals(listOf("network"), delivered)
+        }
+    }
+
 }
