@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 04.12.2026, 02:24 MEZ
+
+- **Quellen:** Live-README, PROJECT_STATUS, IMPLEMENTATION-ROADMAP, DECISIONS, GPS-One-Shot-Regressionstestplan, offene Issues (#22/#29/#30 eingeschlossen), zwei offene PRs und Actions für die beiden jüngsten bekannten Commits geprüft. Die vollständigen Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Inhalte übernommen.
+- **Neuer verifizierter CI-Nachweis:** [Android CI Run #900 / 47234824283](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47234824283) für `d3a806b9965f2e5692998b76b490a5df57ae7480` ist **completed/success**. Jobs `preflight` und `build-and-test` erfolgreich; darin Unit-Tests, Debug-APK, APK-Signatur-/Paketprüfung und Lint erfolgreich. `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe` und `release-acceptance` **skipped**. Der vorherige Testcommit-Run [#899](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47234809111) für `cc239e8` wurde **cancelled**, nicht failed; dessen Teständerung ist im erfolgreichen Nachfolge-SHA enthalten.
+- **Verbleibende Testlücke:** Die JVM-Tracker-Tests prüfen Provider-Reihenfolgen und doppelte Antworten, aber weiterhin nicht Android-Looper, Cancel-vor-Dispatch, Deadline, Permission-Races oder Lifecycle. Der im [Testplan](GPS-ONESHOT-ANDROID-REGRESSION.md) definierte kontrollierbare Provider-/Scheduler-Seam ist noch nicht implementiert. In diesem Durchgang keine lokalen Tests und keine Produktivcodeänderungen.
+- **Nächstes kleines Arbeitspaket:** Vollständige `CurrentLocationRepository`-Implementierung, Android-Testdependencies und Testpfade inspizieren, dann einen minimalen Fake-Provider/-Scheduler-Seam plus deterministische Cancel-/Timeout-Regressionen in einem isolierten PR umsetzen. Danach #29 kanonische Journey-ID, #22 Etappenwechsel, #30 In-Bus-Design-5.
+- **Freigabe:** Kein API-35-/S25-/Release-Nachweis für diesen SHA, daher **keine APK-Installationsfreigabe**. Signing und Secrets unverändert. CI für diesen neuen Dokumentationscommit separat prüfen.
+
+---
+
 ## Entwicklungsabgleich – 04.12.2026, 01:15 MEZ
 
 - **Quellen:** Live-`main`, README, AGENTS, CHAT-START, DECISIONS, IMPLEMENTATION-ROADMAP, GPS-One-Shot-Plan, Quellcode, acht offene Issues, zwei offene PRs, Commits und Actions erneut geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
