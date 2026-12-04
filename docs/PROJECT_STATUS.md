@@ -1,3 +1,12 @@
+## CI-Prüfung – 04.12.2026, 22:24 MEZ
+
+- **Verifizierter HEAD:** `561123335b5fdff1a24003a7ba45858dbc5af9cf` (vorheriger Statuscommit). GitHub Actions [Run 47417012020](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47417012020) ist für **genau diesen SHA** `completed/success`.
+- **Einzeljobs unabhängig über Actions-Jobs geprüft:** `preflight=success`, `build-and-test=success` (Unit-Tests/Debug-APK, APK-Metadaten und Android-Lint als erfolgreiche Workflow-Schritte). `emulator-smoke-test=skipped`, `mvv-live-probe=skipped`, `door-to-door-live-probe=skipped`, `release-acceptance=skipped`. Keine neuen API-35- oder S25-Nachweise für diesen SHA.
+- **Repository-Abgleich:** Offene PRs #26/#27 bleiben offen; #30 (Design-5-Fahrmodus), #22 (reale Busfahrt), #24 (Gesten/Rotation/große Schrift), #25 (MVV-Live-Abnahme) bleiben ohne vollständige Abnahme. Keine Änderungen an Signing/Secrets und keine APK-/Installationsfreigabe.
+- **Nächstes kleines Paket:** Für #30 zunächst die reine Fahrmodus-Zustandslogik und Countdown-Formatierung getrennt vom fehlenden freigegebenen Design-5-SVG mit deterministischen JVM-Tests spezifizieren/implementieren. Keine alternative UI-Vorlage erfinden; visuelle Umsetzung erst nach Bereitstellung von `docs/design/dashboard-approved-2026-11-27.svg`. Main-/Schedule-Chats sind nicht vollständig direkt lesbar; nur bereits belegte Anforderungen verwenden.
+
+---
+
 ## CI-Nachtrag – 04.12.2026, 21:16 MEZ
 
 - **Aktueller `main`-HEAD:** `b98a6bf100eeaef43570fd78d3cfd470e85c42bf` (Merge PR #35, Statusdokumentation). Für genau diesen SHA meldet GitHub Actions **Android CI #957**, Run-ID [47411660912](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47411660912), `completed/success`. Die Einzeljob-Ergebnisse und API-35-Ausführung dieses Runs sind hier nicht separat bestätigt; ein grüner Gesamtworkflow ist keine Geräte-/Release-Abnahme.
