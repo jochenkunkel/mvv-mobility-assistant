@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 04.12.2026, 16:23 MEZ
+
+- **Quellen:** Live-`main` zuletzt `2128a3a5cdb9b0f4b41f5dee92cf525fc88eecf7`; README, AGENTS, Implementierungs-Roadmap, GPS-One-Shot-Android-Testplan, tatsächliche `CurrentLocationRepository.request()`-Implementierung, offene Issues und PRs #26/#27 und letzte Commits geprüft. Vollständige Main-/Schedule-Chattranskripte nicht direkt zugänglich; #30 bleibt die dokumentierte Design-5-Anforderung.
+- **Neuer verifizierter CI-Beleg:** [Android CI #921 / Run 47352428905](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47352428905) für `2128a3a`: `completed/success`; `preflight` und `build-and-test` erfolgreich; `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe`, `release-acceptance` jeweils `skipped`. Keine API-35-/S25-/APK-Freigabe.
+- **Konkreter Codebefund für den nächsten Patch:** `request()` erstellt den `Handler`, Deadline-`Runnable`, `CancellationSignal`-Liste und registriert `LocationManager.getCurrentLocation` inline. `context.mainExecutor` liefert die Providerantwort, die nochmals mit `handler.post` eingereiht wird; Caller-Cancel setzt `finished` sofort und reiht Cleanup erst danach ein. Der vorhandene `ProviderResponseTracker` wird nur im Handler-Callback fortgeschrieben. Damit müssen Provider-Executor und Handler getrennt im Test steuerbar sein. Kein tatsächlicher Race-Fehler nachgewiesen.
+- **Abgrenzung des nächsten Codepakets:** Zuerst eine kleine `OneShotLocationTransport`-Schnittstelle (Providerregistrierung mit Cancel-Handle; Main-`post`, `postDelayed`, `remove`) und Android-Adapter; danach `request()` ausschließlich für API >= 30 daran anbinden, `observeForeground` unverändert lassen. Fake mit zwei Queues: Cancel vor Provider-Dispatch, Timeout vor Cancel, Registrierung wirft `SecurityException`, doppelte Providerantwort. Dann JVM- und API-35-Gates auf identischem SHA. Vor vollständigem Test kein Release.
+- **Arbeit dieses Laufs:** nachvollziehbarer Code-/CI-Abgleich und Handoff; keine Produktivcodeänderung oder lokal ausgeführten Tests. Dieser neue Dokumentationscommit ist selbst erst nach Push-CI bestätigt. Signing/Secrets unverändert.
+
+---
+
 ## Entwicklungsabgleich – 04.12.2026, 14:22 MEZ
 
 - **Live-Repository:** `main` HEAD `708a87b74d16015417f17dcb5c51dfeca4a46563`; README, AGENTS, Roadmap, DECISIONS, One-Shot-Android-Testplan, Projektstatus, offene Issues/PRs, Commits und Actions erneut geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen behauptet. #30 bleibt die dokumentierte Design-5-/„Eingestiegen“-Anforderung.
