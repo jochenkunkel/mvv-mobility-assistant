@@ -10,7 +10,6 @@ import android.location.LocationListener
 import android.os.Looper
 import android.os.Build
 import android.os.SystemClock
-import android.os.CancellationSignal
 import java.util.concurrent.atomic.AtomicBoolean
 
 /** Foreground-only location helpers. No background tracking or persistence. */
@@ -62,27 +61,20 @@ object CurrentLocationRepository {
             false
         }
 
-    /** Deliver early one-shot results on the main looper, allowing disposal to suppress them. */
-    private fun dispatchOneShotResult(onResult: (Location?) -> Unit, fix: Location?): () -> Unit {
-        val handler = android.os.Handler(Looper.getMainLooper())
-        val active = AtomicBoolean(true)
-        val delivery = Runnable {
-            if (active.compareAndSet(true, false)) onResult(fix)
-        }
-        handler.post(delivery)
-        return {
-            active.set(false)
-            handler.removeCallbacks(delivery)
-        }
-    }
+    private fun dispatchOneShotResult(
+        transport: OneShotLocationTransport<Location>,
+        onResult: (Location?) -> Unit,
+        fix: Location?
+    ): () -> Unit = dispatchEarlyOneShot(transport, onResult, fix)
 
     /** One-shot foreground fix: race providers with a shared deadline.
      * Returns an idempotent cancel handle; cancellation never invokes onResult.
      */
     @SuppressLint("MissingPermission")
     fun request(context: Context, onResult: (Location?) -> Unit): () -> Unit {
+        val transport = AndroidOneShotLocationTransport(context)
         if (!hasPermission(context)) {
-            return dispatchOneShotResult(onResult, null)
+            return dispatchOneShotResult(transport, onResult, null)
         }
         val manager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
         val providers = listOfNotNull(
@@ -93,7 +85,7 @@ object CurrentLocationRepository {
             LocationManager.NETWORK_PROVIDER.takeIf { isProviderAvailable(manager, it) }
         )
         if (providers.isEmpty()) {
-            return dispatchOneShotResult(onResult, null)
+            return dispatchOneShotResult(transport, onResult, null)
         }
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
             val fixes = providers.mapNotNull { provider ->
@@ -106,74 +98,26 @@ object CurrentLocationRepository {
                     null
                 }
             }.filter { isFreshFix(it, 30_000L) }
-            return dispatchOneShotResult(onResult, fixes.minByOrNull { ageMillis(it) ?: Long.MAX_VALUE })
+            return dispatchOneShotResult(
+                transport, onResult, fixes.minByOrNull { ageMillis(it) ?: Long.MAX_VALUE }
+            )
         }
 
-        val handler = android.os.Handler(Looper.getMainLooper())
-        val signals = providers.map { CancellationSignal() }
-        val finished = AtomicBoolean(false)
-        lateinit var deadline: Runnable
-        val coordinator = LocationRequestCoordinator<Location> { selected ->
-            if (finished.compareAndSet(false, true)) {
-                handler.removeCallbacks(deadline)
-                signals.forEach { it.cancel() }
-                onResult(selected)
-            }
-        }
-        // Main-looper confined: duplicate callbacks must not decrement pending twice.
-        val responses = ProviderResponseTracker(providers.size)
-        deadline = Runnable { coordinator.timeout() }
-        handler.postDelayed(deadline, 8_000L)
-        // Cancellation is idempotent and suppresses future delivery. Cleanup runs
-        // on the same looper as deadline and provider responses.
-        val cancel: () -> Unit = {
-            if (finished.compareAndSet(false, true)) {
-                handler.post {
-                    // Keep the coordinator terminal too: late provider responses and
-                    // deadlines must not retain candidates after caller cancellation.
-                    coordinator.cancel()
-                    handler.removeCallbacks(deadline)
-                    signals.forEach { it.cancel() }
+        return OneShotRequestFlow(
+            transport = transport,
+            providers = providers,
+            toCandidate = { provider, fix ->
+                if (!isFreshFix(fix, 30_000L)) null
+                else ageMillis(fix)?.let { age ->
+                    LocationFixSelection.Candidate(
+                        ageMillis = age,
+                        accuracyMeters = fix.accuracy.takeIf { fix.hasAccuracy() },
+                        provider = provider
+                    )
                 }
-            }
-        }
-        providers.forEachIndexed { index, provider ->
-            // Serialize provider callbacks, registration failures and the deadline
-            // on the main looper. A synchronous registration failure must not
-            // race a provider callback while updating pending/coordinator.
-            fun response(fix: Location?) {
-                handler.post {
-                // Ignore callbacks queued after timeout/completion, including
-                // providers that race with CancellationSignal cancellation.
-                if (finished.get() || !responses.accept(index)) return@post
-                if (fix != null && isFreshFix(fix, 30_000L)) {
-                    val age = ageMillis(fix)
-                    if (age != null) {
-                        coordinator.offer(
-                            LocationFixSelection.Candidate(
-                                ageMillis = age,
-                                accuracyMeters = fix.accuracy.takeIf { fix.hasAccuracy() },
-                                provider = provider
-                            ), fix
-                        )
-                    }
-                }
-                if (responses.remaining == 0) {
-                    coordinator.complete()
-                }
-                }
-            }
-            try {
-                manager.getCurrentLocation(provider, signals[index], context.mainExecutor) { fix ->
-                    response(fix)
-                }
-            } catch (_: SecurityException) {
-                response(null)
-            } catch (_: IllegalArgumentException) {
-                response(null)
-            }
-        }
-        return cancel
+            },
+            onResult = onResult
+        ).start()
     }
     /**
      * Receives fresh positions while the caller is foreground-active.

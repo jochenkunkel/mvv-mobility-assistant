@@ -1,6 +1,8 @@
 # Visuelle Gegenprüfung – Dashboard Design 5 (Issue #20)
 
-**Datum:** 26.11.2026 · **Referenz:** [dashboard-design-5-kompakt.svg](../dashboard-design-5-kompakt.svg)
+**Datum:** 26.11.2026 · **Historische Prüfgrundlage:** [dashboard-design-5-kompakt.svg](../dashboard-design-5-kompakt.svg)
+
+**Wichtige Einschränkung (04.12.2026):** Diese Gegenprüfung ist eine datierte Momentaufnahme gegen die **ältere Skizze**. Sie ist **nicht** die vom Nutzer zuletzt freigegebene Dashboard-Vorlage. Die verbindliche Referenz ist `docs/design/dashboard-approved-2026-11-27.svg`; sie liegt derzeit **nicht** im Repository (Blocker in #21/#30). Die ältere SVG darf nicht als freigegebenes Endergebnis verwendet werden.
 
 ## Vorher / Nachher (tatsächlich gerendert, API-35-Emulator)
 

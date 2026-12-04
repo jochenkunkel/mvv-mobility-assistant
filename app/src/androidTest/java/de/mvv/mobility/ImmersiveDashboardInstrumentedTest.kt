@@ -3,12 +3,11 @@ package de.mvv.mobility
 import android.content.Intent
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.compose.ui.test.assertDoesNotExist
-import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ActivityScenario
+import androidx.lifecycle.Lifecycle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertFalse
@@ -67,6 +66,36 @@ class ImmersiveDashboardInstrumentedTest {
                     visible = barsVisible(activity, WindowInsetsCompat.Type.navigationBars()) == true
                 }
                 visible
+            }
+        }
+    }
+
+    @Test fun immersiveStateAndDashboardActionsSurviveBackgroundForeground() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val intent = Intent(context, MainActivity::class.java)
+            .putExtra("mein_weg_test_fixture", true)
+            .putExtra("mein_weg_test_fullscreen", "dashboard")
+
+        ActivityScenario.launch<MainActivity>(intent).use { scenario ->
+            compose.onNodeWithTag("fullscreen_dashboard").assertExists()
+            compose.onNodeWithTag("fullscreen_dashboard_back").assertExists()
+
+            scenario.moveToState(Lifecycle.State.STARTED)
+            scenario.moveToState(Lifecycle.State.RESUMED)
+            compose.waitForIdle()
+
+            compose.onNodeWithTag("fullscreen_dashboard").assertExists()
+            compose.onNodeWithTag("fullscreen_dashboard_back").assertExists()
+            compose.waitUntil(10_000) {
+                var hidden = false
+                scenario.onActivity { activity ->
+                    hidden = barsVisible(activity, WindowInsetsCompat.Type.navigationBars()) == false
+                }
+                hidden
+            }
+            scenario.onActivity { activity ->
+                assertFalse(barsVisible(activity, WindowInsetsCompat.Type.navigationBars()) ?: true)
+                assertTrue(barsVisible(activity, WindowInsetsCompat.Type.statusBars()) ?: false)
             }
         }
     }

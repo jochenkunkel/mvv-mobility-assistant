@@ -1,6 +1,6 @@
 # GPS One-Shot: deterministische Android-Regression (#28)
 
-Stand: 03.12.2026, 20:17 MEZ. Dieser Testplan beschreibt **noch nicht implementierte** Android-Tests und ist keine Freigabe.
+Stand: 04.12.2026. Der Android-freie Transport-Seam und die JVM-Regressionen sind implementiert; die echte Android-Looper-Instrumentierung und die Geräteabnahme bleiben offen. Dieser Text ist keine Freigabe.
 
 ## Ist-Vertrag (CurrentLocationRepository.request)
 
@@ -59,3 +59,9 @@ Direkt in `app/src/main/java/de/mvv/mobility/data/CurrentLocationRepository.kt` 
 **Konkrete Reihenfolgen für den injizierbaren Adapter:** (a) Registrierung GPS/NETWORK, Cancel vom Hintergrundthread, bereits eingereihte Providerantwort, danach Cleanup; (b) Timeout bereits eingereiht, Cancel unmittelbar davor/danach; (c) GPS-Registrierung wirft synchron `SecurityException`, NETWORK antwortet vor Verarbeitung des Fehler-Runnables; (d) doppelte Providerantwort während Cleanup. Für alle: kein Callback nach Cancel, höchstens eine Zustellung sonst, Deadline und Signale am Ende entfernt. Test-Fake muss getrennte Executor- und Handler-Queues kontrollieren; nur eine einzige gemeinsame Fake-Queue würde den echten Ablauf nicht ausreichend modellieren.
 
 **Umsetzungsgate:** Erst einen schmalen, injizierbaren One-Shot-Transport (Providerregistrierung, Main-Queue, Deadline und Cancel) extrahieren, ohne `observeForeground` anzufassen. Die vorhandenen `LocationRequestCoordinator`-/`ProviderResponseTracker`-Tests beibehalten; zusätzlich Queue-Interleavings mit Fake-Transport und danach API-35-Instrumentierung. Kein Umbau allein aufgrund dieses statischen Befunds und keine APK-Freigabe ohne CI-/Gerätenachweis.
+
+## Implementierungsstand – 04.12.2026, Code-Commit `5d49381`
+
+- `OneShotLocationTransport<T>` trennt Provider-Callback-Queue und Main-Queue; `AndroidOneShotLocationTransport` verwendet weiterhin `LocationManager.getCurrentLocation`, `CancellationSignal`, `context.mainExecutor` und einen Main-`Handler`. `OneShotRequestFlow` ist Android-frei und besitzt die Deadline-, Duplikat- und Cancel-Logik. `CurrentLocationRepository.request()` delegiert ab API 30 dorthin; `observeForeground` ist unverändert.
+- `OneShotRequestFlowTest` deckt neun Fälle mit zwei getrennt steuerbaren Fake-Queues ab. Lokal: **223 Unit-Tests, 0 Fehler**, Lint, Debug-APK und Android-Test-APK erfolgreich. API-35-Emulator `meinweg-qa-api35`: **53/53 Instrumentierungstests** bestanden (mit Fenster; `-no-window` verhindert `PixelCopy`).
+- **Offen:** die echte Android-Looper-Regression über den Produktionsadapter ist weiterhin nicht als eigenes Instrumentierungstestpaket vorhanden; die JVM-Fakes belegen nur den Android-freien Vertrag. S25 (API 37): 29/53 Instrumentierungstests bestanden, 24 UI-Tests scheitern an `InputManager.getInstance` in Espresso. Keine GPS-Busfahrt, keine Design-5-Abnahme, keine Freigabe.

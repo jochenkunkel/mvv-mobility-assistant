@@ -85,6 +85,44 @@ import kotlinx.coroutines.delay
 private fun String?.orBlank(): String = this ?: ""
 
 class MainActivity : ComponentActivity() {
+    /**
+     * #25-C: after a successful search, check short transit legs with real OSM
+     * foot routes. Only exact leg endpoints are used; a failed route changes
+     * nothing and a newer search generation discards late results.
+     */
+    private fun optimizeShortTransitJourneys(
+        session: NavigationSessionViewModel,
+        options: List<de.mvv.mobility.data.JourneyOption>,
+        requestId: Int
+    ) {
+        options.forEachIndexed { optionIndex, option ->
+            option.steps.forEachIndexed { legIndex, step ->
+                val from = step.fromStop
+                val to = step.toStop
+                if (step.walking || from == null || to == null) return@forEachIndexed
+                val origin = Location("stop").apply {
+                    latitude = from.latitude
+                    longitude = from.longitude
+                }
+                if (origin.distanceTo(Location("stop").apply {
+                        latitude = to.latitude
+                        longitude = to.longitude
+                    }) > session.shortTransitThresholdMeters) return@forEachIndexed
+                WalkingNavigation.fetch(origin, to) { result ->
+                    runOnUiThread {
+                        if (requestId != session.searchGeneration) return@runOnUiThread
+                        result.getOrNull()?.let { route ->
+                            session.applyShortTransitReplacement(
+                                optionIndex, legIndex, option, route,
+                                session.shortTransitThresholdMeters, session.walkingSpeed
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Keep the system status bar separate from the app header on edge-to-edge Android.
@@ -244,6 +282,8 @@ class MainActivity : ComponentActivity() {
                         }
                     }
                     var walkingSpeed by session::walkingSpeed
+                    var avoidShortTransit by session::avoidShortTransit
+                    var shortTransitThresholdMeters by session::shortTransitThresholdMeters
                     var routeStatus by session::routeStatus
                     var journeys by session::journeys
                     var expandedJourney by session::expandedJourney
@@ -336,10 +376,14 @@ class MainActivity : ComponentActivity() {
                     } ?: if (fixture) 0L else null
                     val gpsFixAccuracy = location?.takeIf { it.hasAccuracy() }?.accuracy
                         ?: if (fixture) 5f else null
+                    // #22: the active leg is a session transition, not the first
+                    // vehicle step in display order and never a GPS inference.
+                    fun confirmedLegIndex(journey: JourneyOption?): Int? =
+                        journey?.let { session.confirmedActiveTransitLeg(it) }
+
                     fun journeyGpsStatus(journey: JourneyOption?): de.mvv.mobility.data.RideGpsStatus {
-                        val vehicleIndex = journey?.steps?.indexOfFirst { !it.walking } ?: -1
-                        val boardingConfirmed = vehicleIndex >= 0 && journey != null &&
-                            session.isBoardingConfirmed(journey, vehicleIndex)
+                        val vehicleIndex = confirmedLegIndex(journey) ?: -1
+                        val boardingConfirmed = vehicleIndex >= 0 && journey != null
                         val estimate = if (boardingConfirmed && journey != null) {
                             de.mvv.mobility.data.TransitProgressEstimator.estimate(
                                 journey.steps[vehicleIndex], clockMillis
@@ -693,6 +737,31 @@ class MainActivity : ComponentActivity() {
                                         settings.edit().putFloat("walking_speed_kmh", it).apply()
                                         journeys = emptyList()
                                     }, valueRange = 2f..5f, steps = 5)
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Switch(checked = avoidShortTransit, onCheckedChange = {
+                                            avoidShortTransit = it
+                                            settings.edit().putBoolean("avoid_short_transit", it).apply()
+                                            journeys = emptyList()
+                                        }, modifier = Modifier.testTag("avoid_short_transit_toggle"))
+                                        Text("Kurze ÖPNV-Etappen möglichst zu Fuß zurücklegen")
+                                    }
+                                    if (avoidShortTransit) {
+                                        Text("Grenzwert: ${shortTransitThresholdMeters} m",
+                                            modifier = Modifier.testTag("short_transit_threshold_label"))
+                                        Slider(
+                                            value = shortTransitThresholdMeters.toFloat(),
+                                            onValueChange = {
+                                                shortTransitThresholdMeters = it.toInt().coerceIn(200, 1000)
+                                                settings.edit().putInt(
+                                                    "short_transit_threshold_meters", shortTransitThresholdMeters
+                                                ).apply()
+                                                journeys = emptyList()
+                                            },
+                                            valueRange = 200f..1000f,
+                                            steps = 7,
+                                            modifier = Modifier.testTag("short_transit_threshold_slider")
+                                        )
+                                    }
                                     HorizontalDivider()
                                     Text("Sprache (Vorbereitung für Übersetzungen)",
                                         style = MaterialTheme.typography.titleMedium)
@@ -1422,6 +1491,11 @@ class MainActivity : ComponentActivity() {
                                                 onSuccess = {
                                                     it.destinationCoordinates?.let { point -> resolvedWalkingTarget = destination to point }
                                                     journeys = it.options
+                                                    if (avoidShortTransit && !fixture) {
+                                                        optimizeShortTransitJourneys(
+                                                            session, it.options, requestId
+                                                        )
+                                                    }
                                                     if (it.options.isEmpty()) {
                                                         walkingOnlyFallback = true
                                                         walkingNavigationOpen = true
@@ -1565,7 +1639,9 @@ class MainActivity : ComponentActivity() {
                         if (dashboardJourney != null) {
                             val chosen = journeys.getOrNull(dashboardJourney!!)
                             if (chosen != null) {
-                                val boarding = chosen.steps.firstOrNull { !it.walking }
+                                val boarding = session.activeTransitLeg(chosen)
+                                    ?.let { chosen.steps.getOrNull(it) }
+                                    ?: chosen.steps.firstOrNull { !it.walking }
                                 val firstWalk = chosen.steps.takeWhile { it.walking }
                                 val walkMinutes = firstWalk.sumOf { it.minutes }
                                 val approximateMeters = (walkMinutes * walkingSpeed * 1000f / 60f).toInt()
@@ -1999,6 +2075,39 @@ class MainActivity : ComponentActivity() {
                                                         Text("${step.from.ifBlank { "Startpunkt" }} → ${step.to.ifBlank { "Zielpunkt" }}",
                                                             style = MaterialTheme.typography.bodyMedium,
                                                             fontWeight = FontWeight.Medium)
+                                                        if (!step.walking) {
+                                                            TextButton(
+                                                                onClick = {
+                                                                    val from = step.fromStop
+                                                                    val to = step.toStop
+                                                                    if (from == null || to == null) {
+                                                                        routeStatus = "Etappe ohne Haltestellenkoordinaten – Fußweg nicht berechenbar"
+                                                                    } else {
+                                                                        val origin = Location("manual").apply {
+                                                                            latitude = from.latitude
+                                                                            longitude = from.longitude
+                                                                        }
+                                                                        WalkingNavigation.fetch(origin, to) { result ->
+                                                                            result.fold(
+                                                                                onSuccess = { route ->
+                                                                                    routeStatus = if (session.replaceLegWithWalk(
+                                                                                        index, stepIndex, route, walkingSpeed
+                                                                                    )) "Etappe durch OSM-Fußweg ersetzt"
+                                                                                    else "Fußweg würde Folgeverbindung gefährden – nicht übernommen"
+                                                                                },
+                                                                                onFailure = { error ->
+                                                                                    routeStatus = error.localizedMessage
+                                                                                        ?: "Fußweg nicht verfügbar"
+                                                                                }
+                                                                            )
+                                                                        }
+                                                                    }
+                                                                },
+                                                                modifier = Modifier.testTag(
+                                                                    "replace_leg_with_walk_${index}_${stepIndex}"
+                                                                )
+                                                            ) { Text("Diese Etappe zu Fuß") }
+                                                        }
                                                     }
                                                     if (step.departure.isNotBlank() || step.arrival.isNotBlank()) {
                                                         Column(horizontalAlignment = Alignment.End) {
@@ -2012,6 +2121,12 @@ class MainActivity : ComponentActivity() {
                                                 }
                                             }
                                         }
+                                    }
+                                    if (session.hasWalkOverride(index)) {
+                                        TextButton(
+                                            onClick = { session.undoLegWalk(index) },
+                                            modifier = Modifier.fillMaxWidth().testTag("undo_leg_walk_$index")
+                                        ) { Text("Etappe wiederherstellen") }
                                     }
                                     OutlinedButton(
                                         onClick = {
@@ -2177,20 +2292,27 @@ class MainActivity : ComponentActivity() {
                             if (fullscreenMode == FullscreenMode.DASHBOARD) {
                                 val chosen = journeys.getOrNull(dashboardJourney ?: 0)
                                 val upcoming = displayConnection
-                                val firstVehicleIndex = chosen?.steps?.indexOfFirst { !it.walking } ?: -1
-                                val firstVehicle = chosen?.steps?.getOrNull(firstVehicleIndex)
-                                val boardingConfirmed = chosen != null && firstVehicleIndex >= 0 &&
-                                    session.isBoardingConfirmed(chosen, firstVehicleIndex)
-                                val transitProgressEstimate = if (boardingConfirmed && firstVehicle != null) {
+                                val activeVehicleIndex = confirmedLegIndex(chosen) ?: -1
+                                val activeVehicle = chosen?.steps?.getOrNull(activeVehicleIndex)
+                                val boardingConfirmed = activeVehicleIndex >= 0 && activeVehicle != null
+                                val transitProgressEstimate = if (boardingConfirmed && activeVehicle != null) {
                                     de.mvv.mobility.data.TransitProgressEstimator.estimate(
-                                        firstVehicle, clockMillis
+                                        activeVehicle, clockMillis
                                     )
                                 } else null
                                 val rideGpsStatus = journeyGpsStatus(chosen)
                                 val departureClock = upcoming?.step?.departure
                                     ?: chosen?.departure.orEmpty()
-                                val boardingName = chosen?.steps?.firstOrNull { !it.walking }?.from.orEmpty()
-                                val boardingStop = chosen?.boardingStop()
+                                val boardingName = activeVehicle?.from.orEmpty()
+                                // The boarding button may target the currently upcoming
+                                // vehicle leg, not necessarily the first one in the trip.
+                                val candidateBoardingIndex = when {
+                                    upcoming?.stepIndex != null &&
+                                        chosen?.steps?.getOrNull(upcoming.stepIndex)?.walking == false ->
+                                        upcoming.stepIndex
+                                    else -> chosen?.steps?.indexOfFirst { !it.walking } ?: -1
+                                }
+                                val boardingStop = activeVehicle?.fromStop ?: chosen?.boardingStop()
                                 val platform = boardingStop?.platform.orEmpty()
                                 val boardingDistance = walkingRoute
                                     ?.takeIf { it.destination != null && it.destination == boardingStop }
@@ -2250,14 +2372,19 @@ class MainActivity : ComponentActivity() {
                                     warnings = warningsFull,
                                     upcoming = upcoming,
                                     checkState = displayConnection?.stepIndex?.let { connectionChecks[it] },
-                                    boardingAvailable = firstVehicleIndex >= 0,
+                                    boardingAvailable = candidateBoardingIndex >= 0,
                                     boardingConfirmed = boardingConfirmed,
                                     rideEstimateText = transitProgressEstimate?.description,
                                     onBack = { fullscreenMode = FullscreenMode.NONE },
                                     onBoardingToggle = {
-                                        if (boardingConfirmed) session.clearBoardingConfirmation()
-                                        else if (chosen != null && firstVehicleIndex >= 0)
-                                            session.confirmBoarding(chosen, firstVehicleIndex)
+                                        if (boardingConfirmed) {
+                                            session.clearBoardingConfirmation()
+                                        } else if (chosen != null && candidateBoardingIndex >= 0) {
+                                            // Explicit user action transitions the session leg
+                                            // before any boarding confirmation is accepted.
+                                            session.activateNavigationLeg(chosen, candidateBoardingIndex)
+                                            session.confirmActiveBoarding(chosen, candidateBoardingIndex)
+                                        }
                                     },
                                     onCheckIn = { upcoming?.let { session.checkIn(it.stepIndex) } },
                                     onMissed = { upcoming?.let { session.markConnectionMissed(it.stepIndex) } },

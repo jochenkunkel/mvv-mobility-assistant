@@ -13,6 +13,7 @@ import de.mvv.mobility.data.ActiveLegState
 import de.mvv.mobility.data.ConnectionCheckState
 import de.mvv.mobility.data.JourneyOption
 import de.mvv.mobility.data.JourneyStep
+import de.mvv.mobility.data.canonicalKey
 import de.mvv.mobility.data.MvvJourneyRepository
 import de.mvv.mobility.data.StopPosition
 import de.mvv.mobility.data.WalkingRoute
@@ -58,6 +59,10 @@ class NavigationSessionViewModel(
         preferences.getInt("arrival_buffer_minutes", 10).coerceIn(5, 60)
     )
     var walkingSpeed by mutableFloatStateOf(preferences.getFloat("walking_speed_kmh", 3.0f))
+    var avoidShortTransit by mutableStateOf(preferences.getBoolean("avoid_short_transit", false))
+    var shortTransitThresholdMeters by mutableIntStateOf(
+        preferences.getInt("short_transit_threshold_meters", 500).coerceIn(200, 1000)
+    )
     var routeFilterMode by mutableStateOf(
         runCatching {
             RouteFilterMode.valueOf(
@@ -71,6 +76,56 @@ class NavigationSessionViewModel(
 
     var routeStatus by mutableStateOf("")
     var journeys by mutableStateOf<List<JourneyOption>>(emptyList())
+
+    /** #25-B: keep the original trip so a manual leg replacement can be undone. */
+    private data class WalkOverride(val original: JourneyOption, val replacedKey: String)
+    private var walkOverrides by mutableStateOf<Map<Int, WalkOverride>>(emptyMap())
+
+    fun hasWalkOverride(index: Int): Boolean = walkOverrides.containsKey(index)
+
+    fun replaceLegWithWalk(index: Int, legIndex: Int, route: WalkingRoute, speedKmh: Float): Boolean {
+        val original = walkOverrides[index]?.original ?: journeys.getOrNull(index) ?: return false
+        val replaced = de.mvv.mobility.data.JourneyLegReplacement.replace(
+            original, legIndex, route, speedKmh
+        ) ?: return false
+        val updated = journeys.toMutableList()
+        if (index !in updated.indices) return false
+        updated[index] = replaced
+        journeys = updated
+        walkOverrides = walkOverrides + (index to WalkOverride(original, replaced.canonicalKey()))
+        return true
+    }
+
+    fun undoLegWalk(index: Int): Boolean {
+        val override = walkOverrides[index] ?: return false
+        val current = journeys.getOrNull(index) ?: return false
+        // A new search or another edit invalidates the stored undo.
+        if (current.canonicalKey() != override.replacedKey) return false
+        val updated = journeys.toMutableList()
+        updated[index] = override.original
+        journeys = updated
+        walkOverrides = walkOverrides - index
+        return true
+    }
+
+    /** #25-C: automatic replacement never overrides a manual leg decision. */
+    fun applyShortTransitReplacement(
+        index: Int, legIndex: Int, journey: JourneyOption,
+        route: WalkingRoute, threshold: Int, speed: Float
+    ): Boolean {
+        if (walkOverrides.containsKey(index)) return false
+        val current = journeys.getOrNull(index) ?: return false
+        if (current.canonicalKey() != journey.canonicalKey()) return false
+        val replaced = de.mvv.mobility.data.ShortTransitOptimizer.replaceIfWorthwhile(
+            journey, legIndex, route, threshold, speed
+        ) ?: return false
+        val updated = journeys.toMutableList()
+        updated[index] = replaced
+        journeys = updated
+        walkOverrides = walkOverrides + (index to WalkOverride(journey, replaced.canonicalKey()))
+        return true
+    }
+
     var expandedJourney by mutableStateOf<Int?>(null)
     var dashboardJourney by mutableStateOf<Int?>(null)
     var walkingRoute by mutableStateOf<WalkingRoute?>(null)
@@ -113,8 +168,16 @@ class NavigationSessionViewModel(
     var activeLegState by mutableStateOf(ActiveLegState())
         private set
 
-    // Only the session-selected JourneyOption may authorize active boarding.
-    private var activatedJourney: JourneyOption? = null
+    // Canonical identity of the explicitly selected journey; no UI-supplied key
+    // and no object identity can substitute for it.
+    private var activatedJourneyKey: String? = null
+
+    private fun revokeTransitAuthorization() {
+        activeLegState = activeLegState.reset()
+        confirmedBoarding = null
+        previousRideGpsMode = null
+        gpsStatusJourney = null
+    }
 
     /** Bind the actual selected journey before accepting an active-leg boarding. */
     fun activateNavigationLeg(journey: JourneyOption, index: Int?) {
@@ -123,38 +186,25 @@ class NavigationSessionViewModel(
 
     /** A deliberate leg transition invalidates prior boarding and GPS hysteresis. */
     private fun activateNavigationLeg(journey: JourneyOption, index: Int?, legCount: Int) {
-        // A new selected object may have the same display/toString key as the
-        // previous journey. Never carry boarding or pending GPS generations over.
-        if (activatedJourney != null && activatedJourney !== journey) {
-            activeLegState = activeLegState.reset()
-            confirmedBoarding = null
-            previousRideGpsMode = null
-            gpsStatusJourney = null
+        val key = journey.canonicalKey()
+        // Identical factual data denotes the same trip even after a reload.
+        // Any change to the canonical identity revokes boarding and hysteresis.
+        if (activatedJourneyKey != null && activatedJourneyKey != key) {
+            revokeTransitAuthorization()
         }
-        val key = journey.toString()
-        // Delegate without treating this object-bound transition as a legacy key-only call.
-        activatedJourney = null
+        activatedJourneyKey = null
         activateNavigationLeg(key, index, legCount)
-        activatedJourney = journey
+        activatedJourneyKey = key
     }
 
-    /** Legacy key-only activation cannot authorize boarding without a bound journey. */
+    /** Legacy key-only activation cannot authorize boarding without a canonical selection. */
     fun activateNavigationLeg(journeyKey: String?, index: Int?, legCount: Int) {
-        // Dropping a bound JourneyOption must revoke its boarding authorization even
-        // when a legacy caller supplies the identical key and leg index.
-        if (activatedJourney != null) {
-            activeLegState = activeLegState.reset()
-            confirmedBoarding = null
-            previousRideGpsMode = null
-            gpsStatusJourney = null
-        }
-        activatedJourney = null
+        // Dropping a canonical selection must revoke its boarding authorization
+        // even when a legacy caller supplies the identical key and leg index.
+        if (activatedJourneyKey != null) revokeTransitAuthorization()
+        activatedJourneyKey = null
         val next = activeLegState.selectJourney(journeyKey).activateLeg(index, legCount)
-        if (next.generation != activeLegState.generation) {
-            confirmedBoarding = null
-            previousRideGpsMode = null
-            gpsStatusJourney = null
-        }
+        if (next.generation != activeLegState.generation) revokeTransitAuthorization()
         activeLegState = next
     }
 
@@ -175,14 +225,13 @@ class NavigationSessionViewModel(
      * boarding event from the next displayed step or from a GPS location.
      * Returns false without changing either state for walking/unknown legs.
      */
-    fun confirmActiveBoarding(
-        journey: JourneyOption,
-        journeyKey: String,
-        stepIndex: Int
-    ): Boolean {
-        if (journeyKey.isBlank() ||
-            activatedJourney !== journey ||
-            activeLegState.journeyKey != journeyKey ||
+    fun confirmActiveBoarding(journey: JourneyOption, stepIndex: Int): Boolean {
+        // The key is always derived from the journey itself. Callers cannot
+        // supply a key, an old instance or an arbitrary display string.
+        val key = journey.canonicalKey()
+        if (key.isBlank() ||
+            activatedJourneyKey != key ||
+            activeLegState.journeyKey != key ||
             activeLegState.activeLegIndex != stepIndex ||
             stepIndex !in journey.steps.indices ||
             journey.steps[stepIndex].walking
@@ -213,7 +262,20 @@ class NavigationSessionViewModel(
 
     fun isBoardingConfirmed(journey: JourneyOption, stepIndex: Int): Boolean =
         stepIndex in journey.steps.indices && !journey.steps[stepIndex].walking &&
-            confirmedBoarding?.let { it.first == journey && it.second == stepIndex } == true
+            confirmedBoarding?.let {
+                it.first.canonicalKey() == journey.canonicalKey() && it.second == stepIndex
+            } == true
+
+    /** Active vehicle leg bound to the selected journey; never inferred from display order. */
+    fun activeTransitLeg(journey: JourneyOption): Int? {
+        val index = activeLegState.activeLegIndex ?: return null
+        if (activeLegState.journeyKey != journey.canonicalKey()) return null
+        if (index !in journey.steps.indices || journey.steps[index].walking) return null
+        return index
+    }
+
+    fun confirmedActiveTransitLeg(journey: JourneyOption): Int? =
+        activeTransitLeg(journey)?.takeIf { isBoardingConfirmed(journey, it) }
 
     fun resolveRideGpsStatus(
         journey: JourneyOption?,
@@ -243,10 +305,11 @@ class NavigationSessionViewModel(
     }
 
     fun resetConnectionChecksForNewJourney() {
+        walkOverrides = emptyMap()
         connectionChecks = emptyMap()
         confirmedBoarding = null
         activeLegState = activeLegState.reset()
-        activatedJourney = null
+        activatedJourneyKey = null
         gpsStatusJourney = null
         previousRideGpsMode = null
         newSearchOffered = false
