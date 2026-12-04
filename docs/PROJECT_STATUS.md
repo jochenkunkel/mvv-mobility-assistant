@@ -1,3 +1,11 @@
+## CI-Nachtrag – 04.12.2026, 21:16 MEZ
+
+- **Aktueller `main`-HEAD:** `b98a6bf100eeaef43570fd78d3cfd470e85c42bf` (Merge PR #35, Statusdokumentation). Für genau diesen SHA meldet GitHub Actions **Android CI #957**, Run-ID [47411660912](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47411660912), `completed/success`. Die Einzeljob-Ergebnisse und API-35-Ausführung dieses Runs sind hier nicht separat bestätigt; ein grüner Gesamtworkflow ist keine Geräte-/Release-Abnahme.
+- **Abgleich:** PR #33 (Systemleisten-Inset) und PR #34 (aktiver Transit-Sprungschutz) sind gemergt; offene PRs #26/#27 bleiben unangetastet. Der vorherige Abschlussbericht dokumentiert lokal 245 JVM-Tests, Lint und 64/64 API-35-Tests auf `ea28d0e`, **nicht** auf dem neuen `main`-HEAD. Kein neuer Test lokal ausgeführt.
+- **Blocker/Nächste Schritte:** Freigegebene Design-5-SVG fehlt weiterhin (#21/#30); reale Busfahrt für #22, Gesten/Rotation/große Schrift für #24 und MVV-Live-Abnahme für #25 stehen aus. Die vollständigen Main-/Schedule-Chats sind hier nicht direkt zugänglich; keine zusätzlichen Anforderungen angenommen. Keine APK-/Installationsfreigabe, Signing/Secrets unverändert.
+
+---
+
 ## Abschluss der Freigaberunde – 04.12.2026 (Merge `e56c87c`)
 
 - **Gemergte PRs (Eigentümerfreigabe):** #31 `c6299b8` (One-Shot-Transport, Journey-Identität, aktive Etappe, #25-A/B/C, #23/#24-Regressionen), #32 `b41efa0` (S25-Status), #33 `76ab388` (Systemleisten-Inset der Navigationsaktionen, #23), #34 `e56c87c` (Transit-Sprungschutz an der aktiven Etappe, #22). Kein Signing-/Secrets-Input, kein direkter Push auf `main`.
