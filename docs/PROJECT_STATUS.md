@@ -1,3 +1,13 @@
+## Abschluss der Freigaberunde – 04.12.2026 (Merge `e56c87c`)
+
+- **Gemergte PRs (Eigentümerfreigabe):** #31 `c6299b8` (One-Shot-Transport, Journey-Identität, aktive Etappe, #25-A/B/C, #23/#24-Regressionen), #32 `b41efa0` (S25-Status), #33 `76ab388` (Systemleisten-Inset der Navigationsaktionen, #23), #34 `e56c87c` (Transit-Sprungschutz an der aktiven Etappe, #22). Kein Signing-/Secrets-Input, kein direkter Push auf `main`.
+- **Verifikation nach letztem Merge (lokal, exakt `ea28d0e`):** `:app:testDebugUnitTest` **245 Tests, 0 Fehler**; `:app:lintDebug` grün; `:app:connectedDebugAndroidTest` ausschließlich API-35-Emulator `meinweg-qa-api35` **64/64 bestanden**. Der PR-CI 47410515377 für denselben SHA ist `completed/success` (`preflight`, `build-and-test`; Emulator-/Live-/Release-Gates übersprungen).
+- **GPS-Simulation (freigegeben):** `adb emu geo fix` auf API 35 mit sechs Punkten (Fortschritt → Teleport → Rückkehr); `dumpsys location` bestätigt GPS-/Fused-Provider und aktive Fine-Location-Anfrage der App. Der Sprungschutz selbst ist durch sechs deterministische JVM-Fälle abgesichert. **Keine echte Busfahrt** mit bestätigtem Einstieg und MVV-/Fahrplanvergleich.
+- **S25:** QA-Build `0.2.6-qa-main` und später `0.2.6-qa-navinsets` installiert. Dashboard: Systemnavigation ausgeblendet, nach „Zurück“ Drei-Tasten-Navigation wieder sichtbar (#24 teilweise abgenommen). Nach „Eingestiegen“ weiterhin „Abfahrt vorbei“ und primärer Navigationsbutton – #30 auf Gerät reproduziert. Vollbild-Fußweg: untere Aktionen wurden von der Systemleiste überlagert; nach Inset-Fix per Screenshot behoben (#23). S10 durchgehend unangetastet.
+- **Weiter offen:** #21 und #30 mangels `docs/design/dashboard-approved-2026-11-27.svg` (nicht im Repository); #22 ohne echte Busfahrt; #24 Gesten/Rotation/große Schrift; #25 ohne Abnahme gegen reale MVV-Daten; #28 ohne produktiven `request()`-Aufrufer. **Kein Ticket geschlossen, keine APK-/Release-Freigabe.** Nächste Schritte: Designvorlage bereitstellen, echte Busfahrt planen, Geräteabnahme für Gesten/Rotation ergänzen.
+
+---
+
 ## Freigabe und S25-Teilabnahme – 04.12.2026 (Merge `c6299b8`)
 
 - **Merge:** PR #31 wurde vom Eigentümer freigegeben und als `c6299b8` in `main` gemergt. Der anschließende main-CI [47393824042](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47393824042) ist `completed/success` (`preflight`, `build-and-test` grün; Emulator-/Live-/Release-Gates übersprungen). Keine Signing-/Secrets-Änderung.
