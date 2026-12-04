@@ -84,6 +84,15 @@ import kotlinx.coroutines.delay
 
 private fun String?.orBlank(): String = this ?: ""
 
+/** Reported values only; no timestamp or position is invented for the guard. */
+private fun Location.asTransitFix() = de.mvv.mobility.data.TransitGpsFix(
+    latitude = latitude,
+    longitude = longitude,
+    wallTimeMillis = time,
+    elapsedRealtimeNanos = elapsedRealtimeNanos,
+    accuracyMeters = accuracy.takeIf { hasAccuracy() }
+)
+
 class MainActivity : ComponentActivity() {
     /**
      * #25-C: after a successful search, check short transit legs with real OSM
@@ -472,6 +481,11 @@ class MainActivity : ComponentActivity() {
                                         !CurrentLocationRepository.isFreshFix(found) -> "stale_or_future"
                                         previous != null && !CurrentLocationRepository.isNewer(found, previous) -> "out_of_order"
                                         found.hasAccuracy() && found.accuracy > 100f -> "accuracy_over_100m"
+                                        previous != null && journeys.getOrNull(dashboardJourney ?: expandedJourney ?: 0)
+                                            ?.let { session.confirmedActiveTransitLeg(it) != null } == true &&
+                                            de.mvv.mobility.data.TransitGpsPlausibility.shouldReject(
+                                                previous.asTransitFix(), found.asTransitFix(), true
+                                            ) -> "transit_jump_rejected"
                                         previous != null && previous.hasAccuracy() && previous.accuracy <= 25f &&
                                             CurrentLocationRepository.isFreshFix(previous, 15_000L) &&
                                             (!found.hasAccuracy() || found.accuracy > previous.accuracy + 35f) -> "worse_than_recent_gps"
@@ -492,10 +506,20 @@ class MainActivity : ComponentActivity() {
                                         CurrentLocationRepository.isFreshFix(previous, 15_000L)
                                     val substantiallyWorse = recentPreciseFix &&
                                         (!found.hasAccuracy() || found.accuracy > previous!!.accuracy + 35f)
+                                    // #22: only a confirmed, currently active vehicle leg
+                                    // enables the transit jump guard. The state is read at
+                                    // callback time, so a leg change after dispatch wins.
+                                    val activeJourney = journeys.getOrNull(dashboardJourney ?: expandedJourney ?: 0)
+                                    val boardingConfirmedNow = activeJourney != null &&
+                                        session.confirmedActiveTransitLeg(activeJourney) != null
+                                    val transitJumpRejected = previous != null && boardingConfirmedNow &&
+                                        de.mvv.mobility.data.TransitGpsPlausibility.shouldReject(
+                                            previous.asTransitFix(), found.asTransitFix(), true
+                                        )
                                     val acceptable = CurrentLocationRepository.isFreshFix(found) &&
                                         (previous == null || CurrentLocationRepository.isNewer(found, previous)) &&
                                         (!found.hasAccuracy() || found.accuracy <= 100f) &&
-                                        !substantiallyWorse
+                                        !substantiallyWorse && !transitJumpRejected
                                     if (acceptable) {
                                         location = found
                                         if ((walkingOnlyDashboard || walkingNavigationOpen) &&
