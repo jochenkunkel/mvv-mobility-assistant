@@ -27,7 +27,7 @@ der gemeinsame, persistente Übergabepunkt.
 
 ## 1a. Aktive Vollbildansichten
 
-`NavigationSessionViewModel.fullscreenMode` steuert `NONE`, `DASHBOARD` (Design 5) und `NAVIGATION` (Design 1). Die App-Tab-Leiste ist in den beiden Vollbildmodi ausgeblendet, die Android-Systemleisten bleiben sichtbar. Check-in/Anschlussstatus und das frühere Suchfenster liegen ebenfalls in diesem ViewModel. Design-Skizzen: `docs/design/dashboard-design-5-kompakt.svg`, `docs/design/navigation-design-1-karte-im-fokus.svg`.
+`NavigationSessionViewModel.fullscreenMode` steuert `NONE`, `DASHBOARD` (Design 5) und `NAVIGATION` (Design 1). Die App-Tab-Leiste ist in den beiden Vollbildmodi ausgeblendet, die Android-Systemleisten bleiben sichtbar. Check-in/Anschlussstatus und das frühere Suchfenster liegen ebenfalls in diesem ViewModel. Design-Skizzen: `docs/design/navigation-design-1-karte-im-fokus.svg`. **Nicht** die freigegebene Dashboard-Vorlage ist `docs/design/dashboard-design-5-kompakt.svg` (historische Skizze); verbindlich wäre `docs/design/dashboard-approved-2026-11-27.svg`, das bisher nicht im Repository liegt (Blocker #21/#30).
 
 ## 1b. Neue zentrale Artefakte
 

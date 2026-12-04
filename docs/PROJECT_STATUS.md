@@ -1,3 +1,17 @@
+## Entwicklungsauftrag 04.12.2026 – alle bearbeitbaren Tickets (PR #31)
+
+- **Branch/HEAD:** `fix/gps-oneshot-android-transport`, Code-HEAD `9c8eca6`. `origin/main` wurde inzwischen um zwei Doku-Commits fortgeschritten; der resultierende PROJECT_STATUS-Konflikt wurde mit `84b7cda` kontrolliert gemergt. PR #31 bleibt offen, **kein Merge**.
+- **Neue Commit-Kette:** `cf92221` #23 Karten-Bounds-Regression, `a2d1688` #24 Background/Foreground-Regression, `357d713` #25-B Etappenersatz mit OSM-Fußweg und Undo, `c4cce55` #25-C optionale Kurzfahrtenvermeidung (200–1000 m, Default 500 m), `9c8eca6` #28 echte Main-Looper-Instrumentierung. Davor bereits `5d49381` (#28 Transport), `34afa3e` (#29), `281470c` (#22), `011ad0b` (#25-A).
+- **Ausgeführt (exakt `9c8eca6`):** `:app:testDebugUnitTest` **239 Tests, 0 Fehler**; `:app:lintDebug`, `:app:assembleDebug`, `:app:assembleDebugAndroidTest` erfolgreich; `:app:connectedDebugAndroidTest` nur auf API-35-Emulator `meinweg-qa-api35`: **64/64 bestanden**. Kein anderes physisches Gerät verwendet. **S10 und S25 wurden auf Eigentümeranweisung nicht angefasst.**
+- **#23:** instrumentierte Bounds-Prüfung, dass die OSM-Karte weder Header/Abbiegebanner noch untere Aktionen überdeckt. Ein Versuch mit `requestedOrientation` ließ den QA-AVD abstürzen (system_server-Neustart); Orientierung ist deshalb **nicht** stillschweigend als bestanden markiert, sondern bleibt manuelle Abnahme.
+- **#24:** bestehender Immersive-Test um Hintergrund/Vordergrund und Sichtbarkeit der Dashboard-Aktionen erweitert; auf API 35 grün. Drei-Tasten-/Gesten-Navigation und S25-Sichtabnahme weiterhin offen.
+- **#25:** A (Start mit Linie), B (Etappe zu Fuß mit OSM-Route, Zeit-/Anschlussprüfung, Undo) und C (Schwellenwert, Persistenz, automatische Prüfung nach Suche, manuelle Entscheidung hat Vorrang) implementiert. **Ticket bleibt offen**, solange die Geräteabnahme und die vollständige Anschluss-/Puffer-Neuberechnung gegen reale MVV-Daten fehlen.
+- **#28:** `MainLooperOneShotInstrumentedTest` prüft Early-Dispatch, Cancel vor Dispatch, doppelte Providerantworten, Deadline, `SecurityException` und Cancel-Idempotenz auf dem **echten Android-Main-Looper**. Ein produktiver Aufrufer von `request()` ist weiterhin nicht angebunden; Ticket bleibt offen.
+- **Designblocker #21/#30:** `dashboard-approved-2026-11-27.svg` ist nach vollständiger Suche (Arbeitsbaum, alle Branches/Tags/Reflog/unreachable Objekte, Downloads, `.codex/attachments`, `/tmp`, `.local/share/opencode`) **nicht vorhanden**; kein 1199 × 1312 px Bild gefunden. In #21 und #30 wurde der konkrete Blocker dokumentiert und das Hochladen der freigegebenen Datei angefordert. `docs/design/review/DASHBOARD-5-REVIEW.md` und `docs/CHAT-START.md` wurden korrigiert: die ältere `dashboard-design-5-kompakt.svg` ist **nicht** die Freigabe. Ohne Vorlage keine Layout-Implementierung und kein Screenshot-Vergleich.
+- **CI/Freigabe:** Fast-CI für `9383936` erfolgreich (Run 47376630822); CI für die neue Commit-Kette nach Push gesondert prüfen. **Keine APK-/Release-Freigabe**, kein Ticket geschlossen, kein Merge. Nächste Schritte: CI verifizieren, echte S25-Busfahrt und Design-5-Vorlage vom Eigentümer bereitstellen.
+
+---
+
 ## Ticketrunde 04.12.2026 – Branch `fix/gps-oneshot-android-transport`, PR #31
 
 - **Commits:** `5d49381` GPS-One-Shot-Transport (#28, Teilpaket), `34afa3e` kanonische Journey-Identität (#29), `281470c` aktive Etappe für GPS-Status/Dashboard (#22, Teilpaket), `011ad0b` Filter „Start mit Linie“ (#25-A). Kein Push auf `main`, keine Signing-/Secrets-Änderung.
