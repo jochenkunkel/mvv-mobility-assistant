@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 04.12.2026, 18:23 MEZ
+
+- **Live-Stand:** `main` HEAD `8e75100d46352973bf9a67fb9de9e72a628061b9`; PR [#31](https://github.com/jochenkunkel/mvv-mobility-assistant/pull/31) ist weiterhin offen, HEAD `84b7cda4b3757090f21495cdf85ee38fc251c295`. GitHub meldet nun **mergeable=true** (vorher false). Mergefähigkeit ist keine Freigabe.
+- **Unabhängig geprüfte Actions:** [PR-CI 47379421624](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47379421624) und Push-CI 47379404988 für exakt `84b7cda` sind `completed/success`. Für PR-CI: `preflight` und `build-and-test` erfolgreich; `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe` und `release-acceptance` **skipped**. Die im PR-Text genannten lokalen 53/53 API-35-Tests sind nicht durch diesen Workflow belegt. [Main-CI 47375585781](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47375585781) für `8e75100` ebenfalls `completed/success`.
+- **Review-Befund/Scope:** Der PR umfasst **16 Dateien**, nicht nur den GPS-Transport: Änderungen an `MainActivity.kt`, `NavigationSessionViewModel.kt`, `JourneyIdentity.kt`, `MvvJourneyRepository.kt`, `RouteFilterControl.kt` sowie Boarding-/UI-Instrumentierung. Vor Merge die Auswirkungen auf Journey-Identität, Boarding und UI separat reviewen; die PR-Beschreibung nennt diese Erweiterungen bislang nicht ausreichend. Keine blinde Integration.
+- **Nächster konkreter Schritt:** PR #31 in GPS-Transport und die übrigen Journey-/UI-Änderungen aufteilen oder die zusätzlichen Änderungen samt Regressionen ausdrücklich reviewen; Android-Looper-Adaptertests und API-35-Gate für den finalen SHA nachvollziehbar belegen. Erst dann Merge. Danach #29 → #22 → #30. Keine APK-/S25-Freigabe; Signing/Secrets unberührt.
+- **Quellenabgleich:** README, AGENTS, Status, Dokumentenverzeichnis (inkl. Roadmap, Entscheidungen und Testpläne), offene Issues/PRs, Commits, PR-Diff und Actions geprüft. Vollständige Main-/Schedule-Chats sind hier nicht direkt abrufbar; keine unbekannten Anforderungen behauptet.
+
+---
+
 ## Entwicklungsabgleich – 04.12.2026, 17:24 MEZ
 
 - **Neue Entwicklung:** [PR #31](https://github.com/jochenkunkel/mvv-mobility-assistant/pull/31) ist seit 16:51 MEZ offen (HEAD `22348f11c843a2c84393e3a31049a8a279b32958`, Basis `main` `4c19802e4115895d1c61e36bcf31e29d3afbe2a1`). Er implementiert den lange priorisierten One-Shot-Transport mit Android-Adapter und getrennt steuerbaren Queues; neun JVM-Regressionen, Android-Test-Compile-Fixes. Der Diff zeigt die tatsächliche Umstellung von `CurrentLocationRepository.request()` auf `OneShotRequestFlow`. **Nicht parallel einen zweiten Adapter auf main entwickeln.**
