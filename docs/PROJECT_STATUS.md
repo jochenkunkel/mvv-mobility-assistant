@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 04.12.2026, 01:15 MEZ
+
+- **Quellen:** Live-`main`, README, AGENTS, CHAT-START, DECISIONS, IMPLEMENTATION-ROADMAP, GPS-One-Shot-Plan, Quellcode, acht offene Issues, zwei offene PRs, Commits und Actions erneut geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
+- **CI-Nachweis:** [Android CI Run 47227258285](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47227258285) für `def7196cdd28cc7be2fea1754c015a60d94488b2` ist completed/success; Jobs `preflight` und `build-and-test` erfolgreich, `emulator-smoke-test`, beide Live-Probes und `release-acceptance` skipped.
+- **Neuer JVM-Regressionstest:** Commit [cc239e8](https://github.com/jochenkunkel/mvv-mobility-assistant/commit/cc239e89b3e9196f11f10a369643ca2da99f0837) prüft in `ProviderResponseTrackerTest` alle sechs Reihenfolgen dreier Provider mit je doppelter Antwort. Die Anzahl offener Provider darf nur bei der ersten Antwort sinken; Abschluss erst nach drei eindeutigen Antworten. Keine Produktivcodeänderung. Dieser Test prüft **nicht** Android-Looper, Cancellation, Timeout oder Permission-Races.
+- **Verifikation:** Kein lokaler Gradle-/Emulator-/S25-Test in diesem Lauf; Push-CI für neuen Testcommit und diesen Statuscommit separat abzuwarten. Keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+- **Nächstes Paket:** Den dokumentierten steuerbaren Android-Provider-/Scheduler-Seam nach vollständigem Android-Testdependency-Audit implementieren; danach Cancel-vor-Dispatch, Deadline, verspätete Providerantwort und Berechtigungsrennen testen. Anschließend #29, #22, #30.
+
+---
+
 ## Entwicklungsabgleich – 04.12.2026, 00:25 MEZ
 
 - **Live-Abgleich:** README, AGENTS, CHAT-START, DECISIONS, IMPLEMENTATION-ROADMAP, GPS-One-Shot-Testplan, acht offene Issues, zwei offene PRs, letzte Commits und Android-Actions geprüft. Vollständige Main-/Schedule-Chats sind hier nicht direkt abrufbar; keine unbekannten Anforderungen übernommen.
