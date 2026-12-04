@@ -56,4 +56,23 @@ class OneShotProviderFlowTest {
         coordinator.timeout()
         assertEquals(listOf("network"), delivered)
     }
+    @Test fun cancelBetweenProviderResponsesSuppressesDeadlineAndLateCompletion() {
+        val delivered = mutableListOf<String?>()
+        val coordinator = LocationRequestCoordinator<String> { delivered.add(it) }
+        val tracker = ProviderResponseTracker(2)
+
+        assertTrue(tracker.accept(0))
+        assertTrue(coordinator.offer(quality(100, 8f, "gps"), "gps"))
+        coordinator.cancel()
+
+        // Cancellation must remain terminal even if a queued second provider
+        // response and the scheduled deadline both run afterward.
+        assertTrue(tracker.accept(1))
+        assertFalse(coordinator.offer(quality(50, 15f, "network"), "network"))
+        if (tracker.remaining == 0) coordinator.complete()
+        coordinator.timeout()
+        coordinator.cancel()
+        assertTrue(delivered.isEmpty())
+    }
+
 }
