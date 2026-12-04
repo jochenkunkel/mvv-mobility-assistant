@@ -75,4 +75,35 @@ class OneShotProviderFlowTest {
         assertTrue(delivered.isEmpty())
     }
 
+    @Test fun allProvidersFailWithoutFixDeliversNullExactlyOnce() {
+        val delivered = mutableListOf<String?>()
+        val coordinator = LocationRequestCoordinator<String> { delivered.add(it) }
+        val tracker = ProviderResponseTracker(2)
+
+        // Both synchronous registration failures are converted to null responses.
+        assertTrue(tracker.accept(0))
+        assertTrue(tracker.accept(1))
+        assertEquals(0, tracker.remaining)
+        coordinator.complete()
+        coordinator.timeout()
+        assertFalse(tracker.accept(0))
+        assertEquals(listOf<String?>(null), delivered)
+    }
+
+    @Test fun cancellationBeforeAnyProviderResponseRemainsTerminal() {
+        val delivered = mutableListOf<String?>()
+        val coordinator = LocationRequestCoordinator<String> { delivered.add(it) }
+        val tracker = ProviderResponseTracker(2)
+
+        coordinator.cancel()
+        coordinator.cancel()
+        assertTrue(tracker.accept(0))
+        assertFalse(coordinator.offer(quality(100, 5f, "gps"), "gps"))
+        assertTrue(tracker.accept(1))
+        assertFalse(coordinator.offer(quality(50, 10f, "network"), "network"))
+        coordinator.complete()
+        coordinator.timeout()
+        assertTrue(delivered.isEmpty())
+    }
+
 }
