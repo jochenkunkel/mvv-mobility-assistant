@@ -1,3 +1,12 @@
+## Freigabe und S25-Teilabnahme – 04.12.2026 (Merge `c6299b8`)
+
+- **Merge:** PR #31 wurde vom Eigentümer freigegeben und als `c6299b8` in `main` gemergt. Der anschließende main-CI [47393824042](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47393824042) ist `completed/success` (`preflight`, `build-and-test` grün; Emulator-/Live-/Release-Gates übersprungen). Keine Signing-/Secrets-Änderung.
+- **S25-Abnahme (nur S25, S10 unangetastet):** QA-Debug `0.2.6-qa-main` (`de.mvv.mobility.qa`, Version 1000010) aus dem gemergten Stand installiert. Im Fixture-Modus zeigt das Dashboard die Android-Navigation nicht; nach „Zurück“ erscheinen App-Tabs und Drei-Tasten-Navigation wieder (#24 teilweise auf Gerät bestätigt; Gesten/Rotation/große Schrift offen). Nach „Ich bin eingestiegen“ bleibt „Abfahrt vorbei“ und der primäre Button „Zum MVV-Einstiegspunkt navigieren“ – #30 ist auf dem echten Gerät reproduziert und **nicht** abgenommen. Befunde in #24 und #30 kommentiert. Screenshots liegen nur lokal unter `/tmp/opencode` (Fixture-Daten, nicht committet).
+- **Weiterhin blockiert:** `docs/design/dashboard-approved-2026-11-27.svg` ist nach erneuter Prüfung weiterhin nicht im Repository; ohne diese Vorlage keine Layout-Umsetzung und kein Screenshot-Vergleich. Die echte Busfahrt für #22 setzt voraus, dass das Gerät tatsächlich in einem Bus mitfährt; sie wurde in diesem Lauf nicht durchgeführt.
+- **Offen:** #21, #22, #23, #24, #25, #28, #29, #30. Keine APK-/Release-Freigabe. Nächste Schritte: Designvorlage bereitstellen, In-Bus-Modus nach Vorlage implementieren, Busfahrt und Gesten-/Rotationsabnahme planen.
+
+---
+
 ## Entwicklungsauftrag 04.12.2026 – alle bearbeitbaren Tickets (PR #31)
 
 - **Branch/HEAD:** `fix/gps-oneshot-android-transport`, Code-HEAD `9c8eca6`. `origin/main` wurde inzwischen um zwei Doku-Commits fortgeschritten; der resultierende PROJECT_STATUS-Konflikt wurde mit `84b7cda` kontrolliert gemergt. PR #31 bleibt offen, **kein Merge**.
