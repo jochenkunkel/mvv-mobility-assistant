@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 04.12.2026, 13:19 MEZ
+
+- **Live-Abgleich:** GitHub-`main` HEAD `0e3b5dac4d04d3ac115b2b869a83d2e80316f994`; README, AGENTS, Roadmap, GPS-One-Shot-Regression, Projektstatus, offene Issues #21–#30 (10), offene PRs #26/#27 und letzte Actions geprüft. Die vollständigen Main-/Schedule-Chatverläufe sind hier nicht direkt zugänglich; neue Chat-Anforderungen wurden nicht erfunden. #30 dokumentiert die bekannte Design-5-/In-Bus-Anforderung.
+- **Neu bestätigter exakter CI-Beleg:** [Android CI Run 47324075155](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47324075155) für `0e3b5da` meldet `completed/success`; Jobs `preflight` und `build-and-test` erfolgreich, `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe` und `release-acceptance` **skipped**. Damit ist die GPS-Deadline-Regression aus `1f4f317` im erfolgreichen HEAD-CI enthalten; es ist **kein** Android-Instrumentierungs- oder Gerätebeleg.
+- **Arbeitsumfang dieses Laufs:** Repo- und CI-Audit plus nachvollziehbare Statuspflege; keine neue Produktivcodeänderung, kein neuer JVM-Test und keine lokale Gradle-Ausführung. Keine APK-Installationsfreigabe. Signing/Secrets unverändert.
+- **Priorisiertes nächstes Paket:** In `CurrentLocationRepository.request()` Providerregistrierung und Main-Handler-Scheduler hinter eine paketinterne injizierbare Grenze stellen; zunächst Cancel-vor-Dispatch, doppelte Antworten, SecurityException und Deadline mit getrennt steuerbaren Queues testen. `observeForeground` nicht ändern. Danach API-35-Looper-Instrumentierung auf identischem SHA, dann #29 Journey-ID → #22 Etappenwechsel → #30 dynamischer Fahrmodus. Die wiederholten reinen JVM-Koordinatortests ersetzen diesen Adapter nicht.
+- **CI-Grenze dieses Dokumentationscommits:** Der neue Commit ist erst nach eigenem Push-Run verifiziert; keine grüne CI für ihn vorwegnehmen.
+
+---
+
 ## Entwicklungsabgleich – 04.12.2026, 11:19 MEZ
 
 - **Live-Repository:** README, AGENTS, zentrale Roadmap/Status und GPS-Testplan, offene Issues/PRs, Commits und Actions erneut geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; #30 dokumentiert die Design-5-Fahrmodus-Anforderung.
