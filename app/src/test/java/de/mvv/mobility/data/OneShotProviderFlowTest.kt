@@ -1,0 +1,59 @@
+package de.mvv.mobility.data
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * JVM contract test for the tracker/coordinator combination used by the
+ * Android one-shot adapter. Android Handler and CancellationSignal are not
+ * exercised here; those require a separate instrumented test.
+ */
+class OneShotProviderFlowTest {
+    private fun quality(age: Long, accuracy: Float, provider: String) =
+        LocationFixSelection.Candidate(age, accuracy, provider)
+
+    @Test fun duplicateProviderThenDeadlineDeliversOnceAndIgnoresLateProvider() {
+        val delivered = mutableListOf<String?>()
+        val coordinator = LocationRequestCoordinator<String> { delivered.add(it) }
+        val tracker = ProviderResponseTracker(2)
+
+        fun response(index: Int, provider: String, age: Long, accuracy: Float) {
+            if (!tracker.accept(index)) return
+            assertTrue(coordinator.offer(quality(age, accuracy, provider), provider))
+            if (tracker.remaining == 0) coordinator.complete()
+        }
+
+        response(0, "gps", 500, 8f)
+        response(0, "gps", 100, 1f)
+        assertEquals(1, tracker.remaining)
+        assertTrue(delivered.isEmpty())
+
+        coordinator.timeout()
+        assertEquals(listOf("gps"), delivered)
+
+        // The Android adapter must drop late callbacks after its finished flag
+        // is set. Even if a late provider reaches the coordinator, it is inert.
+        assertFalse(coordinator.offer(quality(0, 1f, "network"), "network"))
+        coordinator.timeout()
+        assertEquals(listOf("gps"), delivered)
+    }
+
+    @Test fun registrationFailureAndValidProviderCompleteOnlyOnce() {
+        val delivered = mutableListOf<String?>()
+        val coordinator = LocationRequestCoordinator<String> { delivered.add(it) }
+        val tracker = ProviderResponseTracker(2)
+
+        assertTrue(tracker.accept(0)) // Registration failed: null fix
+        assertFalse(tracker.accept(0)) // Repeated failure is not another slot
+        assertEquals(1, tracker.remaining)
+        assertTrue(delivered.isEmpty())
+
+        assertTrue(tracker.accept(1))
+        assertTrue(coordinator.offer(quality(200, 30f, "network"), "network"))
+        if (tracker.remaining == 0) coordinator.complete()
+        coordinator.timeout()
+        assertEquals(listOf("network"), delivered)
+    }
+}
