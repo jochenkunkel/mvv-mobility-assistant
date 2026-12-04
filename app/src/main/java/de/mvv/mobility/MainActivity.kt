@@ -85,6 +85,44 @@ import kotlinx.coroutines.delay
 private fun String?.orBlank(): String = this ?: ""
 
 class MainActivity : ComponentActivity() {
+    /**
+     * #25-C: after a successful search, check short transit legs with real OSM
+     * foot routes. Only exact leg endpoints are used; a failed route changes
+     * nothing and a newer search generation discards late results.
+     */
+    private fun optimizeShortTransitJourneys(
+        session: NavigationSessionViewModel,
+        options: List<de.mvv.mobility.data.JourneyOption>,
+        requestId: Int
+    ) {
+        options.forEachIndexed { optionIndex, option ->
+            option.steps.forEachIndexed { legIndex, step ->
+                val from = step.fromStop
+                val to = step.toStop
+                if (step.walking || from == null || to == null) return@forEachIndexed
+                val origin = Location("stop").apply {
+                    latitude = from.latitude
+                    longitude = from.longitude
+                }
+                if (origin.distanceTo(Location("stop").apply {
+                        latitude = to.latitude
+                        longitude = to.longitude
+                    }) > session.shortTransitThresholdMeters) return@forEachIndexed
+                WalkingNavigation.fetch(origin, to) { result ->
+                    runOnUiThread {
+                        if (requestId != session.searchGeneration) return@runOnUiThread
+                        result.getOrNull()?.let { route ->
+                            session.applyShortTransitReplacement(
+                                optionIndex, legIndex, option, route,
+                                session.shortTransitThresholdMeters, session.walkingSpeed
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Keep the system status bar separate from the app header on edge-to-edge Android.
@@ -244,6 +282,8 @@ class MainActivity : ComponentActivity() {
                         }
                     }
                     var walkingSpeed by session::walkingSpeed
+                    var avoidShortTransit by session::avoidShortTransit
+                    var shortTransitThresholdMeters by session::shortTransitThresholdMeters
                     var routeStatus by session::routeStatus
                     var journeys by session::journeys
                     var expandedJourney by session::expandedJourney
@@ -697,6 +737,31 @@ class MainActivity : ComponentActivity() {
                                         settings.edit().putFloat("walking_speed_kmh", it).apply()
                                         journeys = emptyList()
                                     }, valueRange = 2f..5f, steps = 5)
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Switch(checked = avoidShortTransit, onCheckedChange = {
+                                            avoidShortTransit = it
+                                            settings.edit().putBoolean("avoid_short_transit", it).apply()
+                                            journeys = emptyList()
+                                        }, modifier = Modifier.testTag("avoid_short_transit_toggle"))
+                                        Text("Kurze ÖPNV-Etappen möglichst zu Fuß zurücklegen")
+                                    }
+                                    if (avoidShortTransit) {
+                                        Text("Grenzwert: ${shortTransitThresholdMeters} m",
+                                            modifier = Modifier.testTag("short_transit_threshold_label"))
+                                        Slider(
+                                            value = shortTransitThresholdMeters.toFloat(),
+                                            onValueChange = {
+                                                shortTransitThresholdMeters = it.toInt().coerceIn(200, 1000)
+                                                settings.edit().putInt(
+                                                    "short_transit_threshold_meters", shortTransitThresholdMeters
+                                                ).apply()
+                                                journeys = emptyList()
+                                            },
+                                            valueRange = 200f..1000f,
+                                            steps = 7,
+                                            modifier = Modifier.testTag("short_transit_threshold_slider")
+                                        )
+                                    }
                                     HorizontalDivider()
                                     Text("Sprache (Vorbereitung für Übersetzungen)",
                                         style = MaterialTheme.typography.titleMedium)
@@ -1426,6 +1491,11 @@ class MainActivity : ComponentActivity() {
                                                 onSuccess = {
                                                     it.destinationCoordinates?.let { point -> resolvedWalkingTarget = destination to point }
                                                     journeys = it.options
+                                                    if (avoidShortTransit && !fixture) {
+                                                        optimizeShortTransitJourneys(
+                                                            session, it.options, requestId
+                                                        )
+                                                    }
                                                     if (it.options.isEmpty()) {
                                                         walkingOnlyFallback = true
                                                         walkingNavigationOpen = true

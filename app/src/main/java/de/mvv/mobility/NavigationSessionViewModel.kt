@@ -59,6 +59,10 @@ class NavigationSessionViewModel(
         preferences.getInt("arrival_buffer_minutes", 10).coerceIn(5, 60)
     )
     var walkingSpeed by mutableFloatStateOf(preferences.getFloat("walking_speed_kmh", 3.0f))
+    var avoidShortTransit by mutableStateOf(preferences.getBoolean("avoid_short_transit", false))
+    var shortTransitThresholdMeters by mutableIntStateOf(
+        preferences.getInt("short_transit_threshold_meters", 500).coerceIn(200, 1000)
+    )
     var routeFilterMode by mutableStateOf(
         runCatching {
             RouteFilterMode.valueOf(
@@ -101,6 +105,24 @@ class NavigationSessionViewModel(
         updated[index] = override.original
         journeys = updated
         walkOverrides = walkOverrides - index
+        return true
+    }
+
+    /** #25-C: automatic replacement never overrides a manual leg decision. */
+    fun applyShortTransitReplacement(
+        index: Int, legIndex: Int, journey: JourneyOption,
+        route: WalkingRoute, threshold: Int, speed: Float
+    ): Boolean {
+        if (walkOverrides.containsKey(index)) return false
+        val current = journeys.getOrNull(index) ?: return false
+        if (current.canonicalKey() != journey.canonicalKey()) return false
+        val replaced = de.mvv.mobility.data.ShortTransitOptimizer.replaceIfWorthwhile(
+            journey, legIndex, route, threshold, speed
+        ) ?: return false
+        val updated = journeys.toMutableList()
+        updated[index] = replaced
+        journeys = updated
+        walkOverrides = walkOverrides + (index to WalkOverride(journey, replaced.canonicalKey()))
         return true
     }
 
