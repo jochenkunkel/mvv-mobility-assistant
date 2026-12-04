@@ -1,3 +1,13 @@
+## Entwicklungs-Gate – 04.12.2026, 15:17 MEZ
+
+- **Verifizierter Stand:** `main` HEAD `e18bc26fe14cd5033d7f55db4d26d19a98e8ab19`. [Android CI #920](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47343117160), Run-ID `47343117160`, ist `completed/success` für genau diesen SHA. Einzeljobs: `preflight` und `build-and-test` erfolgreich; `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe` und `release-acceptance` übersprungen. Der Fast-CI-Nachweis ist **kein** Android-Looper-/API-35-/S25-Test und keine APK-Installationsfreigabe.
+- **Abgleich:** README, AGENTS, DECISIONS, Roadmap, GPS-One-Shot-Android-Testplan, Status, Issues (#29/#30/#28) und offene PRs #26/#27 abgeglichen. Die vollständigen Main-/Schedule-Chats sind nicht direkt zugänglich; #30 ist die belegte Design-5-Anforderung. Keine neue Chat-Anforderung erfunden.
+- **Nächstes kleines Implementierungspaket (P0 GPS #28):** `CurrentLocationRepository.request()` auf einen **paketintern injizierbaren One-Shot-Transport** für Provider-Registrierung/Abbruch sowie Main-Handler-Deadline umstellen, ohne `observeForeground` oder Berechtigungen zu ändern. Zwei separat steuerbare Fake-Queues (Provider-Executor und Handler) verwenden; zunächst Cancel-vor-Dispatch, anschließend Timeout-vs-Cancel, doppelte Antworten und `SecurityException` testen. Vor Codeänderung alle `request()`-Aufrufer und den Android-Looper-Vertrag lesen. Ohne Ausführung der integrierten Tests nicht als erledigt markieren.
+- **Danach:** API-35-Instrumentierung für identischen SHA, #29 stabile Journey-Identität, #22 Bus A → Fußweg → Bus B, #30 dynamischer Fahrmodus. Die offenen PRs #26/#27 nicht blind mergen. Signing/Secrets unverändert.
+- **Arbeitsgrenze:** Dieser Lauf aktualisiert ausschließlich die Roadmap mit dem neu belegten CI-Gate und dem konkret abgrenzbaren Adapter-Paket; keine Codeänderung, kein lokal ausgeführter Test. Der Dokumentationscommit selbst benötigt einen eigenen Push-CI-Nachweis.
+
+---
+
 ## Entwicklungsabgleich – 01.12.2026, 03:20 MEZ
 
 - **Live-Quellen:** README, AGENTS, DECISIONS, PROJECT_STATUS, BOARDING-REGRESSION-EXECUTION, Android-CI-Workflow, Issues #21–#25/#28/#29, PRs #26/#27 und jüngste Commits erneut abgeglichen. Zu Beginn jüngster Commit in der Suche: `3a470f5` (01:26 UTC). Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Inhalte unterstellt.
