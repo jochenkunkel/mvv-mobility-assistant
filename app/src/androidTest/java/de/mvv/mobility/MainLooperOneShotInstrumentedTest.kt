@@ -118,6 +118,9 @@ class MainLooperOneShotInstrumentedTest {
         transport.deliver("gps", Fix(500L, 8f, "gps"))
         transport.deliver("gps", Fix(100L, 1f, "gps"))
         transport.deliver("network", Fix(600L, 40f, "network"))
+        // Provider callbacks re-post their handling onto the same looper; a
+        // second barrier ensures those chained tasks have completed too.
+        flush(handler)
         flush(handler)
 
         assertEquals(1, results.size)
@@ -190,6 +193,7 @@ class MainLooperOneShotInstrumentedTest {
             onResult = { results.add(it); latch.countDown() }
         ).start()
         transport.deliver("network", Fix(300L, 12f, "network"))
+        flush(handler)
         flush(handler)
 
         assertEquals(1, results.size)
