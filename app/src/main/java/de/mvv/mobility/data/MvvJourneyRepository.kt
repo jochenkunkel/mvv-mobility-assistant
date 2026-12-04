@@ -38,7 +38,7 @@ data class StopPosition(
     val stopId: String? = null, val platform: String? = null
 )
 
-enum class RouteFilterMode { ANY, CONTAINS, ONLY_LINE_WITH_WALK }
+enum class RouteFilterMode { ANY, CONTAINS, ONLY_LINE_WITH_WALK, START_WITH_LINE }
 data class RoutePreference(val mode: RouteFilterMode = RouteFilterMode.ANY, val query: String = "")
 fun filterJourneys(options: List<JourneyOption>, preference: RoutePreference): List<JourneyOption> {
     if (preference.mode == RouteFilterMode.ANY || preference.query.isBlank()) return options
@@ -60,6 +60,19 @@ fun filterJourneys(options: List<JourneyOption>, preference: RoutePreference): L
             RouteFilterMode.ANY -> true
             RouteFilterMode.CONTAINS -> matched.any { it }
             RouteFilterMode.ONLY_LINE_WITH_WALK -> matched.isNotEmpty() && matched.all { it }
+            RouteFilterMode.START_WITH_LINE -> {
+                // Only the first transit leg must match. Walking to its boarding
+                // stop and later transfers remain allowed.
+                val firstTransit = journey.steps.indexOfFirst { !it.walking }
+                if (firstTransit >= 0) {
+                    val step = journey.steps[firstTransit]
+                    matches(step.line, step.product)
+                } else {
+                    journey.lines.firstOrNull()?.let {
+                        matches(it, journey.products.firstOrNull().orEmpty())
+                    } ?: false
+                }
+            }
         }
     }
 }

@@ -127,7 +127,7 @@ class MeinWegComposeUiTest {
 
     @Test fun compactFilterChipsAndAdvancedSettingsWork() = launchFixture {
         compose.onNodeWithTag("route_filter_mode_ANY").performScrollTo().assertExists()
-        compose.onNodeWithTag("route_filter_mode_ONLY_LINE_WITH_WALK").performClick()
+        compose.onNodeWithTag("route_filter_mode_ONLY_LINE_WITH_WALK").performScrollTo().performClick()
         compose.onNodeWithTag("route_filter_query").assertExists()
         compose.onNodeWithTag("route_filter_mode_ANY").performClick()
         compose.onNodeWithTag("route_filter_query").assertDoesNotExist()

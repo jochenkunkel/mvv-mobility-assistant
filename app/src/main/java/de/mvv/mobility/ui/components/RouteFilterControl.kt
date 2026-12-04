@@ -17,28 +17,35 @@ fun RouteFilterControl(
     onModeChange: (RouteFilterMode) -> Unit,
     onQueryChange: (String) -> Unit
 ) {
-    // Radio selection is mutually exclusive: unlike checkboxes, only one mode can be active.
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        listOf(
-            Triple(RouteFilterMode.ANY, "Alle", "route_filter_mode_ANY"),
-            Triple(RouteFilterMode.ONLY_LINE_WITH_WALK, "Nur Linie", "route_filter_mode_ONLY_LINE_WITH_WALK"),
-            Triple(RouteFilterMode.CONTAINS, "Mit Linie", "route_filter_mode_CONTAINS")
-        ).forEach { (option, label, tag) ->
+    // Radio selection is mutually exclusive. Two compact rows keep all four
+    // options readable on small displays and at large font sizes.
+    val options = listOf(
+        Triple(RouteFilterMode.ANY, "Alle", "route_filter_mode_ANY"),
+        Triple(RouteFilterMode.START_WITH_LINE, "Start mit Linie", "route_filter_mode_START_WITH_LINE"),
+        Triple(RouteFilterMode.ONLY_LINE_WITH_WALK, "Nur Linie", "route_filter_mode_ONLY_LINE_WITH_WALK"),
+        Triple(RouteFilterMode.CONTAINS, "Mit Linie", "route_filter_mode_CONTAINS")
+    )
+    Column(modifier = Modifier.fillMaxWidth()) {
+        options.chunked(2).forEach { row ->
             Row(
-                modifier = Modifier.testTag(tag).clickable { onModeChange(option) },
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(0.dp)
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                RadioButton(
-                    selected = mode == option,
-                    onClick = { onModeChange(option) },
-                    modifier = Modifier.size(36.dp)
-                )
-                Text(label, style = MaterialTheme.typography.labelMedium)
+                row.forEach { (option, label, tag) ->
+                    Row(
+                        modifier = Modifier.testTag(tag).clickable { onModeChange(option) },
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(0.dp)
+                    ) {
+                        RadioButton(
+                            selected = mode == option,
+                            onClick = { onModeChange(option) },
+                            modifier = Modifier.size(36.dp)
+                        )
+                        Text(label, style = MaterialTheme.typography.labelMedium)
+                    }
+                }
             }
         }
     }
