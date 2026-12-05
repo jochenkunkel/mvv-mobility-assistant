@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 05.12.2026, 20:20 MEZ
+
+- **Live-Repository:** README, AGENTS, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION, PROJECT_STATUS, offene Issues (#21–#25, #28–#30), PRs #26/#27 und letzte sechs Commits erneut gelesen. Letzter Commit in der Suche: `24f359bce82a1334ce329ef65bf6bdaca9415b1a`. Vollständige Main-/Schedule-Chattranskripte nicht direkt zugänglich; keine unbelegten Anforderungen übernommen.
+- **Neuer belastbarer CI-Nachweis:** [Android CI #991 / Run 47553623597](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47553623597) für **exakt `24f359b`**: `completed/success` (Push, 05.12.2026 18:25–18:28 UTC). Einzeljobs `preflight` und `build-and-test` erfolgreich; `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe` und `release-acceptance` **skipped**. Damit ist der jüngste UI-Testcode im regulären Build enthalten, aber dessen instrumentierte Ausführung **nicht nachgewiesen**.
+- **Konkreter Blocker:** Die verfügbaren GitHub-Connectoraktionen bieten Lesen der Actions-Läufe und Wiederholung einzelner Jobs, aber **keinen neuen `workflow_dispatch`-Start** mit `test_level=release`. Ein skipped Emulator-Job lässt sich nicht durch einen normalen Push-CI-Erfolg ersetzen. Der API-35-Testlauf muss über einen berechtigten GitHub-Actions-Dispatch oder einen lokalen API-35-Emulator erfolgen. Danach Run-ID, Test-XML und alle vier Compose-Szenarien aus `FullscreenBoardingUiInstrumentedTest` dokumentieren.
+- **Danach:** Activity-/ViewModel-Integration für Boarding/Rücknahme, unbekannte Ausstiegszeit und Bus A → Fußweg → Bus B; P0 #29 (Journey-ID), #22 (GPS) und #28 (Provider-Races). Die Design-5-Vorlage fehlt weiterhin; PRs #26/#27 nicht blind mergen. **Keine lokale Testausführung, keine APK-/S25-Freigabe, keine Signing-/Secret-Änderung.**
+
+---
+
 ## Entwicklungsabgleich – 05.12.2026, 19:25 MEZ
 
 - **Quellen:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, UI_TESTPLAN, PROJECT_STATUS, acht offene Issues, PRs #26/#27 und letzte sechs Commits geprüft. Vollständige Main-/Schedule-Chattranskripte nicht direkt abrufbar; keine unbekannten Anforderungen übernommen.
