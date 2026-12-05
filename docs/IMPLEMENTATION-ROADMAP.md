@@ -1,3 +1,13 @@
+## Entwicklungs-Gate – 05.12.2026, 13:17 MEZ
+
+- **Live-Abgleich:** README, AGENTS, PROJECT_STATUS, UI_TESTPLAN, diese Roadmap, acht offene Issues (#21–#25, #28–#30), zwei offene PRs (#26/#27) und sechs jüngste Commits geprüft. Jüngster über Commit-Suche sichtbarer Commit: `bdedd9080e9994f94ce885342192d730348cd0f9` (nicht als atomare HEAD-Abfrage zu verstehen). Die vollständigen Main-/Schedule-Chats sind nicht direkt abrufbar; nur bereits belegte Anforderungen berücksichtigt.
+- **CI-Nachweisgrenze:** Für `bdedd90` liefert der GitHub-Combined-Status-Endpunkt `statuses=[]`. Das ist **kein** Nachweis für erfolgreiches oder fehlgeschlagenes GitHub Actions CI. Der letzte in PROJECT_STATUS belegte erfolgreiche Run [47498521917](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47498521917) gilt ausschließlich für `c05e42e`; API-35, MVV-Live, S25 und Installation sind weiterhin nicht freigegeben. Ein separater Actions-Run-/Job-Abruf ist in diesem Lauf nicht gelungen.
+- **Priorität #30, ausführbarer nächster Schritt:** Vor Änderung vorhandene `app/src/androidTest/`-Harness, Compose-Semantics und die Parameter des `FullscreenJourneyDashboard` inspizieren; dann zwei deterministische Instrumentierungstests mit fester Journey/Uhr implementieren: (1) vor bestätigtem Einstieg kein Ausstiegs-Countdown, Einstiegspunkt-Navigation vorhanden; (2) nach bestätigtem Einstieg Countdown sichtbar, Einstiegspunkt-Navigation verborgen. Danach Rücknahme, unbekannte Ausstiegszeit, Bus A → Fußweg → Bus B und Minutentick abdecken. Testausführung auf API 35 und Actions-Run für **exakt denselben SHA** dokumentieren.
+- **P0 parallel offen:** #29 Journey-Key-Identität, #22 asynchrone GPS-/Etappenübergänge und #28 Provider-/Timeout-Races. Keine blinde Übernahme von PR #26/#27, keine UI-Pixelabnahme ohne verbindliche Design-5-SVG. Keine Signing-/Secret-Änderungen.
+- **Arbeitsgrenze:** Diese Runde ist ein belegter Roadmap-/CI-Abgleich, **keine Codeänderung und keine ausgeführten Tests**. Der Dokumentationscommit selbst braucht erneut CI-Prüfung. Keine APK-/S25-Installationsfreigabe.
+
+---
+
 ## Entwicklungs-Gate – 04.12.2026, 15:17 MEZ
 
 - **Verifizierter Stand:** `main` HEAD `e18bc26fe14cd5033d7f55db4d26d19a98e8ab19`. [Android CI #920](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47343117160), Run-ID `47343117160`, ist `completed/success` für genau diesen SHA. Einzeljobs: `preflight` und `build-and-test` erfolgreich; `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe` und `release-acceptance` übersprungen. Der Fast-CI-Nachweis ist **kein** Android-Looper-/API-35-/S25-Test und keine APK-Installationsfreigabe.
