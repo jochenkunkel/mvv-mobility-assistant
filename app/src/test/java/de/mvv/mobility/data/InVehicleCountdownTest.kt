@@ -62,4 +62,28 @@ class InVehicleCountdownTest {
         assertEquals(timetable.remainingMinutes, live.remainingMinutes)
     }
 
+    @Test fun onlyConfirmedTransitLegDeterminesExit() {
+        val busA = JourneyStep("134", "BUS", "A", "B", "10:00", "10:10",
+            false, 10, arrivalInstantMillis = 600_000L)
+        val walk = JourneyStep("", "WALK", "B", "C", "10:10", "10:15",
+            true, 5, arrivalInstantMillis = 900_000L)
+        val busB = JourneyStep("135", "BUS", "C", "D", "10:15", "10:30",
+            false, 15, arrivalInstantMillis = 1_800_000L)
+        val steps = listOf(busA, walk, busB)
+        assertEquals(10L, InVehicleCountdown.forConfirmedLeg(steps, 0, 0L).remainingMinutes)
+        assertEquals(30L, InVehicleCountdown.forConfirmedLeg(steps, 2, 0L).remainingMinutes)
+        assertEquals(InVehicleCountdown.State(false, null, InVehicleCountdown.Source.UNKNOWN),
+            InVehicleCountdown.forConfirmedLeg(steps, 1, 0L))
+        assertEquals(InVehicleCountdown.State(false, null, InVehicleCountdown.Source.UNKNOWN),
+            InVehicleCountdown.forConfirmedLeg(steps, null, 0L))
+        assertEquals(InVehicleCountdown.State(false, null, InVehicleCountdown.Source.UNKNOWN),
+            InVehicleCountdown.forConfirmedLeg(steps, 99, 0L))
+    }
+
+    @Test fun missingConfirmedLegArrivalNeverFallsBackToJourneyArrival() {
+        val bus = JourneyStep("134", "BUS", "A", "B", "10:00", "10:10", false, 10)
+        assertEquals(InVehicleCountdown.State(true, null, InVehicleCountdown.Source.UNKNOWN),
+            InVehicleCountdown.forConfirmedLeg(listOf(bus), 0, 0L))
+    }
+
 }
