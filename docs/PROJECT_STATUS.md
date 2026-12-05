@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 05.12.2026, 05:19 MEZ
+
+- **Repo:** README, AGENTS, DECISIONS, Roadmap, Status, offene Issues (#30 u.a.), PRs #26/#27, aktuelle Commits, Dashboard-Compose und Countdown-Modell geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
+- **CI-Nachweis:** Android CI [47472946757](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47472946757) für exakt `93282b4a378c0991c86fd108d3b59794828a7501` meldet `completed/success`; Einzeljobs/Emulator nicht separat bestätigt. Kein Release- oder S25-Nachweis.
+- **Kleiner UI-Fix #30:** `FullscreenJourneyDashboard` zeigt nach bestätigtem Einstieg nicht mehr die irreführende primäre Aktion „Zum MVV-Einstiegspunkt navigieren“; nach Rücknahme erscheint sie wieder. Codecommit `b5e49b027568bae08cb648ff75b002af57d24439`. Die neue Änderung ist **nicht lokal getestet**; CI für den neuen SHA ist noch zu prüfen.
+- **Nächster Schritt:** Compose-Regression für sichtbare/versteckte Navigationsaktion nach Boarding/Rücknahme; dann die vorhandene `InVehicleCountdown`-Projektion an die bestätigte aktive Busetappe und echte Ausstiegs-ETA anbinden. Kein Design-5-SVG im Repository; keine freie Layout-Neugestaltung. PRs #26/#27 nicht blind mergen. Signing/Secrets unverändert; **keine APK-/S25-Freigabe**.
+
+---
+
 ## Entwicklungsabgleich – 05.12.2026, 02:18 MEZ
 
 - **CI für vorherigen Statuscommit:** Android CI #962, [Run 47453821096](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47453821096), ist für exakt `5deda2d829eda1419f7f8fe655f7b6e8931cefe7` `completed/success`. Jobs separat geprüft: `preflight` und `build-and-test` erfolgreich (Unit-Tests/Debug-APK, APK-Metadaten, Lint); `emulator-smoke-test`, beide Live-Probes und `release-acceptance` übersprungen. **Keine** API-35-, S25- oder Installationsfreigabe daraus ableiten.
