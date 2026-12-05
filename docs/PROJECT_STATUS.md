@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 05.12.2026, 10:15 MEZ
+
+- **Quellen geprüft:** README, AGENTS, CHAT-START, DECISIONS, IMPLEMENTATION-ROADMAP, UI_TESTPLAN, PROJECT_STATUS, aktuelle offene Issues/PRs und jüngste Commits. Die angefragten Pfade `docs/ROADMAP.md` und `docs/ARCHITECTURE.md` existieren nicht; maßgeblich sind `docs/IMPLEMENTATION-ROADMAP.md` und `docs/DECISIONS.md`. Main-/Schedule-Chats sind nicht vollständig direkt lesbar; keine unbekannten Chat-Inhalte angenommen.
+- **Verifiziert:** Push-Android-CI für `c05e42e6fd829cb054b7324b21ec9c6b344d57ce`, [Run 47498521917](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47498521917), `completed/success`; Jobs `preflight` und `build-and-test` erfolgreich, `emulator-smoke-test`, beide Live-Probes und `release-acceptance` übersprungen. Dieser Nachweis gilt nur für `c05e42e`, nicht für den nachfolgenden Statuscommit. Kein API-35-/S25-/Release-/Installationsnachweis.
+- **#30: nächstes ausführbares Testpaket:** Compose-Instrumentierung mit festen Journey-/Clock-Fixtures, **ohne Pixelannahmen**: (1) vor Boarding Abfahrtsaktion sichtbar, kein In-Bus-Countdown; (2) nach bestätigtem Einstieg Abfahrtsaktion verborgen, Fahrplan-Countdown und Ausstiegsziel sichtbar; (3) nach Widerruf sofort zurück zum Vorzustand; (4) fehlende Ausstiegszeit zeigt „Ausstiegszeit unbekannt“, keine erfundene Live-ETA; (5) Bus A → Fußweg → Bus B: keine Übernahme des Countdown von A, Bus B erst nach eigener Bestätigung; (6) Uhrzeitfortschritt aktualisiert Minutenanzeige ohne erneutes Boarding. UI-Tests an Compose-Semantics und kontrollierter Uhr aufhängen, nicht an freier Design-5-Neuinterpretation. Vor Implementierung vorhandene Test-Harness-/ViewModel-API prüfen.
+- **Blocker:** Freigegebene `docs/design/dashboard-approved-2026-11-27.svg` fehlt weiterhin nach bisherigem Projektstatus; visuelle Abnahme ausstehend. PRs #26/#27 bleiben offen. Keine Produktivcodeänderung oder lokalen Tests in diesem Lauf; Signing/Secrets unverändert. **Keine APK-/S25-Freigabe.**
+
+---
+
 ## Entwicklungsabgleich – 05.12.2026, 09:19 MEZ
 
 - **Live-Abgleich:** README, AGENTS, CHAT-START, DECISIONS, Roadmap, PROJECT_STATUS, offene Issues und PRs #26/#27, letzte Commits sowie GitHub-Actions-Jobs geprüft. Main-HEAD vor dieser Aktualisierung: `3e0d31b8905a4a5ebdeadb2d770a8ed42c22f491`. Vollständige Main-/Schedule-Chattranskripte nicht direkt abrufbar; keine neuen unbelegten Anforderungen angenommen.
