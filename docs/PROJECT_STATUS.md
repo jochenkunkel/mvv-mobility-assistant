@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 05.12.2026, 11:20 MEZ
+
+- **Live geprüft:** README, AGENTS, CHAT-START, DECISIONS, IMPLEMENTATION-ROADMAP, UI_TESTPLAN, PROJECT_STATUS, offene Issues #21–#25/#28–#30, PRs #26/#27 und letzte Commit-Suche. Letzter dort sichtbarer Commit: `bfe22c3f75c2d8d002b659fde252ce4cef2774b1`. Die Commit-Suche ist keine atomare HEAD-Abfrage; für parallele Änderungen vor jeder Codeänderung erneut prüfen.
+- **CI-Grenze:** Der GitHub-Commit-Combined-Status-Endpunkt lieferte für `bfe22c3` **keine Status-Einträge**. Dies belegt weder Erfolg noch Fehler; GitHub-Actions-Workflow-/Job-Lauf für diesen SHA konnte in diesem Durchgang nicht unabhängig bestätigt werden. Der zuvor dokumentierte erfolgreiche Push-Run 47498521917 gehört ausschließlich zu `c05e42e`. Kein API-35-, S25- oder Installationsnachweis.
+- **Konkrete nächste Implementierung #30:** Die sechs in der vorherigen Übergabe spezifizierten Compose-Fälle als echte Tests unter `app/src/androidTest/` umsetzen, erst nach Inspektion der vorhandenen Compose-Harness und Semantics-Tags. Priorität zunächst zwei kleine Tests: vor Boarding kein In-Bus-Countdown; nach Boarding Countdown sichtbar und Einstiegspunkt-Navigation verborgen. Danach Rücknahme, fehlende ETA, Bus A→Fußweg→Bus B und kontrollierter Uhrfortschritt. Keine Design-5-Pixelannahmen; die verbindliche SVG ist weiterhin nicht nachgewiesen.
+- **Weitere Risiken:** #29 Journey-Identität und #22 GPS-Statuswechsel bei asynchronen Callbacks bleiben gesonderte P0-Abnahmen; #23/#24 benötigen Geräte-UI-Tests; #25 benötigt MVV-Live-Daten. PRs #26/#27 nicht blind mergen. Vollständige Main-/Schedule-Chats sind hier nicht direkt abrufbar; nur bekannte belegte Anforderungen übernommen.
+- **Arbeitsgrenze:** Dokumentationsabgleich statt ungetesteter Compose-Änderung, da Test-Harness und Android-Runner in diesem Durchgang nicht inspiziert bzw. ausgeführt wurden. Keine lokalen Tests; kein Build- oder APK-Freigabenachweis. Signing/Secrets unverändert.
+
+---
+
 ## Entwicklungsabgleich – 05.12.2026, 10:15 MEZ
 
 - **Quellen geprüft:** README, AGENTS, CHAT-START, DECISIONS, IMPLEMENTATION-ROADMAP, UI_TESTPLAN, PROJECT_STATUS, aktuelle offene Issues/PRs und jüngste Commits. Die angefragten Pfade `docs/ROADMAP.md` und `docs/ARCHITECTURE.md` existieren nicht; maßgeblich sind `docs/IMPLEMENTATION-ROADMAP.md` und `docs/DECISIONS.md`. Main-/Schedule-Chats sind nicht vollständig direkt lesbar; keine unbekannten Chat-Inhalte angenommen.
