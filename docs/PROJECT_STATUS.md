@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 05.12.2026, 19:25 MEZ
+
+- **Quellen:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, UI_TESTPLAN, PROJECT_STATUS, acht offene Issues, PRs #26/#27 und letzte sechs Commits geprüft. Vollständige Main-/Schedule-Chattranskripte nicht direkt abrufbar; keine unbekannten Anforderungen übernommen.
+- **CI für vorherigen Stand:** Push-Workflow für exakt `c5acf7c7b5630a923d4fc6c82fb1fb72e7fc3d43` meldet `completed/success` ([Run 47547353231](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47547353231)). Einzeljobs/Emulatorausführung damit noch nicht separat nachgewiesen; keine API-35- oder S25-Freigabe.
+- **Neues kleines Testpaket #30:** `FullscreenBoardingUiInstrumentedTest.kt` um `boardingWithUnknownExitTimeAndWithdrawalNeverInventsEta` ergänzt (Commit `df8e62f7e71b8d4a76535f22c981b43a9e7b8242`). Prüft echte Compose-Klickfolge an der isolierten Dashboard-Komponente: Abfahrt vor Boarding → explizit unbekannte Ausstiegszeit nach Boarding → Abfahrt nach Rücknahme; Navigationsaktion wird korrekt ein-/ausgeblendet. **Test committed, nicht ausgeführt.** Keine ViewModel- oder MVV-Integration behauptet.
+- **Nächstes Gate:** Push-CI für neuen Test- und Statuscommit kontrollieren; instrumentierte Tests auf API 35 für identischen SHA ausführen und Job/Testergebnisse dokumentieren. Danach Activity-/ViewModel-Integration und Journey-Key (#29), Bus A → Fußweg → Bus B (#22) sowie GPS-Provider-Races (#28). Design-5-Vorlage fehlt, PRs #26/#27 nicht blind mergen. Signing/Secrets unverändert; **keine APK-Installationsfreigabe**.
+
+---
+
 ## Entwicklungsabgleich – 05.12.2026, 17:20 MEZ
 
 - **Quellen:** README, AGENTS, Roadmap, DECISIONS, PROJECT_STATUS, acht offene Issues, zwei offene PRs, letzte Commits geprüft. Vollständige Main-/Schedule-Chats nicht direkt abrufbar.
