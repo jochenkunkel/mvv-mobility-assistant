@@ -41,15 +41,21 @@ class FullscreenBoardingUiInstrumentedTest {
         compose.onNodeWithTag("fullscreen_navigate").assertExists()
     }
 
-    private fun renderDashboard(initiallyBoarded: Boolean) {
+    @Test fun missingExitTimeIsNotPresentedAsLivePrediction() {
+        renderDashboard(initiallyBoarded = true, exitTimeKnown = false)
+        compose.onNodeWithTag("fullscreen_countdown").assertTextContains("Ausstiegszeit unbekannt")
+        compose.onNodeWithTag("fullscreen_navigate").assertDoesNotExist()
+    }
+
+    private fun renderDashboard(initiallyBoarded: Boolean, exitTimeKnown: Boolean = true) {
         compose.setContent {
             var boarded by androidx.compose.runtime.remember {
                 mutableStateOf(initiallyBoarded)
             }
             MaterialTheme {
                 FullscreenJourneyDashboard(
-                    countdown = if (boarded) "Noch 8 Min. bis zum Ausstieg" else "Abfahrt in 3 Min.",
-                    countdownContext = if (boarded) "Fahrplan · Zielhaltestelle" else "Linie 134",
+                    countdown = if (!boarded) "Abfahrt in 3 Min." else if (exitTimeKnown) "Noch 8 Min. bis zum Ausstieg" else "Ausstiegszeit unbekannt",
+                    countdownContext = if (!boarded) "Linie 134" else if (exitTimeKnown) "Fahrplan · Zielhaltestelle" else "Keine Ausstiegsprognose",
                     gpsStatus = "GPS unbekannt",
                     leaveAt = "12:00",
                     line = "134",
