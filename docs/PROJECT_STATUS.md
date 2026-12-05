@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 05.12.2026, 23:20 MEZ
+
+- **Quellen:** README, AGENTS, DECISIONS, Roadmap, Boarding-Abnahmeplan, bestehende Compose-Tests, acht offene Issues, zwei offene PRs und acht jüngste Commits geprüft. Die vollständigen Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
+- **CI-Nachweis:** [Android CI #994 / Run 47571107604](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47571107604) meldet `completed/success` für **7e09d45**. Dieser Erfolg gilt nicht für nachfolgende Commits und belegt keinen API-35-Test. Einzeljob-Ergebnisse dieses Runs wurden in dieser Runde nicht separat abgerufen.
+- **Neues kleines Testpaket #30:** `FullscreenBoardingUiInstrumentedTest.exitCountdownUpdatesWhenMinuteChangesWithoutReboarding` ergänzt (Commit [6be95b0](https://github.com/jochenkunkel/mvv-mobility-assistant/commit/6be95b04227a2aea3dcee8d6025ddc90569888b9)). Ein Compose-State-Wechsel von „Noch 8 Min.“ auf „Noch 7 Min.“ prüft Recomposition bei bestätigtem Boarding und weiterhin ausgeblendete Einstiegspunkt-Navigation. **Komponententest; kein echter Uhr-Tick, keine ViewModel-/MVV-Integration. Nicht ausgeführt.**
+- **CI für neuen Testcommit:** Push-Run-Abfrage für `6be95b0` ergab zunächst `workflow_runs=[]`; dies ist **kein** Beleg für einen Fehler oder Erfolg. Später erneut prüfen.
+- **Nächstes Gate:** API-35-Emulator für nun fünf Compose-Tests und fünf Boarding-Transition-Tests auf identischem SHA ausführen, XML/Logs sichern. Danach Activity-/ViewModel-Integration und echte Countdown-Aktualisierung prüfen; #22/#28/#29 GPS-/Journey-Races weiterhin offen. Keine Signing-/Secret-Änderung, keine APK-/S25-Freigabe.
+
+---
+
 ## Entwicklungsabgleich – 05.12.2026, 21:22 MEZ
 
 - **Live-Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, UI_TESTPLAN, BOARDING-REGRESSION-EXECUTION, Android-CI-Workflow, acht offene Issues, zwei offene PRs und sechs jüngste Commits gelesen. Vor Änderung jüngster Commit `600543ce79dc69ddcd1a32bbf128b8ba04a05247`. Main-/Schedule-Chats sind nicht als vollständige Transkripte zugänglich; keine unbekannten Inhalte übernommen.
