@@ -2350,7 +2350,13 @@ class MainActivity : ComponentActivity() {
                                 val nextInstant: Long? = listOfNotNull<Long>(
                                     upcoming?.departureMillis, departureInstant)
                                     .filter { it >= clockMillis }.minOrNull()
+                                val exitCountdown = de.mvv.mobility.data.InVehicleCountdown.forConfirmedLeg(
+                                    chosen?.steps.orEmpty(), confirmedLegIndex(chosen), clockMillis
+                                )
                                 val countdownLabel = when {
+                                    exitCountdown.inVehicle -> exitCountdown.remainingMinutes?.let {
+                                        "Noch $it Min. bis zum Ausstieg"
+                                    } ?: "Ausstiegszeit unbekannt"
                                     upcoming != null && upcoming.departureMillis >= clockMillis ->
                                         "Noch ${((upcoming.departureMillis - clockMillis) / 60_000L).coerceAtLeast(0)} Min. bis Anschluss"
                                     nextInstant != null ->
@@ -2359,6 +2365,8 @@ class MainActivity : ComponentActivity() {
                                     else -> "Zeitpunkt unbekannt"
                                 }
                                 val countdownContext = when {
+                                    exitCountdown.inVehicle ->
+                                        "${activeVehicle?.line.orEmpty()} · Ausstieg: ${activeVehicle?.to.orEmpty()} · Fahrplan"
                                     upcoming != null && upcoming.departureMillis >= clockMillis ->
                                         "${upcoming.step.line} · ${upcoming.step.departure} · ${upcoming.step.to}"
                                     else -> "${chosen?.lines?.joinToString(", ").orBlank()} · ${chosen?.departure.orBlank()}"
