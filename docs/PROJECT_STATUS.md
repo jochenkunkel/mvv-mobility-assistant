@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 05.12.2026, 02:18 MEZ
+
+- **CI für vorherigen Statuscommit:** Android CI #962, [Run 47453821096](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47453821096), ist für exakt `5deda2d829eda1419f7f8fe655f7b6e8931cefe7` `completed/success`. Jobs separat geprüft: `preflight` und `build-and-test` erfolgreich (Unit-Tests/Debug-APK, APK-Metadaten, Lint); `emulator-smoke-test`, beide Live-Probes und `release-acceptance` übersprungen. **Keine** API-35-, S25- oder Installationsfreigabe daraus ableiten.
+- **Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, offene Issues (insbesondere #30/#29/#22), PRs #26/#27 und Commit `5deda2d` erneut geprüft. Die vollständigen Main-/Schedule-Chattranskripte sind nicht direkt verfügbar; keine neuen Anforderungen daraus behauptet. Die GitHub-Commit-Suche ist nicht verlässlich als HEAD-Abfrage; CI-Nachweis gilt ausschließlich für den ausdrücklich abgefragten SHA.
+- **#30 – ausführbare Testmatrix für das nächste Codepaket:** Eine Android-freie, deterministische `RideCountdown`-Projektion aus bestätigter kanonischer Journey/Transit-Etappe, **Ausstiegszeit** und injiziertem `Clock` implementieren. Eingabe ohne bestätigte aktive Etappe oder ohne verlässliche Ausstiegszeit liefert `UNKNOWN` statt einen Abfahrtscountdown. Minutenwert bei bereits vergangener Ausstiegszeit auf 0 begrenzen und Zustand als `DUE/OVERDUE` unterscheiden; negative Restzeit niemals anzeigen. `TIMETABLE` nur für Fahrplan, `LIVE` ausschließlich bei tatsächlich vorhandener Echtzeit-Quelle. Beim Wechsel Bus A → Fußweg → Bus B nur die bestätigte **aktuelle** Busetappe projizieren; bei Widerruf sofort neutral. Tests mit fester Uhrzeit für 12→11 Minuten, fehlende Zeit, überfällige ETA, Wechsel, Rücknahme und fehlende GPS-Position (Zeitprognose nicht als GPS-Live-Wert ausgeben). Erst danach Compose-Integration; keine neue visuelle Design-5-Freigabe behaupten.
+- **Arbeitsgrenze:** Dies ist ein Dokumentations-/Regressionstestplan, **kein implementierter Countdown** und kein lokal ausgeführter Gradle-Test. Die CI dieses neuen Commits muss gesondert bestätigt werden. Signing/Secrets unverändert; keine APK-/S25-Freigabe.
+
+---
+
 ## CI-Prüfung – 04.12.2026, 22:24 MEZ
 
 - **Verifizierter HEAD:** `561123335b5fdff1a24003a7ba45858dbc5af9cf` (vorheriger Statuscommit). GitHub Actions [Run 47417012020](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47417012020) ist für **genau diesen SHA** `completed/success`.
