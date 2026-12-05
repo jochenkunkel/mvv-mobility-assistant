@@ -1,6 +1,7 @@
 package de.mvv.mobility
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -58,14 +59,25 @@ class FullscreenBoardingUiInstrumentedTest {
         compose.onNodeWithTag("fullscreen_navigate").assertExists()
     }
 
-    private fun renderDashboard(initiallyBoarded: Boolean, exitTimeKnown: Boolean = true) {
+    @Test fun exitCountdownUpdatesWhenMinuteChangesWithoutReboarding() {
+        val countdown = mutableStateOf("Noch 8 Min. bis zum Ausstieg")
+        renderDashboard(initiallyBoarded = true, countdownOverride = countdown)
+        compose.onNodeWithTag("fullscreen_countdown").assertTextContains("Noch 8 Min.")
+        compose.onNodeWithTag("fullscreen_navigate").assertDoesNotExist()
+
+        compose.runOnIdle { countdown.value = "Noch 7 Min. bis zum Ausstieg" }
+        compose.onNodeWithTag("fullscreen_countdown").assertTextContains("Noch 7 Min.")
+        compose.onNodeWithTag("fullscreen_navigate").assertDoesNotExist()
+    }
+
+    private fun renderDashboard(initiallyBoarded: Boolean, exitTimeKnown: Boolean = true, countdownOverride: State<String>? = null) {
         compose.setContent {
             var boarded by androidx.compose.runtime.remember {
                 mutableStateOf(initiallyBoarded)
             }
             MaterialTheme {
                 FullscreenJourneyDashboard(
-                    countdown = if (!boarded) "Abfahrt in 3 Min." else if (exitTimeKnown) "Noch 8 Min. bis zum Ausstieg" else "Ausstiegszeit unbekannt",
+                    countdown = if (!boarded) "Abfahrt in 3 Min." else if (!exitTimeKnown) "Ausstiegszeit unbekannt" else countdownOverride?.value ?: "Noch 8 Min. bis zum Ausstieg",
                     countdownContext = if (!boarded) "Linie 134" else if (exitTimeKnown) "Fahrplan · Zielhaltestelle" else "Keine Ausstiegsprognose",
                     gpsStatus = "GPS unbekannt",
                     leaveAt = "12:00",
