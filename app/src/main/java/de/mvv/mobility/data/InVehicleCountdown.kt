@@ -13,6 +13,13 @@ object InVehicleCountdown {
         val source: Source
     )
 
+    /** Only the explicitly confirmed leg may supply an exit ETA. */
+    fun forConfirmedLeg(steps: List<JourneyStep>, confirmedIndex: Int?, nowMillis: Long): State {
+        val step = confirmedIndex?.let { steps.getOrNull(it) }
+        if (step == null || step.walking) return State(false, null, Source.UNKNOWN)
+        return project(true, nowMillis, step.arrivalInstantMillis, Source.TIMETABLE)
+    }
+
     fun project(
         boardingConfirmed: Boolean,
         nowMillis: Long,
