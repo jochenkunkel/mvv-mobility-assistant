@@ -47,6 +47,17 @@ class FullscreenBoardingUiInstrumentedTest {
         compose.onNodeWithTag("fullscreen_navigate").assertDoesNotExist()
     }
 
+    @Test fun boardingWithUnknownExitTimeAndWithdrawalNeverInventsEta() {
+        renderDashboard(initiallyBoarded = false, exitTimeKnown = false)
+        compose.onNodeWithTag("fullscreen_countdown").assertTextContains("Abfahrt")
+        compose.onNodeWithTag("boarding_confirmation").performClick()
+        compose.onNodeWithTag("fullscreen_countdown").assertTextContains("Ausstiegszeit unbekannt")
+        compose.onNodeWithTag("fullscreen_navigate").assertDoesNotExist()
+        compose.onNodeWithTag("boarding_confirmation").performClick()
+        compose.onNodeWithTag("fullscreen_countdown").assertTextContains("Abfahrt")
+        compose.onNodeWithTag("fullscreen_navigate").assertExists()
+    }
+
     private fun renderDashboard(initiallyBoarded: Boolean, exitTimeKnown: Boolean = true) {
         compose.setContent {
             var boarded by androidx.compose.runtime.remember {
