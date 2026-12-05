@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 05.12.2026, 16:22 MEZ
+
+- **Quellen:** README, AGENTS, Implementierungs-Roadmap, Projektstatus, Android-CI-Workflow, vorhandene `FullscreenBoardingUiInstrumentedTest`-Klasse, offene Issues und PRs (#26/#27) geprüft. Vollständige Main-/Schedule-Chattranskripte nicht direkt zugänglich; keine unbekannten Chatentscheidungen übernommen.
+- **Neuer verifizierter CI-Nachweis:** [Android CI #985 / Run 47529674466](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47529674466) für exakt `13d4a79943816823a1583b855b95700a64fcca0f`: `completed/success`. Jobs `preflight` und `build-and-test` erfolgreich, einschließlich JVM-Tests, Debug-APK, Paket-/Signaturprüfung und Lint. `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe` und `release-acceptance` **skipped**. Kein API-35- oder S25-Nachweis, keine Installationsfreigabe.
+- **Code-/Testbefund #30:** Die zwei Compose-Tests in `FullscreenBoardingUiInstrumentedTest.kt` setzen `boarded` im Test selbst und injizieren Countdown-Texte direkt in `FullscreenJourneyDashboard`. Damit belegen sie nach tatsächlicher Instrumentierung ausschließlich die Komponenten-Darstellung, **nicht** das korrekte Umschalten des realen ViewModels oder die Zuordnung zur ausgewählten Journey. Der bisherige Push-CI kompiliert diese Tests höchstens; `connectedDebugAndroidTest` wurde nicht ausgeführt.
+- **Nächstes ausführbares Paket:** Auf exakt einem SHA den vorhandenen manuellen `workflow_dispatch(test_level=release)`-Pfad mit API-35-Emulator ausführen, Run/Jobs und konkrete Testergebnisse sichern; erst danach einen Activity-/ViewModel-Integrationstest mit bestätigter Busetappe, Widerruf, unbekannter Ausstiegszeit und Bus A → Fußweg → Bus B ergänzen. P0 #29 (Journey-Key), #22 (GPS) und #28 (Provider-/Timeout-Races) bleiben parallel offen. Design-5-Vorlage und S25-Abnahme weiterhin nicht belegt.
+- **Arbeitsgrenze:** Dokumentations-/Testlückenanalyse statt ungetesteter Produktivänderung; keine lokale Testausführung. Dieser Statuscommit selbst benötigt einen eigenen CI-Nachweis. Signing und Secrets unverändert.
+
+---
+
 ## Entwicklungsabgleich – 05.12.2026, 15:17 MEZ
 
 - **Live-Abgleich:** README, AGENTS, Roadmap, UI-Testplan, zentraler Status, acht offene Issues und zwei offene PRs (#26/#27), letzte sechs Commits und Actions-Runs geprüft. HEAD vor diesem Statusupdate: `d29dcd4e2d340919863a751c32a554f881245a68`. Vollständige Main-/Schedule-Chattranskripte nicht direkt zugänglich; keine unbelegten Anforderungen ergänzt.
