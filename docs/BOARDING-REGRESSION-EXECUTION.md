@@ -39,3 +39,11 @@ Stand: 2026-12-01 09:23 MEZ. **Kein Testlauf ist durch dieses Dokument belegt.**
 - Instrumentierungs-XML/Logs:
 - S25-Praxistest:
 - Freigabe: **NEIN**, solange Angaben fehlen.
+
+## Aktualisierung 05.12.2026, 22:25 MEZ – aktuelle CI und Boarding-UI-Gates
+
+- **Aktueller Ausgangs-HEAD:** `821d1d94739eed5763d4dae40cb27abb7d44619c`. [Android CI Run 47565044061](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47565044061) für **genau diesen SHA** ist `completed/success`. Einzeljobs: `preflight` und `build-and-test` **success**; `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe` und `release-acceptance` **skipped**. Dieser Run führt die Android-Instrumentierung **nicht** aus.
+- **Zusätzliche offene Abnahme #30:** Die inzwischen vier implementierten instrumentierten Compose-Regressionen für Einstieg, Countdown, unbekannte Ausstiegszeit und Rücknahme müssen auf API 35 **tatsächlich ausgeführt** und im Testreport einzeln identifiziert werden. Nicht aus dem erfolgreichen JVM-/Build-Gate auf die Ausführung dieser Tests schließen. Die fünf oben genannten `BoardingLegacyTransitionTest`-Szenarien ebenfalls ausführen.
+- **Korrektur zum historischen Abschnitt „Offene Codeintegration“:** Der zuvor dort beschriebene pauschale Legacy-`MainActivity`-Pfad ist überholt. Der in `docs/PROJECT_STATUS.md` dokumentierte Dashboard-Callback aktiviert bereits `session.activateNavigationLeg(chosen, candidateBoardingIndex)` und ruft anschließend `session.confirmActiveBoarding(chosen, candidateBoardingIndex)` auf. Vor Änderungen die **aktuellen** Aufrufstellen neu lesen; kein blindes erneutes Migrieren. Der durchgängige E2E-Nachweis (Bus A → Fußweg → Bus B, Journey-Wechsel, Rotation, GPS-Callback-Generation) fehlt trotzdem.
+- **Ausführung:** Mit berechtigtem `workflow_dispatch(test_level=release)` auf exakt dem zu prüfenden SHA oder lokalem API-35-Emulator `gradle --no-daemon :app:connectedDebugAndroidTest`; Test-XML, SHA, Run-ID, einzelne Jobresultate und Screenshots festhalten. Die verfügbare GitHub-Verbindung konnte den manuellen Workflow bisher nicht starten. Das ist eine Ausführungs-/Berechtigungsgrenze, **kein** Beleg für defekte Tests.
+- **Freigabe:** Bis Emulator- und S25-Abnahme ausdrücklich **NEIN**. Signing/Secrets nicht ändern; PRs #26/#27 nicht ungeprüft mergen.
