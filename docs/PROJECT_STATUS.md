@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 05.12.2026, 17:20 MEZ
+
+- **Quellen:** README, AGENTS, Roadmap, DECISIONS, PROJECT_STATUS, acht offene Issues, zwei offene PRs, letzte Commits geprüft. Vollständige Main-/Schedule-Chats nicht direkt abrufbar.
+- **CI:** [Android CI #986](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47535840109) für exakt 1d037c5cf9ee9b5fba1658b2aad00825860ce69d: completed/success. Gilt nicht für nachfolgende Commits; API-35 und S25 nicht belegt.
+- **Testpaket #30:** Instrumentierten Compose-Komponententest missingExitTimeIsNotPresentedAsLivePrediction ergänzt (Commit 395705371fe4b6708cf4313b284007e042a950ff). Bei bestätigtem Einstieg und unbekannter Ausstiegszeit erscheint ausdrücklich „Ausstiegszeit unbekannt“, keine erfundene ETA; Einstiegspunkt-Navigation bleibt verborgen. Fixture parametrisiert. **Noch nicht ausgeführt**; keine ViewModel-Integration nachgewiesen.
+- **Nächster Schritt:** Push-CI für neuen Code und Statuscommit kontrollieren; anschließend API-35-Instrumentierung für exakten SHA über workflow_dispatch(test_level=release) ausführen und Ergebnisse sichern. Danach Activity-/ViewModel-Integration (Journey-Key #29, Bus A → Fußweg → Bus B, Boarding-Rücknahme). GPS #22/#28, Design-5-Abnahme und PRs #26/#27 bleiben offen. Signing/Secrets unverändert; **keine APK-Installationsfreigabe**.
+
+---
+
 ## Entwicklungsabgleich – 05.12.2026, 16:22 MEZ
 
 - **Quellen:** README, AGENTS, Implementierungs-Roadmap, Projektstatus, Android-CI-Workflow, vorhandene `FullscreenBoardingUiInstrumentedTest`-Klasse, offene Issues und PRs (#26/#27) geprüft. Vollständige Main-/Schedule-Chattranskripte nicht direkt zugänglich; keine unbekannten Chatentscheidungen übernommen.
