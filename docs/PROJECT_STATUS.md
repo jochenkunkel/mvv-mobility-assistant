@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 06.12.2026, 00:20 MEZ
+
+- **Quellen:** Live-Repository, README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, Boarding-Abnahmeplan, acht offene Issues (#21–#25, #28–#30), zwei offene PRs (#26/#27) und letzte acht Commits geprüft. Jüngster über Commit-Suche sichtbarer SHA: `b4133f422ab06158773654196ab55284ecf6613b`. Vollständige Main-/Schedule-Chattranskripte nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
+- **Neuer exakter CI-Nachweis:** [Android CI #996 / Run 47576378368](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47576378368) für `b4133f4`: `completed/success`. Einzeljobs `preflight` und `build-and-test` erfolgreich; `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe` und `release-acceptance` **skipped**. Fünf Compose- und fünf Boarding-Transition-Tests damit **nicht instrumentiert ausgeführt**. Kein API-35-, S25- oder APK-Freigabenachweis.
+- **Konkreter nächster Schritt:** Berechtigten Android-CI-`workflow_dispatch` mit `test_level=release` für einen festgehaltenen SHA oder lokalen API-35-Emulator verwenden; Test-XML/Logs für alle zehn instrumentierten Tests sichern. Danach Activity-/ViewModel-Integration (Bus A → Fußweg → Bus B, echter Uhr-Tick) und GPS-Races #22/#28/#29. Die vorhandenen Connectoraktionen können Runs lesen, aber keinen neuen Workflow-Dispatch starten; kein künstlicher Release-Tag. Design-5-Vorlage fehlt, PRs nicht blind mergen.
+- **Arbeitsgrenze:** Nur dokumentierter CI-/Planabgleich, keine Codeänderung oder lokale Testausführung. Dieser Dokumentationscommit benötigt eigenen CI-Nachweis. Signing/Secrets unverändert; **keine APK-Installationsfreigabe**.
+
+---
+
 ## Entwicklungsabgleich – 05.12.2026, 23:20 MEZ
 
 - **Quellen:** README, AGENTS, DECISIONS, Roadmap, Boarding-Abnahmeplan, bestehende Compose-Tests, acht offene Issues, zwei offene PRs und acht jüngste Commits geprüft. Die vollständigen Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
