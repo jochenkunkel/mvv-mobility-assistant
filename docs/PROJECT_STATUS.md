@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 05.12.2026, 15:17 MEZ
+
+- **Live-Abgleich:** README, AGENTS, Roadmap, UI-Testplan, zentraler Status, acht offene Issues und zwei offene PRs (#26/#27), letzte sechs Commits und Actions-Runs geprüft. HEAD vor diesem Statusupdate: `d29dcd4e2d340919863a751c32a554f881245a68`. Vollständige Main-/Schedule-Chattranskripte nicht direkt zugänglich; keine unbelegten Anforderungen ergänzt.
+- **Neuer belastbarer CI-Nachweis:** Android CI [Run 47524322103](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47524322103) für **exakt `d29dcd4`** `completed/success` (Push). Jobs `preflight` und `build-and-test` erfolgreich; darin JVM-Tests/Debug-APK, APK-Metadaten/Signaturprüfung und Lint erfolgreich. Der vorherige Push-Run [47524312429](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47524312429) für `f90f5e9` wurde **cancelled**, nicht als Testfehler zu interpretieren. Die Tests aus `f90f5e9` sind im nachfolgenden erfolgreichen Build enthalten, aber **nicht auf einem Emulator ausgeführt**.
+- **Weiter offene Gates:** `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe`, `release-acceptance` im erfolgreichen Lauf jeweils `skipped`. Somit keine API-35-Compose-Instrumentierung, keine MVV-Live-/S25-Abnahme, keine APK-Installationsfreigabe. Die Design-5-Vorlage fehlt laut bisherigem Status; nicht frei neu interpretieren.
+- **Nächstes kleines Arbeitspaket (#30):** API-35-Emulatorlauf der beiden vorhandenen `FullscreenBoardingUiInstrumentedTest`-Fälle explizit starten, Semantics/Assertions bei realem Fehler korrigieren; danach Activity-/ViewModel-Integration, unbekannte Ausstiegszeit und Bus A → Fußweg → Bus B ergänzen. Parallel P0 #29/#22/#28 nicht aus den Augen verlieren. PRs #26/#27 nicht blind mergen; Signing/Secrets unverändert.
+- **Änderung in diesem Lauf:** Nachweis- und Gate-Dokumentation statt riskanter ungetesteter Produktivänderung; keine lokale Testausführung. Dieser Dokumentationscommit selbst hat noch keinen CI-Nachweis.
+
+---
+
 ## Entwicklungsabgleich – 05.12.2026, 14:18 MEZ
 
 - **Live-Repository:** `main` vor Änderung `0b958f9ebe6a338f63e1f2fc702f071026b08159`; README, AGENTS, Roadmap, DECISIONS, UI_TESTPLAN, bestehende Android-Test-Harness, Dashboard-Compose-Code, offene Issues und PRs geprüft. Die vollständigen Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen erfunden.
