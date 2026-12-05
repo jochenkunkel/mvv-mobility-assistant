@@ -86,4 +86,20 @@ class InVehicleCountdownTest {
             InVehicleCountdown.forConfirmedLeg(listOf(bus), 0, 0L))
     }
 
+    @Test fun negativeLegIndexFailsClosed() {
+        val bus = JourneyStep("134", "BUS", "A", "B", "10:00", "10:10",
+            false, 10, arrivalInstantMillis = 600_000L)
+        assertEquals(InVehicleCountdown.State(false, null, InVehicleCountdown.Source.UNKNOWN),
+            InVehicleCountdown.forConfirmedLeg(listOf(bus), -1, 0L))
+    }
+
+    @Test fun confirmedLegUsesOnlyItsOwnTimetableArrival() {
+        val busA = JourneyStep("134", "BUS", "A", "B", "10:00", "10:10",
+            false, 10, arrivalInstantMillis = 600_000L)
+        val busB = JourneyStep("135", "BUS", "C", "D", "10:15", "10:30",
+            false, 15, arrivalInstantMillis = 1_800_000L)
+        val state = InVehicleCountdown.forConfirmedLeg(listOf(busA, busB), 0, 60_000L)
+        assertEquals(InVehicleCountdown.State(true, 9L, InVehicleCountdown.Source.TIMETABLE), state)
+    }
+
 }
