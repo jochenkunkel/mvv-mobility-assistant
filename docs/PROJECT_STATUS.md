@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 05.12.2026, 07:20 MEZ
+
+- **Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, offene Issues (insbesondere #30), PRs #26/#27 und jüngste Commits geprüft. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
+- **CI-Nachweis:** Push-Run [47483325952](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47483325952) für vorherigen Commit `ea295fedff8ec9e674c32bd46ea61b3a2dee494d` meldet `completed/success`. Einzeljobs/Emulator nicht separat verifiziert; keine Geräte- oder APK-Freigabe.
+- **Regression #30:** Drei deterministische JVM-Tests für exakte Minutengrenze, letzte Millisekunde vor Ausstieg und explizite LIVE-/TIMETABLE-Quellenumschaltung ergänzt. Codecommit `37a718173328db7459fcf34d4ef6f1f7008bb1b5`. **Tests in diesem Lauf nicht lokal ausgeführt; CI für neuen SHA gesondert prüfen.**
+- **Nächster Schritt:** Bestehenden `InVehicleCountdown.project` an die bestätigte aktive Busetappe und deren Ausstiegs-ETA anbinden, anschließend Compose-Regression für Boarding-Button und dynamische Anzeige. Freigegebenes Design-5-SVG weiterhin nicht im Repository nachgewiesen; keine Layout-Neugestaltung. PRs #26/#27 nicht blind mergen. Signing/Secrets unverändert; **keine APK-/S25-Freigabe**.
+
+---
+
 ## Entwicklungsabgleich – 05.12.2026, 05:19 MEZ
 
 - **Repo:** README, AGENTS, DECISIONS, Roadmap, Status, offene Issues (#30 u.a.), PRs #26/#27, aktuelle Commits, Dashboard-Compose und Countdown-Modell geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
