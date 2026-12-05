@@ -38,4 +38,28 @@ class InVehicleCountdownTest {
         assertEquals(null, InVehicleCountdown.project(false, 0L, 600_000L,
             InVehicleCountdown.Source.TIMETABLE).remainingMinutes)
     }
+    @Test fun exactMinuteBoundaryDoesNotAddExtraMinute() {
+        assertEquals(10L, InVehicleCountdown.project(true, 0L, 600_000L,
+            InVehicleCountdown.Source.TIMETABLE).remainingMinutes)
+        assertEquals(9L, InVehicleCountdown.project(true, 60_000L, 600_000L,
+            InVehicleCountdown.Source.TIMETABLE).remainingMinutes)
+    }
+
+    @Test fun lastMillisecondBeforeExitStillShowsOneMinute() {
+        assertEquals(1L, InVehicleCountdown.project(true, 599_999L, 600_000L,
+            InVehicleCountdown.Source.LIVE).remainingMinutes)
+        assertEquals(0L, InVehicleCountdown.project(true, 600_000L, 600_000L,
+            InVehicleCountdown.Source.LIVE).remainingMinutes)
+    }
+
+    @Test fun sourceChangesOnlyWhenExplicitlySupplied() {
+        val timetable = InVehicleCountdown.project(true, 0L, 600_000L,
+            InVehicleCountdown.Source.TIMETABLE)
+        val live = InVehicleCountdown.project(true, 0L, 600_000L,
+            InVehicleCountdown.Source.LIVE)
+        assertEquals(InVehicleCountdown.Source.TIMETABLE, timetable.source)
+        assertEquals(InVehicleCountdown.Source.LIVE, live.source)
+        assertEquals(timetable.remainingMinutes, live.remainingMinutes)
+    }
+
 }
