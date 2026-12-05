@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 05.12.2026, 09:19 MEZ
+
+- **Live-Abgleich:** README, AGENTS, CHAT-START, DECISIONS, Roadmap, PROJECT_STATUS, offene Issues und PRs #26/#27, letzte Commits sowie GitHub-Actions-Jobs geprüft. Main-HEAD vor dieser Aktualisierung: `3e0d31b8905a4a5ebdeadb2d770a8ed42c22f491`. Vollständige Main-/Schedule-Chattranskripte nicht direkt abrufbar; keine neuen unbelegten Anforderungen angenommen.
+- **Verifiziertes CI-Gate für exakt diesen HEAD:** Android CI **#976**, [Run 47493390360](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47493390360), `completed/success`. Jobs `preflight` und `build-and-test` erfolgreich; darin Unit-Tests + Debug-APK, APK-Signatur-/Paketmetadaten und Android-Lint als erfolgreiche Schritte ausgewiesen. `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe` und `release-acceptance` **skipped**. Keine API-35-, Live-Bus-, S25- oder Installationsfreigabe daraus ableiten.
+- **#30, präzise Restarbeiten:** Countdown aus bestätigter aktiver ÖPNV-Etappe und Fahrplan-Ankunft ist jetzt im Code; noch **kein** GPS-basierter Haltestellenfortschritt, keine verifizierte Live-ETA und keine Ausstiegswarnung. Nächstes risikoarmes Codepaket: Compose-/Instrumentierungsregression für den Übergang „Eingestiegen“ → „Noch X Min. bis zum Ausstieg“ einschließlich Rücknahme, fehlender ETA und Bus A → Fußweg → Bus B. Dabei Semantics statt Pixel-/Designannahmen prüfen. Erst danach Stopfortschritt anhand real vorhandener, verifizierter Haltestellenfolge modellieren; keine Stopps oder Echtzeitdaten erfinden.
+- **Blocker:** Verbindliche Design-5-Datei `docs/design/dashboard-approved-2026-11-27.svg` weiterhin nicht nachgewiesen; keine visuelle Abnahme. PRs #26/#27 nicht blind mergen. In diesem Lauf **keine lokalen Tests** und **keine Produktivcodeänderung**; diese Statusänderung selbst benötigt neuen CI-Nachweis. Signing/Secrets unverändert; **keine APK-/S25-Freigabe**.
+
+---
+
 ## Entwicklungsabgleich – 05.12.2026, 08:18 MEZ
 
 - **Abgleich:** README, AGENTS, CHAT-START, DECISIONS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, offene Issues/PRs und letzte Commits geprüft. Ergänzender zugänglicher Projektkontext bestätigt Design-5-Vorgabe und Countdown/Stopfortschritt/Ausstiegswarnungen; vollständige Main-/Schedule-Transkripte nicht direkt einsehbar.
