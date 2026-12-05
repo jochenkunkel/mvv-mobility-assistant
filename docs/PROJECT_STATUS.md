@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 05.12.2026, 08:18 MEZ
+
+- **Abgleich:** README, AGENTS, CHAT-START, DECISIONS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, offene Issues/PRs und letzte Commits geprüft. Ergänzender zugänglicher Projektkontext bestätigt Design-5-Vorgabe und Countdown/Stopfortschritt/Ausstiegswarnungen; vollständige Main-/Schedule-Transkripte nicht direkt einsehbar.
+- **CI-Nachweis vor Änderung:** Android CI #972, [Run 47488389682](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47488389682), für `bb1e86c` ist `completed/success`; `preflight`, `build-and-test` (Unit, Debug-APK, Metadaten, Lint) erfolgreich; API-35, MVV-Live-Probes, Release übersprungen.
+- **Implementierung #30:** `InVehicleCountdown.forConfirmedLeg` verwendet ausschließlich die bestätigte aktive ÖPNV-Etappe und deren `arrivalInstantMillis` als **Fahrplan**-ETA. Fehlende/ungültige Bestätigung oder Fußweg liefern keinen Fahrmodus; fehlende Ausstiegszeit bleibt unbekannt. Das Vollbild-Dashboard zeigt nach Boarding nun „Noch X Min. bis zum Ausstieg“ oder „Ausstiegszeit unbekannt“, mit Linien-/Ausstiegsziel und expliziter Fahrplan-Kennzeichnung statt „Abfahrt vorbei“. Codecommits `54aa221`, `d47722b`; Regressionen für Bus A→Fußweg→Bus B, Widerruf/ungültigen Index und fehlende ETA in `8caa142`.
+- **Testgrenze:** Neue Tests **nicht lokal ausgeführt**. Push-CI für `8caa142` bei unmittelbarer Abfrage noch nicht sichtbar; **keine grüne Aussage zum neuen Code**, keine API-35-/S25-/APK-Freigabe. Die Anzeige ist zunächst Fahrplan, **kein** GPS-basierter Stopfortschritt und **keine** Echtzeitprognose. Für verspätete Fahrten und Haltestellenwarnungen fehlen noch explizite verifizierte Datenquellen und Regressionen.
+- **Nächste Priorität:** CI für neuen HEAD prüfen, bei Fehlern beheben; dann Instrumentierungs-/Compose-Test für Boarding/Umschalten und Anzeige sowie echte Busfahrt. Design-5-SVG `docs/design/dashboard-approved-2026-11-27.svg` weiterhin nicht nachgewiesen; keine visuelle Neuinterpretation. PRs #26/#27 nicht blind mergen, Signing/Secrets unverändert.
+
+---
+
 ## Entwicklungsabgleich – 05.12.2026, 07:20 MEZ
 
 - **Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, offene Issues (insbesondere #30), PRs #26/#27 und jüngste Commits geprüft. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
