@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 05.12.2026, 21:22 MEZ
+
+- **Live-Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, UI_TESTPLAN, BOARDING-REGRESSION-EXECUTION, Android-CI-Workflow, acht offene Issues, zwei offene PRs und sechs jüngste Commits gelesen. Vor Änderung jüngster Commit `600543ce79dc69ddcd1a32bbf128b8ba04a05247`. Main-/Schedule-Chats sind nicht als vollständige Transkripte zugänglich; keine unbekannten Inhalte übernommen.
+- **Neuer verifizierter CI-Beleg:** [Android CI Run 47559021145](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47559021145), Push für **exakt `600543c`**, `completed/success`. Einzeljobs `preflight` und `build-and-test` erfolgreich; `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe` und `release-acceptance` **skipped**. Kein API-35-Testlauf, keine S25-/APK-Freigabe.
+- **Konkreter Abnahmepfad:** Die Workflow-Datei bestätigt: `emulator-smoke-test` läuft nur bei `workflow_dispatch` mit `test_level=release` oder `v*`-Tag; regulärer Push führt `connectedDebugAndroidTest` nicht aus. Ein künstlicher Release-Tag allein zur Umgehung dieses Gates ist nicht zulässig. Berechtigten manuellen Android-CI-Dispatch auf dem exakt gewünschten `main`-SHA ausführen, anschließend Test-XML/Logs für vier `FullscreenBoardingUiInstrumentedTest`- und fünf `BoardingLegacyTransitionTest`-Szenarien prüfen. Alternative: lokaler API-35-Emulator mit `gradle --no-daemon :app:connectedDebugAndroidTest`. Keine Behauptung, dass dies bereits geschehen sei.
+- **Danach:** Echten Activity-/ViewModel-Übergang (Bus A → Fußweg → Bus B, Rücknahme, fehlende Ausstiegszeit) und GPS-Callback-Generation (#22/#29/#28) integrieren/testen; Design-5-Vorlage und S25-Screenshots weiterhin offen. PRs #26/#27 nicht blind mergen. **In diesem Lauf keine Codeänderung oder Testausführung, Signing/Secrets unverändert.** Dieser Statuscommit selbst benötigt noch eigenen CI-Nachweis.
+
+---
+
 ## Entwicklungsabgleich – 05.12.2026, 20:20 MEZ
 
 - **Live-Repository:** README, AGENTS, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION, PROJECT_STATUS, offene Issues (#21–#25, #28–#30), PRs #26/#27 und letzte sechs Commits erneut gelesen. Letzter Commit in der Suche: `24f359bce82a1334ce329ef65bf6bdaca9415b1a`. Vollständige Main-/Schedule-Chattranskripte nicht direkt zugänglich; keine unbelegten Anforderungen übernommen.
