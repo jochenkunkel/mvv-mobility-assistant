@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 05.12.2026, 14:18 MEZ
+
+- **Live-Repository:** `main` vor Änderung `0b958f9ebe6a338f63e1f2fc702f071026b08159`; README, AGENTS, Roadmap, DECISIONS, UI_TESTPLAN, bestehende Android-Test-Harness, Dashboard-Compose-Code, offene Issues und PRs geprüft. Die vollständigen Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen erfunden.
+- **Neu implementiert (#30):** `FullscreenBoardingUiInstrumentedTest.kt` mit zwei deterministischen Compose-Komponententests: vor Boarding Abfahrtsanzeige und Einstiegspunkt-Navigation; nach Boarding Ausstiegs-Countdown und keine Einstiegspunkt-Navigation; nach Rücknahme Wiederherstellung. Commit `f90f5e9a11e3f6854d2a9bcb63b8629f6b925d94`. Die Tests prüfen bewusst nur die UI-Komponente, nicht die ViewModel-/MVV-Anbindung oder Design-5-Pixelparität.
+- **CI-Nachweis:** Android CI #982, [Run 47518906320](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47518906320), für **vorherigen** SHA `0b958f9` completed/success; preflight und build-and-test erfolgreich, Emulator, MVV-Live, Door-to-door-Live und Release-Acceptance übersprungen. Für den neuen Test-Commit wurde noch kein grüner Lauf belegt. Keine lokalen Tests oder API-35-Tests ausgeführt.
+- **Nächster Schritt:** Push-CI für `f90f5e9` prüfen; API-35-Instrumentierung für die beiden neuen Tests explizit ausführen und dokumentieren. Danach echte Activity-/ViewModel-Integration, unbekannte Ausstiegszeit, Etappenwechsel und Uhrfortschritt testen. #29/#22/#28 bleiben P0; Design-5-SVG und S25-Abnahme fehlen. PR #26/#27 nicht blind mergen; keine Signing-/Secret-Änderung, keine APK-Installationsfreigabe.
+
+---
+
 ## Entwicklungsabgleich – 05.12.2026, 11:20 MEZ
 
 - **Live geprüft:** README, AGENTS, CHAT-START, DECISIONS, IMPLEMENTATION-ROADMAP, UI_TESTPLAN, PROJECT_STATUS, offene Issues #21–#25/#28–#30, PRs #26/#27 und letzte Commit-Suche. Letzter dort sichtbarer Commit: `bfe22c3f75c2d8d002b659fde252ce4cef2774b1`. Die Commit-Suche ist keine atomare HEAD-Abfrage; für parallele Änderungen vor jeder Codeänderung erneut prüfen.
