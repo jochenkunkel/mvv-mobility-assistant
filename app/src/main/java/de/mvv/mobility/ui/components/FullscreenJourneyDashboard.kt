@@ -129,8 +129,12 @@ fun FullscreenJourneyDashboard(
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.testTag("fullscreen_warning"))
         }
-        Button(onClick = onNavigate, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
-            .testTag("fullscreen_navigate")) { Text("Zum MVV-Einstiegspunkt navigieren") }
+        // Once boarding is confirmed, navigation back to the boarding stop is misleading.
+        // Keep the action available again immediately when confirmation is withdrawn.
+        if (!boardingConfirmed) {
+            Button(onClick = onNavigate, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
+                .testTag("fullscreen_navigate")) { Text("Zum MVV-Einstiegspunkt navigieren") }
+        }
         TextButton(onClick = onEndSession, modifier = Modifier.testTag("fullscreen_end_session")) {
             Text("Navigation beenden und Spur löschen")
         }
