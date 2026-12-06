@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 06.12.2026, 22:22 MEZ
+
+- **Repo-Stand:** Jüngster über Commit-Suche gefundener Commit `4a582814891d41d4562d4a418b1c60fc5a317d0a` (21:18 MEZ), davor `43df818` mit deterministischer In-Flight-GPS-Regression. README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, BOARDING-REGRESSION-EXECUTION, Issues und PRs erneut abgeglichen. Die Commit-Suche ist keine atomare Branch-HEAD-Abfrage.
+- **CI-Nachweisgrenze:** GitHub Combined Commit Status für `4a582814` liefert `statuses=[]`. Das bedeutet **weder bestanden noch fehlgeschlagen** und umfasst nicht zuverlässig GitHub-Actions-Check-Runs. Die Actions-Run-Seite #1023 (47696787484) war über die verfügbare Web-Abfrage nicht abrufbar. Daher bleibt die Ausführung des neuen In-Flight-Tests auf dem exakten SHA **unbestätigt**. Der vorherige belegte Fast-CI-Lauf #1022 für `f777a09` ist kein Nachweis für `43df818` oder `4a58281`.
+- **Priorisierte Testarbeit:** Erst Run #1023 anhand Run-SHA, Jobstatus und Unit-Test-XML prüfen; bei Fehlern die konkrete Assertion korrigieren. Danach API-35-`connectedDebugAndroidTest` für die vorhandenen Boarding-/Compose-Tests und den Bus-A→Fußweg→Bus-B-Pfad ausführen. In-Flight-Gate-Semantik: ein vor `stop()` angenommener Callback darf noch enden; nach `stop()` beginnende Fixes sind zu verwerfen. Strengere Stornierung nur bei fachlich belegtem Bedarf implementieren.
+- **Offen:** Acht Issues (insbesondere #22/#28/#29/#30), PRs #26/#27, Design-5-Referenz und S25-Praxistest. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Inhalte angenommen. **Keine lokalen Tests, keine neue Produktivcodeänderung, keine APK-/Installationsfreigabe.** Signing/Secrets unverändert.
+
+---
+
 ## Entwicklungsabgleich – 06.12.2026, 21:18 MEZ
 
 - **Code/Test:** Deterministische JVM-Regression für einen bereits laufenden GPS-Callback ergänzt: Synchronisationsbarriere hält den Callback nach Eintritt an; `stop()` deaktiviert weitere Angebote, während der bereits gestartete Callback nach Freigabe regulär enden darf. Diese ausdrücklich dokumentierte Gate-Semantik wird geprüft, **nicht** fälschlich als vollständige In-Flight-Stornierung ausgegeben. Commit `43df818c98c471c7710da0fbf1f0a7e04b04f591`.
