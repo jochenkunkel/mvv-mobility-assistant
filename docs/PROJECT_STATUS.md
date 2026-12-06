@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 06.12.2026, 21:18 MEZ
+
+- **Code/Test:** Deterministische JVM-Regression für einen bereits laufenden GPS-Callback ergänzt: Synchronisationsbarriere hält den Callback nach Eintritt an; `stop()` deaktiviert weitere Angebote, während der bereits gestartete Callback nach Freigabe regulär enden darf. Diese ausdrücklich dokumentierte Gate-Semantik wird geprüft, **nicht** fälschlich als vollständige In-Flight-Stornierung ausgegeben. Commit `43df818c98c471c7710da0fbf1f0a7e04b04f591`.
+- **Live-CI vor Änderung:** [Android CI #1022 / Run 47691097496](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47691097496) für exakt `f777a0935bfe0370d5e849c35e3c0d76ce026b32` erfolgreich; `preflight` und `build-and-test` erfolgreich, Emulator, beide Live-Probes und Release-Abnahme übersprungen. **Neue Regression noch nicht durch CI belegt**; Push-CI für Testcommit separat abwarten.
+- **Quellen:** README, AGENTS, Roadmap, PROJECT_STATUS, GPS-Gate und Tests, letzte Commits, offene Issues und PRs abgeglichen. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine neuen Inhalte behauptet.
+- **Nächster Schritt:** Push-CI des Testcommits einschließlich Testausführung nachweisen; dann prüfen, ob fachlich strengere In-Flight-Stornierung überhaupt benötigt wird, statt ohne Beleg die Semantik zu ändern. API-35-`connectedDebugAndroidTest`, S25- und MVV-Live-Abnahme bleiben offen. Signing/Secrets unverändert; **keine APK-/Installationsfreigabe**.
+
+---
+
 ## Entwicklungsabgleich – 06.12.2026, 20:22 MEZ
 
 - **CI für GPS-Lifecycle-Code bestätigt:** [Android CI #1021 / Run 47685213559](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47685213559) für exakt `f71ac012e8bf0507fce3cc7f910b81e923356a36`: `completed/success`. Einzeljobs geprüft: `preflight` und `build-and-test` erfolgreich; `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe`, `release-acceptance` übersprungen. Die zwei neuen JVM-Regressionen sind im Code vorhanden und fallen unter den erfolgreichen Build-and-Test-Job; separate Einzelergebnisse wurden nicht aus Test-XML geprüft. **Keine API-35-, Live-MVV-, S25- oder APK-Freigabe.**
