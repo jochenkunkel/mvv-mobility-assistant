@@ -1,3 +1,12 @@
+## Entwicklungs-Gate – 06.12.2026, 04:24 MEZ
+
+- **Abgleich:** README, AGENTS, DECISIONS, diese Roadmap, PROJECT_STATUS, BOARDING-REGRESSION-EXECUTION, offene Issues und PRs sowie letzte Commit-Suche geprüft. Letzter sichtbarer Commit vor diesem Eintrag: `d2f4bdd1cceffd971de647a37d06a7c1d0416ef6`. Vollständige Main-/Schedule-Chatverläufe sind hier nicht direkt lesbar; keine neuen Anforderungen daraus behauptet.
+- **Verifizierte CI:** [Android CI #1000, Run 47597946762](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47597946762) für exakt `d2f4bdd`: `completed/success`; `preflight` und `build-and-test` erfolgreich, `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe` und `release-acceptance` **skipped**. Damit **kein** Nachweis für die zehn API-35-Instrumentierungstests oder einen S25-/APK-Release.
+- **Konkreter nächster Testschritt (#30/#29):** Auf demselben SHA API-35-`connectedDebugAndroidTest` starten (berechtigter Actions-`workflow_dispatch` mit `test_level=release` oder lokaler API-35-Emulator). Fünf `FullscreenBoardingUiInstrumentedTest`- und fünf `BoardingLegacyTransitionTest`-Fälle anhand XML/Logs einzeln nachweisen; bei Fehlschlag Assertion, Fixture und Log dokumentieren, keine Tests abschwächen. Danach echte Activity-/ViewModel-Transitions Bus A → Fußweg → Bus B und verspätete GPS-Callbacks absichern.
+- **Ausführungsgrenze:** Die verfügbare GitHub-Verbindung bietet keinen manuellen Workflow-Dispatch; in diesem Durchgang keine lokale Emulator-Ausführung. Keine Produktivcodeänderung. PRs #26/#27 bleiben offen, Design-5-SVG und S25-Abnahme ausstehend; keine Signing-/Secrets-Änderung und **keine APK-/Installationsfreigabe**. CI für diesen Dokumentationscommit separat nachweisen.
+
+---
+
 ## Entwicklungs-Gate – 05.12.2026, 13:17 MEZ
 
 - **Live-Abgleich:** README, AGENTS, PROJECT_STATUS, UI_TESTPLAN, diese Roadmap, acht offene Issues (#21–#25, #28–#30), zwei offene PRs (#26/#27) und sechs jüngste Commits geprüft. Jüngster über Commit-Suche sichtbarer Commit: `bdedd9080e9994f94ce885342192d730348cd0f9` (nicht als atomare HEAD-Abfrage zu verstehen). Die vollständigen Main-/Schedule-Chats sind nicht direkt abrufbar; nur bereits belegte Anforderungen berücksichtigt.
