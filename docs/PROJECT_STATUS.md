@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 06.12.2026, 12:20 MEZ
+
+- **Aktueller verifizierter Push-CI-Beleg:** [Android CI #1010, Run 47638133262](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47638133262) für exakt `6d7545df204a920f7af6966f8f535fb736f7d5e4` ist `completed/success`. Jobs `preflight` und `build-and-test` erfolgreich; `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe`, `release-acceptance` **skipped**. Dieser Nachweis gilt nicht automatisch für den folgenden Dokumentationscommit.
+- **Testfortschritt:** Commit [2f5ed91](https://github.com/jochenkunkel/mvv-mobility-assistant/commit/2f5ed916ecbbd36fd1d5777096741734b0f2db83) ergänzt `returningToBusAfterWalkingRequiresFreshBoardingAndGeneration` in `BoardingLegacyTransitionTest.kt`. Damit sind nach bisherigem Stand sieben Boarding-Transition- und fünf Compose-Instrumentierungstests vorhanden (zwölf insgesamt), **nicht auf API 35 ausgeführt**. Der Test modelliert die Reaktivierung eines Busabschnitts, ist aber kein Nachweis eines real eintreffenden verspäteten Android-Location-Callbacks.
+- **Nächstes kleines Arbeitspaket:** Echte Callback-Eingangsstelle und Test-Fixture auf aktuellem `main` inspizieren; deterministischen stale-Callback-Test für Bus A → Fußweg → Bus B ergänzen. Anschließend `:app:connectedDebugAndroidTest` auf API 35 mit XML/Logs für genau denselben SHA ausführen. Bis dahin keine APK-/S25-Freigabe.
+- **Quellen-/Arbeitsgrenze:** README, Roadmap, Boarding-Testplan, Issues/PRs und jüngste Commits erneut abgeglichen; vollständige Main-/Schedule-Chats sind nicht direkt zugänglich. Kein Signing-/Secrets-Eingriff, kein PR-Merge. In diesem Durchgang ausschließlich Statuspflege; kein produktiver Code oder Test ausgeführt.
+
+---
+
 ## Entwicklungsabgleich – 06.12.2026, 10:17 MEZ
 
 - **Live-Stand:** `main` vor Änderung `06aa37709b27885e01e202227e85da19d3ebb478`; README, AGENTS, DECISIONS, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION, Android-Workflow, acht offene Issues und zwei offene PRs abgeglichen. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
