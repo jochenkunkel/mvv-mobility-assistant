@@ -187,4 +187,45 @@ class BoardingLegacyTransitionTest {
             }
         }
     }
+
+    @Test fun switchingFromConfirmedBusToWalkRevokesStaleGpsCallbackAcrossRotation() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val intent = Intent(context, MainActivity::class.java)
+            .putExtra("mein_weg_test_fixture", true)
+        ActivityScenario.launch<MainActivity>(intent).use { scenario ->
+            var staleGeneration = -1L
+            scenario.onActivity { activity ->
+                val session = ViewModelProvider(activity)[NavigationSessionViewModel::class.java]
+                val journey = session.journeys.single()
+                val bus = journey.steps.indexOfFirst { !it.walking }
+                val walk = journey.steps.indexOfFirst { it.walking }
+                assertTrue(bus >= 0)
+                assertTrue(walk >= 0)
+                session.activateNavigationLeg(journey, bus)
+                assertTrue(session.confirmActiveBoarding(journey, bus))
+                staleGeneration = session.activeLegState.generation
+                assertTrue(session.activeLegState.guardEnabled(true, staleGeneration))
+
+                // An explicit switch to walking must revoke the previous bus authorization.
+                session.activateNavigationLeg(journey, walk)
+                assertNull(session.confirmedBoarding)
+                assertFalse(session.isBoardingConfirmed(journey, bus))
+                assertFalse(session.activeLegState.guardEnabled(true, staleGeneration))
+                assertFalse(session.activeLegState.guardEnabled(
+                    true, session.activeLegState.generation))
+                assertFalse(session.confirmActiveBoarding(journey, bus))
+                assertFalse(session.confirmActiveBoarding(journey, walk))
+            }
+            scenario.recreate()
+            scenario.onActivity { activity ->
+                val session = ViewModelProvider(activity)[NavigationSessionViewModel::class.java]
+                val journey = session.journeys.single()
+                assertNull(session.confirmedBoarding)
+                assertFalse(session.activeLegState.guardEnabled(true, staleGeneration))
+                assertFalse(session.activeLegState.guardEnabled(
+                    true, session.activeLegState.generation))
+                assertNull(session.confirmedActiveTransitLeg(journey))
+            }
+        }
+    }
 }
