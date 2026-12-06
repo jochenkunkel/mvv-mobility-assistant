@@ -1,3 +1,11 @@
+## Entwicklungsabgleich – 06.12.2026, 20:22 MEZ
+
+- **CI für GPS-Lifecycle-Code bestätigt:** [Android CI #1021 / Run 47685213559](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47685213559) für exakt `f71ac012e8bf0507fce3cc7f910b81e923356a36`: `completed/success`. Einzeljobs geprüft: `preflight` und `build-and-test` erfolgreich; `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe`, `release-acceptance` übersprungen. Die zwei neuen JVM-Regressionen sind im Code vorhanden und fallen unter den erfolgreichen Build-and-Test-Job; separate Einzelergebnisse wurden nicht aus Test-XML geprüft. **Keine API-35-, Live-MVV-, S25- oder APK-Freigabe.**
+- **Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, jüngste Commits, offene Issues (insbesondere #29/#30), PRs #26/#27 und CI geprüft. Die vollständigen Main-/Schedule-Chats sind hier nicht direkt zugänglich; keine unbekannten Anforderungen behauptet.
+- **Nächstes konkretes Paket:** Deterministische In-Flight-Race-Regression für `ForegroundFixGate` mit Synchronisationsbarriere (Callback hat Annahmeprüfung bereits passiert, `stop()` tritt vor Auslieferung ein). Erst bei reproduziertem Fehler die Atomizität korrigieren; bestehende Filter nicht ändern. Zusätzlich `connectedDebugAndroidTest` auf API 35 mit XML/Logs für denselben SHA ausführen. Kein neuer Produktivcode in dieser Runde, keine Signing-/Secrets-Änderung, keine Installation.
+
+---
+
 ## Entwicklungsabgleich – 06.12.2026, 19:25 MEZ
 
 - **Code statt weiterer Testplanung:** Auf `main` wurden `ForegroundFixGate<T>` (ein unabhängiges AtomicBoolean pro Beobachtung), zwei JVM-Regressionstests für `stop(A) → verspäteter A-Fix verworfen → B-Fix akzeptiert` und die Verwendung des Gates sowohl für Provider- als auch Cache-Fixes in `CurrentLocationRepository.observeForeground` committed. Commits: `ab86f6f`, `274f895`, `95caa63`. Filter für Frische, Provider, Genauigkeit und GPS-Sprünge unverändert. **Keine Garantie für bereits vor `stop()` begonnene Callback-Ausführung**; das Interleaving bleibt eine separate, noch nicht implementierte Regression.
