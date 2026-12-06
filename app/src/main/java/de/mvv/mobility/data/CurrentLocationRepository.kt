@@ -10,7 +10,6 @@ import android.location.LocationListener
 import android.os.Looper
 import android.os.Build
 import android.os.SystemClock
-import java.util.concurrent.atomic.AtomicBoolean
 
 /** Foreground-only location helpers. No background tracking or persistence. */
 object CurrentLocationRepository {
@@ -143,11 +142,11 @@ object CurrentLocationRepository {
             onResult(null)
             return {}
         }
-        val active = AtomicBoolean(true)
+        val gate = ForegroundFixGate(onResult)
         val listener = LocationListener { fix ->
             // A provider can deliver an old cached position after registration.
             // Never forward it as a live foreground fix for route progress.
-            if (active.get() && isFreshFix(fix)) onResult(fix)
+            if (isFreshFix(fix)) gate.offer(fix)
         }
         val registered = mutableListOf<String>()
         for (provider in providers) {
@@ -193,9 +192,9 @@ object CurrentLocationRepository {
                 fixes.minByOrNull { ageMillis(it) ?: Long.MAX_VALUE }
             }
         }
-        if (cached != null && active.get()) onResult(cached)
+        if (cached != null) gate.offer(cached)
         val stop: () -> Unit = {
-            if (active.getAndSet(false)) {
+            if (gate.stop()) {
                 try {
                     manager.removeUpdates(listener)
                 } catch (_: SecurityException) {
