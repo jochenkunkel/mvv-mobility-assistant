@@ -1,3 +1,11 @@
+## Entwicklungsabgleich – 07.12.2026, 00:22 MEZ
+
+- **GitHub-Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, letzte sechs Commits, offene Issues und PRs geprüft. Letzter per Commit-Suche sichtbarer Commit vor diesem Eintrag: `31bec3873a3466918e0dec5a067be01ee9bce4d6`; keine atomare HEAD-Garantie. Main-/Schedule-Chatverläufe sind nicht direkt lesbar; keine unbekannten Anforderungen übernommen.
+- **Neuer exakter CI-Nachweis:** [Android CI #1026 / Run 47709686611](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47709686611) für `31bec3873a3466918e0dec5a067be01ee9bce4d6` ist `completed/success`. Jobs `preflight` und `build-and-test` erfolgreich (Unit-Test-/APK- und Lint-Schritte erfolgreich); `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe` und `release-acceptance` **skipped**. Artefakt `mein-weg-debug-apk-not-update-guaranteed` vorhanden; kein Installationsnachweis. Einzelne GPS-Test-XML-Ergebnisse nicht geprüft.
+- **Nächster Test-Gate:** Für denselben Code-SHA die Test-XML der GPS-In-Flight-Regression auswerten, anschließend API-35-`connectedDebugAndroidTest` mit Boarding-/Compose-XML ausführen und Bus A → Fußweg → Bus B auf echtem S25 prüfen. Keine Änderungen an Signing/Secrets; keine APK-/S25-Freigabe. Diese Runde: belegte CI-Prüfung und Dokumentationspflege, keine Produktivcodeänderung.
+
+---
+
 ## Entwicklungsabgleich – 06.12.2026, 22:22 MEZ
 
 - **Repo-Stand:** Jüngster über Commit-Suche gefundener Commit `4a582814891d41d4562d4a418b1c60fc5a317d0a` (21:18 MEZ), davor `43df818` mit deterministischer In-Flight-GPS-Regression. README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, BOARDING-REGRESSION-EXECUTION, Issues und PRs erneut abgeglichen. Die Commit-Suche ist keine atomare Branch-HEAD-Abfrage.
