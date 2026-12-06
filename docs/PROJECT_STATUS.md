@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 06.12.2026, 02:20 MEZ
+
+- **Live-Quellen:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, BOARDING-REGRESSION-EXECUTION, PROJECT_STATUS, acht offene Issues und zwei offene PRs (#26/#27) geprüft. Commit-Suche lieferte zuletzt ältere Treffer (bis 04.12.); deren Reihenfolge ist **kein** verlässlicher aktueller `main`-HEAD-Nachweis. Main-/Schedule-Chattranskripte sind nicht direkt zugänglich; keine unbekannten Anforderungen angenommen.
+- **Neuer verifizierter CI-Beleg:** [Android CI #998 / Run 47587158954](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47587158954) für **exakt `d8374cdb3bd9b835dd6ac35bd97a912ca2815314`**, `completed/success`. Einzeljobs `preflight` und `build-and-test` erfolgreich; `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe`, `release-acceptance` **skipped**. Keine API-35-, Live-Daten-, S25- oder Installationsfreigabe daraus ableiten.
+- **Präzises nächstes Testpaket:** Die fünf `FullscreenBoardingUiInstrumentedTest`-Szenarien und fünf `BoardingLegacyTransitionTest`-Szenarien auf **demselben festgehaltenen SHA** unter API 35 ausführen und Test-XML/Logs samt Jobstatus sichern. Danach als separates Integrationspaket: echter ViewModel-/Activity-Übergang Bus A → Fußweg → Bus B, Rücknahme, unbekannte Ausstiegszeit und echter Minuten-Tick. Vor Codeänderungen tatsächliche Aufrufer und Journey-Key-Zuordnung lesen; #29/#22/#28 bleiben P0.
+- **Dokumentationsrisiko:** `BOARDING-REGRESSION-EXECUTION.md` behauptet noch, `MainActivity` verwende den Legacy-Boarding-Pfad; der spätere dokumentierte Review vom 05.12. meldet dagegen `activateNavigationLeg`/`confirmActiveBoarding` im Dashboard-Callback. Dieser Widerspruch ist vor einem Eingriff am aktuellen Quelltext aufzulösen; **keinen** Legacy-Refactor allein aus dem alten Satz ableiten.
+- **Arbeitsgrenze:** Nur dokumentierter CI-/Risikoabgleich; keine lokale Testausführung und keine Produktivcodeänderung. Der neue Dokumentationscommit hat bis zur separaten Prüfung keinen eigenen CI-Beleg. Kein Signing-/Secrets-Eingriff, keine APK-Freigabe.
+
+---
+
 ## Entwicklungsabgleich – 06.12.2026, 01:20 MEZ
 
 - **Live-Quellen:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, BOARDING-REGRESSION-EXECUTION, PROJECT_STATUS, acht offene Issues, zwei PRs (#26/#27) und sechs jüngste Commits erneut geprüft. `docs/UI_TESTPLAN.md` ist unter diesem Pfad nicht vorhanden (404); keine Dokumentinhalte angenommen. Vollständige Main-/Schedule-Transkripte nicht direkt zugänglich; bekannte Anforderungen nur aus Repository und überliefertem Kontext.
