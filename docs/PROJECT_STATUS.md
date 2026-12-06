@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 06.12.2026, 07:25 MEZ
+
+- **Quellen:** README, AGENTS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, BOARDING-REGRESSION-EXECUTION, offene Issues (#21–#25, #28–#30), PRs #26/#27 und letzte Commit-Suche erneut abgeglichen. Die vollständigen Main-/Schedule-Chats sind nicht direkt abrufbar; keine neuen Anforderungen daraus verifiziert.
+- **Neuer exakter CI-Nachweis:** [Android CI #1003, Run 47612750335](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47612750335) für `06b4d9635af7336dd3f10c550f78a04dc361779c`: `completed/success`. Jobs `preflight` und `build-and-test` erfolgreich; `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe`, `release-acceptance` **skipped**. Ein grüner Push-Build ersetzt keine API-35- oder S25-Abnahme.
+- **Umsetzungsentscheidung:** Kein weiteres ungetestetes Boarding-Refactoring nur aus Dokumentationsannahmen. Nächstes kleines Codepaket: deterministischer Activity-/ViewModel-Regressionstest für Bus A → Fußweg → Bus B, der die Boarding-Bestätigung von A bei Aktivierung von B nicht wiederverwendet und verspätete A-GPS-Callbacks ignoriert. Vorher echte Journey-Key- und Generation-Implementierung inspizieren. Danach API-35-Ausführung mit XML und Logbelegen für den identischen SHA.
+- **Blockade:** GitHub-Verbindung hat keinen `workflow_dispatch`-Start; kein lokaler API-35-Emulator verfügbar. Deshalb keine instrumentierten Tests ausgeführt und keine APK-/Installationsfreigabe. PRs #26/#27 nicht gemergt; Signing/Secrets unverändert. CI dieses neuen Dokumentationscommits ist gesondert nachzuweisen.
+
+---
+
 ## Entwicklungsabgleich – 06.12.2026, 06:22 MEZ
 
 - **Live-Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, design/UI_TESTPLAN.md, BOARDING-REGRESSION-EXECUTION, offene Issues/PRs und letzte Commits geprüft. Jüngster über Commit-Suche gefundener SHA: `3d83a21483a9d1944328b00ad676c8e581f01353`. Vollständige Main-/Schedule-Chattranskripte nicht direkt zugänglich; keine unbekannten Anforderungen behauptet.
