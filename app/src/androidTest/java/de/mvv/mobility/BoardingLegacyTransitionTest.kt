@@ -228,4 +228,39 @@ class BoardingLegacyTransitionTest {
             }
         }
     }
+
+    @Test fun returningToBusAfterWalkingRequiresFreshBoardingAndGeneration() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val intent = Intent(context, MainActivity::class.java)
+            .putExtra("mein_weg_test_fixture", true)
+        ActivityScenario.launch<MainActivity>(intent).use { scenario ->
+            scenario.onActivity { activity ->
+                val session = ViewModelProvider(activity)[NavigationSessionViewModel::class.java]
+                val journey = session.journeys.single()
+                val bus = journey.steps.indexOfFirst { !it.walking }
+                val walk = journey.steps.indexOfFirst { it.walking }
+                assertTrue(bus >= 0)
+                assertTrue(walk >= 0)
+
+                session.activateNavigationLeg(journey, bus)
+                assertTrue(session.confirmActiveBoarding(journey, bus))
+                val oldGeneration = session.activeLegState.generation
+
+                session.activateNavigationLeg(journey, walk)
+                assertFalse(session.activeLegState.guardEnabled(true, oldGeneration))
+                session.activateNavigationLeg(journey, bus)
+                val newGeneration = session.activeLegState.generation
+
+                // Returning to the same leg must not silently restore its old boarding.
+                assertTrue(newGeneration != oldGeneration)
+                assertNull(session.confirmedBoarding)
+                assertFalse(session.isBoardingConfirmed(journey, bus))
+                assertFalse(session.activeLegState.guardEnabled(true, oldGeneration))
+                assertFalse(session.activeLegState.guardEnabled(true, newGeneration))
+                assertTrue(session.confirmActiveBoarding(journey, bus))
+                assertTrue(session.activeLegState.guardEnabled(true, newGeneration))
+                assertFalse(session.activeLegState.guardEnabled(true, oldGeneration))
+            }
+        }
+    }
 }
