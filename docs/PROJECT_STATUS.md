@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 06.12.2026, 06:22 MEZ
+
+- **Live-Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, design/UI_TESTPLAN.md, BOARDING-REGRESSION-EXECUTION, offene Issues/PRs und letzte Commits geprüft. Jüngster über Commit-Suche gefundener SHA: `3d83a21483a9d1944328b00ad676c8e581f01353`. Vollständige Main-/Schedule-Chattranskripte nicht direkt zugänglich; keine unbekannten Anforderungen behauptet.
+- **Neuer CI-Beleg:** [Android CI #1002, Run 47607563711](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47607563711) für `3d83a21` ist `completed/success`. Einzeljobs: `preflight` und `build-and-test` erfolgreich; `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe`, `release-acceptance` **skipped**. Kein API-35-, Live-MVV-, S25- oder APK-Freigabenachweis.
+- **Konkretes nächstes Testpaket:** API-35-Run für den zu prüfenden SHA mit `test_level=release` oder lokal `gradle --no-daemon :app:connectedDebugAndroidTest`; fünf `FullscreenBoardingUiInstrumentedTest` und fünf `BoardingLegacyTransitionTest` einzeln per XML/Logs verifizieren. Danach separate E2E-Fixture mit Bus A → Fußweg → Bus B: Boarding A bestätigt, Fußetappe setzt Transit-Guard zurück, Boarding B braucht neue Bestätigung, verspäteter A-GPS-Callback darf B nicht beeinflussen, Rotation erhält nur gültigen Zustand. Diese E2E-Abdeckung ist **noch nicht implementiert/nachgewiesen**.
+- **Grenze:** Über diese GitHub-Verbindung kein manueller `workflow_dispatch` verfügbar; kein lokaler API-35-Emulator in diesem Lauf. Keine Produktivcodeänderung oder Testausführung. PRs #26/#27 bleiben offen; Signing/Secrets unverändert; **keine APK-/S25-Freigabe**. CI für diesen Dokumentationscommit erst nach Push prüfen.
+
+---
+
 ## Entwicklungsabgleich – 06.12.2026, 02:20 MEZ
 
 - **Live-Quellen:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, BOARDING-REGRESSION-EXECUTION, PROJECT_STATUS, acht offene Issues und zwei offene PRs (#26/#27) geprüft. Commit-Suche lieferte zuletzt ältere Treffer (bis 04.12.); deren Reihenfolge ist **kein** verlässlicher aktueller `main`-HEAD-Nachweis. Main-/Schedule-Chattranskripte sind nicht direkt zugänglich; keine unbekannten Anforderungen angenommen.
