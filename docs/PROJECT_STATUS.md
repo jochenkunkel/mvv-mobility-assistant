@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 06.12.2026, 19:25 MEZ
+
+- **Code statt weiterer Testplanung:** Auf `main` wurden `ForegroundFixGate<T>` (ein unabhängiges AtomicBoolean pro Beobachtung), zwei JVM-Regressionstests für `stop(A) → verspäteter A-Fix verworfen → B-Fix akzeptiert` und die Verwendung des Gates sowohl für Provider- als auch Cache-Fixes in `CurrentLocationRepository.observeForeground` committed. Commits: `ab86f6f`, `274f895`, `95caa63`. Filter für Frische, Provider, Genauigkeit und GPS-Sprünge unverändert. **Keine Garantie für bereits vor `stop()` begonnene Callback-Ausführung**; das Interleaving bleibt eine separate, noch nicht implementierte Regression.
+- **Abgleich:** README, AGENTS, Roadmap, DECISIONS, Projektstatus, Quellcode, offene Issues #29/#30 und PRs #26/#27 sowie jüngste Commits geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Chat-Inhalte übernommen.
+- **CI-Grenze:** Android CI #1017 (Run 47678843044) für `11344ca`: `completed/success`; `preflight` und `build-and-test` erfolgreich, API-35-Emulator, beide Live-Probes und Release-Abnahme übersprungen. Für die neuen Commits ist die CI-Prüfung gesondert abzuwarten; **JVM-Tests wurden in diesem Durchgang nicht lokal ausgeführt**. Keine APK-/S25-Freigabe.
+- **Nächster Schritt:** CI für `95caa63` prüfen, gegebenenfalls Build-/Testfehler beheben, anschließend API-35-`connectedDebugAndroidTest` und kontrollierte In-Flight-Callback-Race nachweisen. Signing/Secrets unverändert.
+
+---
+
 ## Entwicklungsabgleich – 06.12.2026, 18:23 MEZ
 
 - **Live-HEAD:** `69b1d17c4d91f84746282acb4813022c2ea2a56f` (vor dieser Statuspflege). [Android CI #1016 / Run 47673002906](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47673002906) ist für **exakt diesen SHA** `completed/success`. Jobs separat gelesen: `preflight` und `build-and-test` erfolgreich; `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe` und `release-acceptance` **skipped**. Keine API-35-, Live-Daten-, S25- oder APK-Freigabe.
