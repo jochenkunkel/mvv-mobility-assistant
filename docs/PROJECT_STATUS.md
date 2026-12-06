@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 06.12.2026, 01:20 MEZ
+
+- **Live-Quellen:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, BOARDING-REGRESSION-EXECUTION, PROJECT_STATUS, acht offene Issues, zwei PRs (#26/#27) und sechs jüngste Commits erneut geprüft. `docs/UI_TESTPLAN.md` ist unter diesem Pfad nicht vorhanden (404); keine Dokumentinhalte angenommen. Vollständige Main-/Schedule-Transkripte nicht direkt zugänglich; bekannte Anforderungen nur aus Repository und überliefertem Kontext.
+- **Exakter neuer CI-Nachweis:** [Android CI #997 / Run 47581891166](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47581891166) für `58dc830f52a56dbd8bcb67f9acf7859bbda88be0`: `completed/success` am 05.12.2026, 23:23 UTC. Einzeljobs `preflight` und `build-and-test` erfolgreich; `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe`, `release-acceptance` **skipped**. Damit **kein** Nachweis einer Ausführung der fünf Compose- und fünf Boarding-Transition-Instrumentierungstests.
+- **Nächstes ausführbares Arbeitspaket:** Berechtigten Android-CI-`workflow_dispatch` mit `test_level=release` auf exakt festgehaltenem SHA oder lokalen API-35-Emulator nutzen; `:app:connectedDebugAndroidTest` und Test-XML/Logs pro Testklasse sichern. Anschließend tatsächlichen Activity-/ViewModel-Übergang Bus A → Fußweg → Bus B, Rücknahme und echte Countdown-Minutenänderung absichern. P0 #29 (Journey-Key), #22 (GPS) und #28 (Provider-Races) bleiben offen. Design-5-Referenz und S25-Abnahme weiterhin ausstehend.
+- **Grenze:** Dieser Lauf hat CI-Jobs geprüft und die Übergabe aktualisiert, aber keinen Emulator gestartet und keinen Produktivcode geändert. Die Connectoraktionen erlauben keinen neuen Workflow-Dispatch. Dieser Dokumentationscommit hat bis zu einer erneuten Prüfung **keinen eigenen CI-Nachweis**. Keine APK-Installationsfreigabe, keine Signing-/Secrets-Änderungen.
+
+---
+
 ## Entwicklungsabgleich – 06.12.2026, 00:20 MEZ
 
 - **Quellen:** Live-Repository, README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, Boarding-Abnahmeplan, acht offene Issues (#21–#25, #28–#30), zwei offene PRs (#26/#27) und letzte acht Commits geprüft. Jüngster über Commit-Suche sichtbarer SHA: `b4133f422ab06158773654196ab55284ecf6613b`. Vollständige Main-/Schedule-Chattranskripte nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
