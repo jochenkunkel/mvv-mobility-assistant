@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 06.12.2026, 09:16 MEZ
+
+- **Quellen:** README, AGENTS, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION, aktueller Instrumentierungstest, offene Issues und PRs #26/#27 abgeglichen. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen behauptet.
+- **Wichtige CI-Korrektur:** [Android CI #1005, Run 47622318034](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47622318034) ist **nicht erfolgreich**: Jobs `preflight`, `build-and-test`, `emulator-smoke-test` und `release-acceptance` haben `conclusion=cancelled`; MVV-Live-Probes sind `skipped`. Einzelne Preflight-Schritte waren erfolgreich, aber das ist kein grüner Gesamtlauf. Ursache der Stornierung ist aus Jobstatus allein nicht gesichert; Workflow-Concurrency bzw. nachfolgende Runs erst anhand Run-Metadaten/Logs klären.
+- **Codeabgleich:** `BoardingLegacyTransitionTest.kt` enthält auf dem aktuell gelesenen Default-Branch **sechs** Testmethoden, einschließlich `switchingFromConfirmedBusToWalkRevokesStaleGpsCallbackAcrossRotation`. Die bisherigen Dokumente nennen noch fünf. Dieser sechste Test prüft Guard/Generation und Activity-Recreation beim Wechsel Bus→Fußweg, **nicht** einen echten asynchronen GPS-Callback oder den anschließenden Bus B. Für Bus B ist ein separates Fixture mit zwei Transit-Etappen erforderlich; vor Implementierung die Test-Journey prüfen.
+- **Nächster Schritt:** Aktuellen SHA und nachfolgenden CI-Lauf exakt verifizieren; API-35-Run für **sechs** Boarding-Transition-Tests plus fünf Compose-Tests ausführen und XML/Logs sichern. Danach Bus A→Fußweg→Bus B mit neuer Boarding-Bestätigung und stale GPS-Callback am realen Callback-Eingang ergänzen. Keine APK-/S25-Freigabe, keine Signing-/Secrets-Änderung.
+
+---
+
 ## Entwicklungsabgleich – 06.12.2026, 07:25 MEZ
 
 - **Quellen:** README, AGENTS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, BOARDING-REGRESSION-EXECUTION, offene Issues (#21–#25, #28–#30), PRs #26/#27 und letzte Commit-Suche erneut abgeglichen. Die vollständigen Main-/Schedule-Chats sind nicht direkt abrufbar; keine neuen Anforderungen daraus verifiziert.
