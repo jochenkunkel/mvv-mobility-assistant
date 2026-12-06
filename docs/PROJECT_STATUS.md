@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 06.12.2026, 10:17 MEZ
+
+- **Live-Stand:** `main` vor Änderung `06aa37709b27885e01e202227e85da19d3ebb478`; README, AGENTS, DECISIONS, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION, Android-Workflow, acht offene Issues und zwei offene PRs abgeglichen. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
+- **CI-Korrektur gegenüber 09:16:** [Android CI #1007](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47627087959) ist für **genau `06aa377`** `completed/success`: `preflight` und `build-and-test` erfolgreich, `emulator-smoke-test`, beide MVV-Live-Probes und `release-acceptance` **skipped**. Auch [#1006](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47622326947) für `a9e8d7d` erfolgreich mit denselben Skip-Grenzen. [#1005](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47622318034) für `6c63c39` bleibt **cancelled**, nicht failed/success; der nachfolgende Push-Run ist mit der konfigurierten `cancel-in-progress`-Policy vereinbar, aber der genaue Cancel-Auslöser wurde nicht per Log nachgewiesen. Nicht erneut als ungeklärten Build-Fehler interpretieren.
+- **Testlücke:** Sechs `BoardingLegacyTransitionTest`-Fälle und fünf `FullscreenBoardingUiInstrumentedTest`-Fälle (insgesamt elf) vorhanden, aber **kein API-35-Ausführungsnachweis**. Der sechste Test modelliert Generation/Rotation beim Bus→Fußweg-Wechsel, jedoch weder einen tatsächlich verspätet eintreffenden Location-Callback noch Bus B. Für die nächste kleine Codeänderung zuerst die reale Journey-Fixture, Callback-Einspeisung und Activity-/ViewModel-Methoden auf `main` lesen; danach Bus A→Fußweg→Bus B mit neuer Boarding-Bestätigung und stale Callback als deterministischen Test ergänzen. Keine Behauptung, dass dieser Test bereits implementiert sei.
+- **Freigabegrenze:** Manueller `workflow_dispatch` mit `test_level=release` ist in dieser Verbindung nicht als Schreibaktion verfügbar. Ohne API-35-XML/Logs, Live-Probes und S25-Abnahme **keine APK-/Installationsfreigabe**. Keine Änderungen an Signing/Secrets oder PRs #26/#27. CI für diesen neuen Dokumentationscommit separat prüfen.
+
+---
+
 ## Entwicklungsabgleich – 06.12.2026, 09:16 MEZ
 
 - **Quellen:** README, AGENTS, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION, aktueller Instrumentierungstest, offene Issues und PRs #26/#27 abgeglichen. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen behauptet.
