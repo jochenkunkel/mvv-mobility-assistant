@@ -1,3 +1,11 @@
+## Quellcode- und CI-Abgleich – 06.12.2026, 03:22 MEZ
+
+- **Quellcodebeleg:** GitHub-Code-Suche auf `207259a3b34880542013b45e6c619f2fb5bf2b3f` bestätigt die beiden Aufrufe `activateNavigationLeg(chosen, candidateBoardingIndex)` und `confirmActiveBoarding(chosen, candidateBoardingIndex)` in `app/src/main/java/de/mvv/mobility/MainActivity.kt`. Die frühere pauschale Legacy-Aussage im Abschnitt „Offene Codeintegration“ ist daher als historisch markiert. Nicht nachgewiesen sind die vollständige GPS-Callback-Generation und der Bus-A→Fußweg→Bus-B-End-to-End-Pfad.
+- **CI-Beleg:** [Android CI #999 / Run 47592405758](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47592405758) für exakt `207259a` ist `completed/success`; `preflight` und `build-and-test` erfolgreich, `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe`, `release-acceptance` übersprungen. Keine Ausführung der zehn instrumentierten Tests nachgewiesen.
+- **Nächster Schritt:** Fünf `FullscreenBoardingUiInstrumentedTest`- und fünf `BoardingLegacyTransitionTest`-Szenarien auf API 35 mit XML/Logs auf identischem SHA ausführen; danach GPS-Callback-Generation und echte Activity-/ViewModel-Transitions separat testen. Kein APK-/S25-Gate erfüllt, keine Signing-/Secrets-Änderung. Dieser Dokumentationscommit hat noch keinen eigenen CI-Beleg.
+
+---
+
 # Boarding-/GPS-Regression: ausführbarer Abnahmeplan (#22, #29)
 
 Stand: 2026-12-01 09:23 MEZ. **Kein Testlauf ist durch dieses Dokument belegt.**
@@ -17,7 +25,7 @@ Stand: 2026-12-01 09:23 MEZ. **Kein Testlauf ist durch dieses Dokument belegt.**
 
 ## Offene Codeintegration
 
-`MainActivity` verwendet nach bisherigem Review weiterhin den Legacy-Boarding-Pfad. Vor einem Austausch alle Aufrufer von `confirmBoarding`, `isBoardingConfirmed`, `resolveRideGpsStatus` und `activateNavigationLeg` gemeinsam prüfen. Die kanonische Journey-ID darf nicht allein aus `toString()` oder der Objektidentität abgeleitet werden. Aktive Etappe, Boarding, Callback-Generation, GPS-Hysterese und Dashboard müssen denselben validierten Zustand verwenden. Regressionen für A → Fußweg → B und Rückwechsel gehören zur Abnahme.
+Historischer Befund (inzwischen überholt): `MainActivity` verwendete zuvor den Legacy-Boarding-Pfad. Der Quellcode auf `207259a` zeigt im Dashboard-Callback bereits `session.activateNavigationLeg(chosen, candidateBoardingIndex)` und `session.confirmActiveBoarding(chosen, candidateBoardingIndex)`. Dies belegt die konkrete Callback-Migration, **nicht** die vollständige GPS-/Etappenintegration. Vor weiteren Änderungen alle Aufrufer von `confirmBoarding`, `isBoardingConfirmed`, `resolveRideGpsStatus` und `activateNavigationLeg` gemeinsam prüfen. Die kanonische Journey-ID darf nicht allein aus `toString()` oder der Objektidentität abgeleitet werden. Aktive Etappe, Boarding, Callback-Generation, GPS-Hysterese und Dashboard müssen denselben validierten Zustand verwenden. Regressionen für A → Fußweg → B und Rückwechsel gehören zur Abnahme.
 
 ## Konkret zu prüfende Testmethoden
 
@@ -43,7 +51,7 @@ Stand: 2026-12-01 09:23 MEZ. **Kein Testlauf ist durch dieses Dokument belegt.**
 ## Aktualisierung 05.12.2026, 22:25 MEZ – aktuelle CI und Boarding-UI-Gates
 
 - **Aktueller Ausgangs-HEAD:** `821d1d94739eed5763d4dae40cb27abb7d44619c`. [Android CI Run 47565044061](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47565044061) für **genau diesen SHA** ist `completed/success`. Einzeljobs: `preflight` und `build-and-test` **success**; `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe` und `release-acceptance` **skipped**. Dieser Run führt die Android-Instrumentierung **nicht** aus.
-- **Zusätzliche offene Abnahme #30:** Die inzwischen vier implementierten instrumentierten Compose-Regressionen für Einstieg, Countdown, unbekannte Ausstiegszeit und Rücknahme müssen auf API 35 **tatsächlich ausgeführt** und im Testreport einzeln identifiziert werden. Nicht aus dem erfolgreichen JVM-/Build-Gate auf die Ausführung dieser Tests schließen. Die fünf oben genannten `BoardingLegacyTransitionTest`-Szenarien ebenfalls ausführen.
+- **Zusätzliche offene Abnahme #30:** Die inzwischen fünf implementierten instrumentierten Compose-Regressionen für Einstieg, Countdown, unbekannte Ausstiegszeit und Rücknahme müssen auf API 35 **tatsächlich ausgeführt** und im Testreport einzeln identifiziert werden. Nicht aus dem erfolgreichen JVM-/Build-Gate auf die Ausführung dieser Tests schließen. Die fünf oben genannten `BoardingLegacyTransitionTest`-Szenarien ebenfalls ausführen.
 - **Korrektur zum historischen Abschnitt „Offene Codeintegration“:** Der zuvor dort beschriebene pauschale Legacy-`MainActivity`-Pfad ist überholt. Der in `docs/PROJECT_STATUS.md` dokumentierte Dashboard-Callback aktiviert bereits `session.activateNavigationLeg(chosen, candidateBoardingIndex)` und ruft anschließend `session.confirmActiveBoarding(chosen, candidateBoardingIndex)` auf. Vor Änderungen die **aktuellen** Aufrufstellen neu lesen; kein blindes erneutes Migrieren. Der durchgängige E2E-Nachweis (Bus A → Fußweg → Bus B, Journey-Wechsel, Rotation, GPS-Callback-Generation) fehlt trotzdem.
 - **Ausführung:** Mit berechtigtem `workflow_dispatch(test_level=release)` auf exakt dem zu prüfenden SHA oder lokalem API-35-Emulator `gradle --no-daemon :app:connectedDebugAndroidTest`; Test-XML, SHA, Run-ID, einzelne Jobresultate und Screenshots festhalten. Die verfügbare GitHub-Verbindung konnte den manuellen Workflow bisher nicht starten. Das ist eine Ausführungs-/Berechtigungsgrenze, **kein** Beleg für defekte Tests.
 - **Freigabe:** Bis Emulator- und S25-Abnahme ausdrücklich **NEIN**. Signing/Secrets nicht ändern; PRs #26/#27 nicht ungeprüft mergen.
