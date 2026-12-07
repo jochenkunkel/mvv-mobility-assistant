@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 07.12.2026, 06:21 MEZ
+
+- **Konkreter Einzeltestnachweis statt bloßer Build-Meldung:** JUnit-ZIP des erfolgreichen [Android-CI #1032](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47741402726), Artefakt-ID `16026346556`, tatsächlich heruntergeladen und 36 ZIP-Einträge lokal als XML ausgewertet. `TEST-de.mvv.mobility.data.ForegroundFixGateTest.xml` meldet **3 Tests, 0 Failures, 0 Errors, 0 Skips**: `stoppingOneObserverDoesNotDisableAnother`, `stoppedObserverCannotDeliverToNewObserver`, `inFlightCallbackMayFinishAfterStopButNoLaterOfferIsDelivered`. Das belegt die ausdrücklich gewählte In-Flight-Semantik; es belegt keine strengere Callback-Stornierung. Über alle ausgewerteten XML-Suites: 261 Testeinträge, 0 Failures, 0 Errors, 0 Skips (Zählung nach Suite-Metadaten; mögliche Aggregation/Duplikate nicht als 261 einzigartige Tests behaupten).
+- **Folge-CI:** [Android-CI #1033](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47748792230) für `b8924222e6d5227bded6098fb65c1da21f94927a` meldet `completed/success`; API-35-Emulator-/MVV-Live- und S25-Abnahme weiterhin separat nachweisen. Dieser Dokumentationscommit hat noch keinen eigenen CI-Nachweis.
+- **Quellenabgleich:** README, DECISIONS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, offene Issues (insbesondere #22/#28/#29/#30), PRs #26/#27 und Commit-Suche erneut geprüft. Commit-Suche zeigte teils ältere Treffer, daher nicht als atomaren HEAD-Nachweis verwendet. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Anforderungen übernommen.
+- **Nächste Priorität:** API-35-`connectedDebugAndroidTest` auf fixiertem SHA ausführen und Boarding-/Compose-XML (einschließlich Bus A → Fußweg → Bus B) namentlich auswerten. Kein Workflow-Dispatch über den GitHub-Connector; bis zur Ausführung kein Emulator-/S25-/APK-Freigabenachweis. Signing und Secrets unverändert.
+
+---
+
 ## Entwicklungsabgleich – 07.12.2026, 04:17 MEZ
 
 - **CI #1030:** [Run 47734514347](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47734514347) für `35d14a43b0c6960031993b0477f1a8f7ae8bf1af` wurde `completed/cancelled` (kein Test-Erfolgsnachweis). Separater Preflight-Diagnostiklauf #30 war erfolgreich.
