@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 07.12.2026, 02:22 MEZ
+
+- **Neue CI-Verifikation:** [Android CI #1028 / Run 47721381540](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47721381540) für exakt `48c793e3baac65b9fd659982e8974b3883a8000b`: `completed/success`. Jobs `preflight` und `build-and-test` erfolgreich, einschließlich Unit-Test-/Debug-APK-, Signatur-Metadaten- und Lint-Schritt. `emulator-smoke-test`, beide MVV-Live-Probes und `release-acceptance` **skipped**.
+- **Artefaktgrenze:** Debug-APK-Artefakt `16017562355` (10.712.267 Bytes) vorhanden; kein API-35-, S25- oder Installationsnachweis. Einzelne GPS-Test-XML-Ergebnisse weiterhin nicht eingesehen; der erfolgreiche Sammelschritt darf nicht als namentlicher Einzeltestnachweis bezeichnet werden.
+- **Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, BOARDING-REGRESSION-EXECUTION, Issues und PRs sowie sechs letzte Commits geprüft. PRs #26/#27 bleiben offen. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
+- **Nächstes umsetzbares Paket:** Die CI-Test-XML für `ForegroundFixGate` und die In-Flight-Regression im Build-Job sichern/prüfen; danach API-35-`connectedDebugAndroidTest` auf exakt demselben SHA mit den Boarding-/Compose-XML ausführen und Bus A → Fußweg → Bus B auf dem S25 testen. Kein Workflow-Dispatch über den hier verfügbaren GitHub-Connector; keine Emulator-Ausführung in dieser Runde. **Keine APK-/S25-Freigabe**, Signing/Secrets unverändert. Dieser Dokumentationscommit hat noch keinen eigenen CI-Nachweis.
+
+---
+
 ## Entwicklungsabgleich – 07.12.2026, 00:22 MEZ
 
 - **GitHub-Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, PROJECT_STATUS, letzte sechs Commits, offene Issues und PRs geprüft. Letzter per Commit-Suche sichtbarer Commit vor diesem Eintrag: `31bec3873a3466918e0dec5a067be01ee9bce4d6`; keine atomare HEAD-Garantie. Main-/Schedule-Chatverläufe sind nicht direkt lesbar; keine unbekannten Anforderungen übernommen.
