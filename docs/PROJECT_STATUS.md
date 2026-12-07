@@ -1,3 +1,11 @@
+## Entwicklungsabgleich – 07.12.2026, 12:24 MEZ
+
+- **Neu bestätigter Push-CI-Nachweis:** [Android CI #1037 / Run 47798711870](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47798711870) für Commit `cb539a481d785a95dbdb633cece87f1373b5f874` meldet `completed/success` (Workflow-Gesamtstatus). Einzeljobs und JUnit-XML dieses Runs wurden in diesem Durchgang nicht ausgewertet; insbesondere kein Nachweis für API-35-Instrumentierung, MVV-Live-Probes oder S25. Keine Installationsfreigabe.
+- **Quellenabgleich:** README, AGENTS, DECISIONS, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION, Android-CI-Workflow, acht offene Issues, zwei offene PRs (#26/#27) und sechs jüngste Commit-Suchtreffer geprüft. Jüngster Suchtreffer `cb539a4` (Suche ist kein atomarer Branch-HEAD-Beleg). Die vollständigen Chats Main/Schedule sind nicht direkt lesbar; keine unbekannten Anforderungen behauptet.
+- **Nächstes wirksames Arbeitspaket:** API-35-`connectedDebugAndroidTest` auf fixiertem SHA ausführen und alle zehn Boarding-/Compose-Szenarien anhand XML einzeln belegen. Danach #22 Bus A → Fußweg → Bus B mit verspäteten GPS-Callbacks und #29 Journey-Identität prüfen. Der verfügbare Connector bietet keinen manuellen Workflow-Dispatch; kein lokaler API-35-Emulator verfügbar. Diesmal keine Codeänderung oder lokal ausgeführten Tests; Signing/Secrets unverändert. **Keine APK-/S25-Freigabe.** Dieser Dokumentationscommit benötigt einen separaten CI-Nachweis.
+
+---
+
 ## Entwicklungsabgleich – 07.12.2026, 11:17 MEZ
 
 - **Aktueller GitHub-Abgleich:** README, AGENTS, DECISIONS, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION, PROJECT_STATUS, offene Issues (8), offene PRs #26/#27 und letzte sechs Commits geprüft. Jüngster über Commit-Suche gefundener SHA: `5834a379568e2c7b8588806d15ac4951850b0ea9`; diese Suche ist kein atomarer Branch-HEAD-Beleg. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Anforderungen angenommen.
