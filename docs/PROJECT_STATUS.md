@@ -1,3 +1,11 @@
+## Entwicklungsabgleich – 07.12.2026, 11:17 MEZ
+
+- **Aktueller GitHub-Abgleich:** README, AGENTS, DECISIONS, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION, PROJECT_STATUS, offene Issues (8), offene PRs #26/#27 und letzte sechs Commits geprüft. Jüngster über Commit-Suche gefundener SHA: `5834a379568e2c7b8588806d15ac4951850b0ea9`; diese Suche ist kein atomarer Branch-HEAD-Beleg. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Anforderungen angenommen.
+- **Neu bestätigter CI-Nachweis:** [Android CI #1036 / Run 47770615667](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47770615667) für exakt `5834a379568e2c7b8588806d15ac4951850b0ea9` meldet `completed/success`. Das ist ein Fast-CI-Nachweis, **kein** Nachweis für API-35-Instrumentierung, MVV-Live-Datenqualität oder S25-Abnahme. Die GPS-In-Flight-Einzelergebnisse (3/3) stammen weiterhin aus CI #1032.
+- **Arbeitsstand:** Kein neuer Produktivcode und keine lokal ausgeführten Tests in dieser Runde. Die nächste wirksame Prüfung bleibt die Ausführung der zehn bereits vorhandenen instrumentierten Boarding-/Compose-Tests auf API 35 mit namentlicher XML-Auswertung, gefolgt von Bus A → Fußweg → Bus B und verspäteten GPS-Callbacks. Ein berechtigter `workflow_dispatch` mit `test_level=release` oder ein lokaler API-35-Emulator wird benötigt; der hier verfügbare Connector kann keinen manuellen Dispatch auslösen. Keine Änderung an Signing/Secrets, **keine APK-/S25-Freigabe**. Dieser neue Dokumentationscommit ist selbst noch nicht CI-geprüft.
+
+---
+
 ## Entwicklungsabgleich – 07.12.2026, 08:17 MEZ
 
 - **Neuer verifizierter CI-Nachweis:** [Android CI #1035 / Run 47763261762](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47763261762) für exakt `83de2560a8484db5cb74b7668f1ce0d45b00af44`: `completed/success`. Jobs `preflight` und `build-and-test` erfolgreich, inklusive Unit-Test-/Debug-APK-Schritt, JUnit-XML-Upload, APK-Metadatenprüfung und Lint. `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe`, `release-acceptance` **skipped**. XML-Inhalt von #1035 nicht einzeln geprüft; GPS-Einzelnachweis bleibt #1032 (ForegroundFixGate 3/3).
