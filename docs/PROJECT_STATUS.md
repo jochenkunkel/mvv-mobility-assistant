@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 07.12.2026, 08:17 MEZ
+
+- **Neuer verifizierter CI-Nachweis:** [Android CI #1035 / Run 47763261762](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47763261762) für exakt `83de2560a8484db5cb74b7668f1ce0d45b00af44`: `completed/success`. Jobs `preflight` und `build-and-test` erfolgreich, inklusive Unit-Test-/Debug-APK-Schritt, JUnit-XML-Upload, APK-Metadatenprüfung und Lint. `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe`, `release-acceptance` **skipped**. XML-Inhalt von #1035 nicht einzeln geprüft; GPS-Einzelnachweis bleibt #1032 (ForegroundFixGate 3/3).
+- **Abgleich:** README, AGENTS, DECISIONS, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION, PROJECT_STATUS, letzte fünf Commits, offene Issues (insb. #22/#28/#29/#30), PRs #26/#27 und Actions-Jobs geprüft. Kein neuer belegter Produktwunsch; vollständige Main-/Schedule-Chats nicht direkt zugänglich. Die Commit-Suche zeigt `83de256` als jüngsten Treffer, ist aber keine atomare HEAD-Abfrage.
+- **Testblockade:** Push-CI überspringt API-35-Instrumentierung. Die GitHub-Verbindung erlaubt hier keinen `workflow_dispatch`; ein API-35-Emulator steht in diesem Lauf nicht bereit. Nächster ausführbarer Schritt durch berechtigten Runner: Android CI auf fixiertem SHA mit `test_level=release` auslösen oder lokal `gradle --no-daemon :app:connectedDebugAndroidTest` auf API 35 ausführen. Die fünf `FullscreenBoardingUiInstrumentedTest` und fünf `BoardingLegacyTransitionTest` per XML namentlich prüfen, dann Bus A → Fußweg → Bus B und verspätete GPS-Callbacks absichern. Bei Fehlschlag konkretes XML/Log und SHA dokumentieren; Tests nicht abschwächen.
+- **Freigabe:** Keine Produktivcodeänderung oder lokalen Tests in dieser Runde. Dieser Statuscommit hat zunächst keinen eigenen CI-Nachweis. Signing/Secrets unverändert; **keine APK-/S25-Freigabe**.
+
+---
+
 ## Entwicklungsabgleich – 07.12.2026, 07:22 MEZ
 
 - **CI-Nachweis:** [Android CI #1034 / Run 47755700259](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47755700259) für exakt `71bda201969ad023caf5ed09c8e1b1a5e70dc2b3` meldet `completed/success`. Einzeljobs geprüft: `preflight` und `build-and-test` erfolgreich, inklusive Unit-Test-/APK-Schritt, Upload der JVM-JUnit-XML, Paket-/Signaturmetadaten und Lint. `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe` und `release-acceptance` **skipped**. Der Run belegt keine API-35-Instrumentierung.
