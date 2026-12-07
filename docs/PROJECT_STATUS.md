@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 07.12.2026, 07:22 MEZ
+
+- **CI-Nachweis:** [Android CI #1034 / Run 47755700259](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47755700259) für exakt `71bda201969ad023caf5ed09c8e1b1a5e70dc2b3` meldet `completed/success`. Einzeljobs geprüft: `preflight` und `build-and-test` erfolgreich, inklusive Unit-Test-/APK-Schritt, Upload der JVM-JUnit-XML, Paket-/Signaturmetadaten und Lint. `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe` und `release-acceptance` **skipped**. Der Run belegt keine API-35-Instrumentierung.
+- **Teststand:** Der zuvor tatsächlich ausgewertete GPS-`ForegroundFixGateTest` (3/3) und die 261 XML-Testeinträge ohne Fehler bleiben als Nachweis aus #1032 bestehen. Für #1034 wurden die XML-Inhalte nicht erneut heruntergeladen; keine Behauptung über individuelle Ergebnisse dieses Runs.
+- **Quellen:** README, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION, PROJECT_STATUS, offene Issues/PRs und letzte Commit-Suche abgeglichen. Die Commit-Suche lieferte ältere Treffer und ist kein atomarer HEAD-Beleg. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Anforderungen übernommen.
+- **Nächstes umsetzbares Paket:** Auf fixiertem SHA `:app:connectedDebugAndroidTest` mit API-35-Emulator ausführen, alle fünf `FullscreenBoardingUiInstrumentedTest`- und fünf `BoardingLegacyTransitionTest`-Fälle anhand XML belegen; danach Activity-/GPS-Callback-Generation und Bus A → Fußweg → Bus B prüfen. Kein Workflow-Dispatch über den verfügbaren GitHub-Connector; ohne Emulator kein Ausführungsnachweis. **Keine APK-/S25-Freigabe**, Signing/Secrets unverändert.
+
+---
+
 ## Entwicklungsabgleich – 07.12.2026, 06:21 MEZ
 
 - **Konkreter Einzeltestnachweis statt bloßer Build-Meldung:** JUnit-ZIP des erfolgreichen [Android-CI #1032](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47741402726), Artefakt-ID `16026346556`, tatsächlich heruntergeladen und 36 ZIP-Einträge lokal als XML ausgewertet. `TEST-de.mvv.mobility.data.ForegroundFixGateTest.xml` meldet **3 Tests, 0 Failures, 0 Errors, 0 Skips**: `stoppingOneObserverDoesNotDisableAnother`, `stoppedObserverCannotDeliverToNewObserver`, `inFlightCallbackMayFinishAfterStopButNoLaterOfferIsDelivered`. Das belegt die ausdrücklich gewählte In-Flight-Semantik; es belegt keine strengere Callback-Stornierung. Über alle ausgewerteten XML-Suites: 261 Testeinträge, 0 Failures, 0 Errors, 0 Skips (Zählung nach Suite-Metadaten; mögliche Aggregation/Duplikate nicht als 261 einzigartige Tests behaupten).
