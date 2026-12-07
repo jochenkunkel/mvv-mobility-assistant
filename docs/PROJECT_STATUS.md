@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 07.12.2026, 04:17 MEZ
+
+- **CI #1030:** [Run 47734514347](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47734514347) für `35d14a43b0c6960031993b0477f1a8f7ae8bf1af` wurde `completed/cancelled` (kein Test-Erfolgsnachweis). Separater Preflight-Diagnostiklauf #30 war erfolgreich.
+- **CI #1031:** [Run 47734528191](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47734528191) für exakt `0464a2a603f5e955493dfce9f18cd9f60a4f2347` ist `completed/success`. Jobs `preflight` und `build-and-test` erfolgreich, darunter Unit-Test-/Debug-APK-Schritt, Upload der JVM-Test-XML, Signatur-/Paketmetadaten und Lint. `emulator-smoke-test`, beide MVV-Live-Probes und `release-acceptance` **skipped**.
+- **Neuer belastbarer Fortschritt:** Artefakt [android-jvm-test-results](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47734528191/artifacts/16023226485) (ID `16023226485`, 23.147 Bytes, nicht abgelaufen) tatsächlich vorhanden. Damit ist der XML-Upload bestätigt, **nicht** das individuelle Ergebnis der `ForegroundFixGate`-In-Flight-Regression: ZIP-Inhalt wurde hier nicht gelesen. Debug-APK-Artefakt `16022902692` vorhanden (10.712.249 Bytes), **keine Installations-/S25-Freigabe**.
+- **Quellenabgleich:** README, DECISIONS, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION, PROJECT_STATUS, offene Issues (insbesondere #22/#28/#29/#30), PRs #26/#27 und jüngster Commit `0464a2a` geprüft. Vollständige Main-/Schedule-Chatverläufe hier nicht zugänglich; keine unbekannten Anforderungen übernommen.
+- **Nächster konkreter Schritt:** JUnit-ZIP `16023226485` herunterladen, XML für `ForegroundFixGate`/In-Flight namentlich auswerten (Tests, Failures, Skips); anschließend API-35-`connectedDebugAndroidTest` auf fixiertem SHA ausführen und Boarding-/Compose-XML sowie Bus A → Fußweg → Bus B dokumentieren. Der Connector bietet hier keinen Workflow-Dispatch; keine Behauptung einer Emulator-Ausführung. Signing/Secrets unverändert.
+
+---
+
 ## Entwicklungsabgleich – 07.12.2026, 02:22 MEZ
 
 - **Neue CI-Verifikation:** [Android CI #1028 / Run 47721381540](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47721381540) für exakt `48c793e3baac65b9fd659982e8974b3883a8000b`: `completed/success`. Jobs `preflight` und `build-and-test` erfolgreich, einschließlich Unit-Test-/Debug-APK-, Signatur-Metadaten- und Lint-Schritt. `emulator-smoke-test`, beide MVV-Live-Probes und `release-acceptance` **skipped**.
