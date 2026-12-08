@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 08.12.2026, 04:20 MEZ
+
+- **CI-Gate aktualisiert:** [Android CI #1038 / Run 47809802915](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47809802915) für den zuletzt über Commit-Suche gefundenen SHA `71ff263819cc1762cd9c3774833ad2be176ebf7e`: Einzeljobs `preflight` und `build-and-test` **success**, `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe`, `release-acceptance` **skipped**. Dieser Jobabruf bestätigt **keine** API-35-Instrumentierung, keine Live-MVV-Datenqualität und keine S25-/APK-Freigabe. Die Commit-Suche ist keine atomare HEAD-Abfrage; CI-Beleg gilt ausschließlich für den genannten SHA.
+- **Quellen:** README, AGENTS, DECISIONS, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION, PROJECT_STATUS, acht offene Issues, zwei offene PRs (#26/#27), letzte acht Commit-Suchtreffer und sechs Jobs des Runs #1038 geprüft. Vollständige Main-/Schedule-Chatverläufe sind hier nicht direkt zugänglich; keine unbekannten Anforderungen behauptet.
+- **Nächstes technisches Gate:** Zehn instrumentierte Boarding-/Compose-Tests (`FullscreenBoardingUiInstrumentedTest` und `BoardingLegacyTransitionTest`, je fünf) auf API-35-Emulator mit `gradle --no-daemon :app:connectedDebugAndroidTest` oder berechtigtem `workflow_dispatch(test_level=release)` auf fixiertem SHA ausführen. XML/Logs pro Test, Run-ID, Jobresultate und SHA dokumentieren. Danach Bus A → Fußweg → Bus B, Journey-Identität und verspätete GPS-Callbacks absichern. Hier kein manueller Workflow-Dispatch und kein lokaler API-35-Emulator; keine Tests in dieser Runde ausgeführt.
+- **Änderungsumfang:** Nur dokumentierter CI-Nachweis und Abnahmegrenze; keine Produktivcode-, Signing- oder Secrets-Änderung. Dieser Dokumentationscommit benötigt selbst eine nachfolgende CI-Prüfung. **Keine APK-/S25-Freigabe.**
+
+---
+
 ## Entwicklungsabgleich – 07.12.2026, 12:24 MEZ
 
 - **Neu bestätigter Push-CI-Nachweis:** [Android CI #1037 / Run 47798711870](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47798711870) für Commit `cb539a481d785a95dbdb633cece87f1373b5f874` meldet `completed/success` (Workflow-Gesamtstatus). Einzeljobs und JUnit-XML dieses Runs wurden in diesem Durchgang nicht ausgewertet; insbesondere kein Nachweis für API-35-Instrumentierung, MVV-Live-Probes oder S25. Keine Installationsfreigabe.
