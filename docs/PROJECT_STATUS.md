@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 08.12.2026, 18:23 MEZ
+
+- **Branch/CI:** GitHub-Branch-API bestätigt `main=c1c24d73f4e6c1df45c9da237c171944c28a22b7`. [Android CI #1042 / Run 48104060795](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/48104060795) für exakt diesen SHA ist `completed/success`; sechs Jobs einzeln geprüft: `preflight` und `build-and-test` erfolgreich, `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe` und `release-acceptance` übersprungen. Keine API-35-Instrumentierung oder S25-/APK-Freigabe daraus ableiten.
+- **Abgleich:** README, AGENTS, DECISIONS, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION, PROJECT_STATUS, acht offene Issues, zwei offene PRs und letzte sechs Commits überprüft. Kein neuer belegter Funktionswunsch; vollständige Main-/Schedule-Chats sind nicht direkt lesbar.
+- **Kleines nächstes Codepaket (#28):** Rohpositions-Metadaten (tatsächlicher Provider, `hasAccuracy`/Accuracy, monotone Zeit und Messzeit) und Annahme-/Ablehnungsentscheidung samt Grund im vorhandenen datensparsamen Debugpfad erfassen. Vorher alle Aufrufer des Navigation-Guards und Debug-Exports lesen; keine rohen Fixes als akzeptierte Navigationspositionen weiterreichen. Regressionen für fehlende Accuracy, veraltete/ungenauere Messung und Ablehnungsgrund ergänzen. Der parallele GPS-/NETWORK-One-Shot und neun JVM-Race-Tests sind bereits vorhanden; nicht duplizieren.
+- **Test-/Arbeitsgrenze:** Diesmal keine lokalen Tests und keine Produktivcodeänderung. API-35-`connectedDebugAndroidTest` für zehn Boarding-/Compose-Tests und die S25-Abnahme bleiben offen; dafür ist berechtigter Workflow-Dispatch oder ein API-35-Emulator erforderlich. Signing/Secrets unverändert. **Keine Installationsfreigabe.** Dieser Dokumentationscommit benötigt einen eigenen CI-Nachweis.
+
+---
+
 ## Entwicklungsabgleich – 08.12.2026, 17:17 MEZ
 
 - **Verifizierter Branch-HEAD:** GitHub-Branch-API meldet `main=d2ebfa2f505d3eb1b396d394175105daa1949ec1`. Android CI [#1041 / Run 48081171979](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/48081171979) ist für **genau diesen SHA** `completed/success`; sechs Jobs einzeln geprüft: `preflight` und `build-and-test` erfolgreich, `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe`, `release-acceptance` übersprungen. Keine API-35-/S25-/APK-Freigabe.
