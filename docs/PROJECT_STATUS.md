@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 08.12.2026, 17:17 MEZ
+
+- **Verifizierter Branch-HEAD:** GitHub-Branch-API meldet `main=d2ebfa2f505d3eb1b396d394175105daa1949ec1`. Android CI [#1041 / Run 48081171979](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/48081171979) ist für **genau diesen SHA** `completed/success`; sechs Jobs einzeln geprüft: `preflight` und `build-and-test` erfolgreich, `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe`, `release-acceptance` übersprungen. Keine API-35-/S25-/APK-Freigabe.
+- **Korrektur der unmittelbar folgenden technischen Priorität:** Die im älteren Statusabschnitt noch als ausstehend beschriebenen parallelen GPS-/NETWORK-One-Shot-Requests, der Qualitätsselektor und die neun deterministischen `OneShotRequestFlowTest`-Fälle sind laut dem aktuellen Quellcode-Audit in [Issue #28](https://github.com/jochenkunkel/mvv-mobility-assistant/issues/28) **bereits implementiert**. Nicht nochmals implementieren. Deren Vorhandensein ersetzt keinen Ausführungsnachweis in diesem Lauf. Als nächstes **Rohmessungen und akzeptierte Navigationsfixes** samt tatsächlicher Accuracy-/Zeit-/Provider-Metadaten und Ablehnungsgrund trennen, ohne GPS-Guard zu umgehen; anschließend Genauigkeitsradius und API-35-/S25-Abnahme. Unter API 30 verhält sich die Einzelabfrage anders (Last-Known-Fixes); separat bewerten.
+- **Weitere Gates:** #22/#29 Bus A → Fußweg → Bus B und verspätete GPS-Callbacks; zehn vorhandene Boarding-/Compose-Instrumentierungstests namentlich auf API 35 per XML belegen; Design-5-Referenz und visuelle S25-Abnahme offen. Acht offene Issues, zwei PRs (#26/#27). README, AGENTS, DECISIONS, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION und Issues/PRs erneut gelesen. Vollständige Main-/Schedule-Chats weiterhin nicht direkt abrufbar; keine unbekannten Anforderungen übernommen.
+- **Umfang:** Dokumentationskorrektur, keine Produktivcode-/Signing-/Secrets-Änderung, keine lokal ausgeführten Tests. Dieser neue Commit braucht seinen eigenen CI-Nachweis. **Keine APK-Installationsfreigabe.**
+
+---
+
 ## Entwicklungsabgleich – 08.12.2026, 15:24 MEZ
 
 - **Aktueller Abgleich:** README, AGENTS, DECISIONS, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION, PROJECT_STATUS, offene Issues (8), PRs (2) und letzte fünf Commit-Suchtreffer geprüft. Jüngster Suchtreffer `786851c7775977802ce9bcc87346f715c0ac4e84` (Commit-Suche allein ist keine atomare Branch-HEAD-Abfrage). Vollständige Main-/Schedule-Chats sind hier nicht direkt lesbar; keine unbekannten Anforderungen übernommen.
