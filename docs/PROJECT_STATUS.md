@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 08.12.2026, 15:24 MEZ
+
+- **Aktueller Abgleich:** README, AGENTS, DECISIONS, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION, PROJECT_STATUS, offene Issues (8), PRs (2) und letzte fünf Commit-Suchtreffer geprüft. Jüngster Suchtreffer `786851c7775977802ce9bcc87346f715c0ac4e84` (Commit-Suche allein ist keine atomare Branch-HEAD-Abfrage). Vollständige Main-/Schedule-Chats sind hier nicht direkt lesbar; keine unbekannten Anforderungen übernommen.
+- **Neuer dokumentierter CI-Nachweis:** [Android CI Run 47986185027](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47986185027) für exakt `786851c7775977802ce9bcc87346f715c0ac4e84` über Push-Run-Abfrage und alle sechs Jobs geprüft: `completed/success`; `preflight` und `build-and-test` **success**, `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe`, `release-acceptance` **skipped**. Keine XML-Einzelergebnisse dieses Runs ausgewertet.
+- **Technische Priorität:** #28 dokumentiert bereits parallele GPS-/NETWORK-Vordergrundbeobachtung, aber GPS-bevorzugende Einzelpositionsabfrage. Erst deterministischen Fix-Auswahlvertrag samt Tests (Frische, Genauigkeit, fehlende Accuracy), dann injizierbaren One-Shot-Transport mit Timeout/Cancel/Race-Tests implementieren; keine Änderungen am Navigations-Guard ohne gesonderte Regression. P0 #22/#29 und die zehn API-35-Boarding-/Compose-Instrumentierungstests bleiben offen. Manueller Workflow-Dispatch oder lokaler API-35-Emulator erforderlich; in diesem Lauf keine lokalen Tests und keine Produktivcodeänderung.
+- **Freigabe:** Dieser Dokumentationscommit benötigt selbst einen separaten CI-Nachweis. Signing/Secrets unverändert; **keine APK-/S25-Freigabe**.
+
+---
+
 ## Entwicklungsabgleich – 08.12.2026, 05:23 MEZ
 
 - **Neuer CI-Nachweis für vorherigen Statuscommit:** [Android CI Run 47978128821](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47978128821) für `9da1a21470b542c00c252106c27290a10003a423` ist `completed/success`; `preflight` und `build-and-test` **success**, `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe`, `release-acceptance` **skipped**. Keine API-35-, Live-Daten-, S25- oder APK-Freigabe daraus ableiten.
