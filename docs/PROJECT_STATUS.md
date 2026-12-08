@@ -1,3 +1,11 @@
+## Entwicklungsabgleich – 08.12.2026, 05:23 MEZ
+
+- **Neuer CI-Nachweis für vorherigen Statuscommit:** [Android CI Run 47978128821](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47978128821) für `9da1a21470b542c00c252106c27290a10003a423` ist `completed/success`; `preflight` und `build-and-test` **success**, `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe`, `release-acceptance` **skipped**. Keine API-35-, Live-Daten-, S25- oder APK-Freigabe daraus ableiten.
+- **Abgleich:** README, AGENTS, DECISIONS, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION, PROJECT_STATUS, offene Issues (8), PRs (2) und acht letzte Commit-Suchtreffer erneut gelesen. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich. Kein neuer belegter Funktionswunsch; offene GPS-/Journey-/UI-Risiken bleiben bestehen.
+- **Nächstes Gate:** API-35-`connectedDebugAndroidTest` auf fixiertem SHA mit namentlicher XML-Auswertung aller zehn Boarding-/Compose-Tests. Berechtigter manueller Workflow-Dispatch oder lokaler API-35-Emulator erforderlich; hier nicht verfügbar. Kein Produktivcode, keine Signing-/Secrets-Änderung, keine lokalen Tests. Dieser neue Dokumentationscommit benötigt wiederum einen eigenen CI-Nachweis; **keine Installationsfreigabe**.
+
+---
+
 ## Entwicklungsabgleich – 08.12.2026, 04:20 MEZ
 
 - **CI-Gate aktualisiert:** [Android CI #1038 / Run 47809802915](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/47809802915) für den zuletzt über Commit-Suche gefundenen SHA `71ff263819cc1762cd9c3774833ad2be176ebf7e`: Einzeljobs `preflight` und `build-and-test` **success**, `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe`, `release-acceptance` **skipped**. Dieser Jobabruf bestätigt **keine** API-35-Instrumentierung, keine Live-MVV-Datenqualität und keine S25-/APK-Freigabe. Die Commit-Suche ist keine atomare HEAD-Abfrage; CI-Beleg gilt ausschließlich für den genannten SHA.
