@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 09.12.2026, 12:23 MEZ
+
+- **Live-Stand:** GitHub-Commits auf `main` beginnen mit `7d220dc27f808f6e32630033d768b3252160367a` (letzter Push 11:21 MEZ). README, AGENTS, Roadmap, Architekturentscheidungen, Boarding-Testplan, acht offene Issues und zwei offene PRs (#26/#27) abgeglichen. Die vollständigen Chats Main/Schedule sind nicht direkt zugänglich; keine unbekannten Anforderungen angenommen.
+- **Neuer belastbarer CI-Beleg:** [Android CI #1051 / Run 48280205116](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/48280205116), `head_sha=7d220dc27f808f6e32630033d768b3252160367a`, `completed/success` (09.12.2026 11:24 MEZ). Einzeljobs: `preflight=success`, `build-and-test=success`, `emulator-smoke-test=skipped`, `mvv-live-probe=skipped`, `door-to-door-live-probe=skipped`, `release-acceptance=skipped`. **Nicht** als API-35-, Live-, S25- oder Release-Nachweis interpretieren.
+- **Konkreter Ausführungsblocker:** In der verbundenen GitHub-Schnittstelle ist kein `workflow_dispatch` verfügbar; der normale Push-Workflow überspringt API-35. Ein API-35-Emulator ist in dieser Ausführung nicht verfügbar. Damit ist das nächste Test-Gate nicht durchgeführt, nicht fehlgeschlagen.
+- **Nächstes kleines Arbeitspaket:** Berechtigt `Android CI` mit `workflow_dispatch(test_level=release)` auf genau diesem SHA starten **oder** lokal auf API-35 `gradle --no-daemon :app:connectedDebugAndroidTest` ausführen; XML/Logs für die fünf `FullscreenBoardingUiInstrumentedTest` und fünf `BoardingLegacyTransitionTest` sichern. Danach #28 Foreground-Callback (Debug an/aus, fehlende Accuracy, Rotation, bestätigte Transit-Etappe) und #29 Bus A → Fußweg → Bus B getrennt instrumentieren. Bei Fehlschlag Assertion/Fixture/Stacktrace in #28/#29 dokumentieren. Keine blinden Produktivcodeänderungen, keine Signing-/Secrets-Änderung und **keine APK-/S25-Installationsfreigabe**.
+
+---
+
 ## Entwicklungsabgleich – 09.12.2026, 11:20 MEZ
 
 - **Atomar bestätigter Branch-HEAD:** `main=88114399d162f4519ec5ff36fc9245f6dfbaf4d9` (GitHub Branch-API); Commit-Suche lieferte denselben Stand. Acht offene Issues, zwei PRs (#26/#27). README, Roadmap und Boarding-Testplan geprüft. Vollständige Main-/Schedule-Chatverläufe sind hier nicht direkt lesbar; keine unbekannten Anforderungen übernommen.
