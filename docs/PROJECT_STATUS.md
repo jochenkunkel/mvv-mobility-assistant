@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 09.12.2026, 07:22 MEZ
+
+- **Quellen:** README, AGENTS, CHAT-START, DECISIONS, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION, Issues/PRs, Commit-Historie, Branch-HEAD und Android Actions gelesen. Vor Änderung `main=2b524986c74e229ad3a738462d127f01e0966741`; acht offene Issues, zwei PRs. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Inhalte übernommen.
+- **Umsetzung #28:** Commit [`df85de9`](https://github.com/jochenkunkel/mvv-mobility-assistant/commit/df85de978f854cd66f487a66327824b66d8f650e) bindet `ForegroundFixDecision.decide` an den Vordergrund-Callback in `MainActivity.kt` an. Ein Callback-Snapshot liefert nun **dieselbe** typisierte Entscheidung für `GpsDebugRecorder` und das Aktualisieren von `location`. Die bisherigen Frische-/Reihenfolge-/Accuracy-/Transit-Guard-Schwellen bleiben unverändert. Die elf JVM-Tests des vorangegangenen Commits `2b52498` decken den reinen Entscheidungsvertrag ab; die Android-Adapter-Integration benötigt noch Instrumentierung/Regression.
+- **CI:** [Android CI #1046](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/48235771377) für `2b52498`: abgeschlossen/erfolgreich, Preflight und Build/Unit-Tests erfolgreich, Emulator, beide Live-Probes und Release-Gate übersprungen. Für den **neuen Integrationscommit** `df85de9` wurde [Run #1047](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/48243257429) ausgelöst; beim Abruf **queued**, noch kein Testnachweis. Keine lokalen Tests.
+- **Nächster Schritt:** CI #1047 inklusive Kotlin-Kompilierung und JVM-Tests kontrollieren, eventuelle Fehler sofort beheben. Danach API-35-Integrationstests für Debug an/aus, fehlenden Fix, Wechsel der bestätigten Transit-Etappe und Rotation; außerdem die zehn Boarding-/Compose-Tests. Kein S25-Praxistest und keine APK-/Installationsfreigabe. Signing/Secrets unverändert; #28 offen lassen.
+
+---
+
 ## Entwicklungsabgleich – 08.12.2026, 20:22 MEZ
 
 - **Quellen:** README, AGENTS, CHAT-START, DECISIONS, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION, PROJECT_STATUS, offene Issues (8), PRs (2), fünf letzte Commits und aktuelle GPS-Aufrufstellen geprüft. Jüngster Commit-Suchtreffer: `c18bd23efe1c199ccc4b3d7c4b9c30d8f021a6b2` (Commit-Suche ist keine atomare Branch-HEAD-Abfrage). Main-/Schedule-Chats sind nicht vollständig direkt lesbar; keine unbekannten Inhalte übernommen.
