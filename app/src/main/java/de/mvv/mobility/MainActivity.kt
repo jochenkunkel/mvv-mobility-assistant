@@ -473,54 +473,43 @@ class MainActivity : ComponentActivity() {
                         if (!fixture && appForeground && locationPermissionGranted) {
                             locationStatus = "Standort wird laufend ermittelt …"
                             val stop = CurrentLocationRepository.observeForeground(this@MainActivity) { found ->
+                                // Compute one callback-time decision for both the debug record
+                                // and the actual navigation location. Do not recalculate guards
+                                // after recording: boarding state may change between reads.
+                                val previous = location
+                                val fresh = found?.let { CurrentLocationRepository.isFreshFix(it) } ?: false
+                                val newer = found == null || previous == null ||
+                                    CurrentLocationRepository.isNewer(found, previous)
+                                val recentPrecisePrevious = previous != null &&
+                                    previous.hasAccuracy() && previous.accuracy <= 25f &&
+                                    CurrentLocationRepository.isFreshFix(previous, 15_000L)
+                                val activeJourney = if (found != null && previous != null) {
+                                    journeys.getOrNull(dashboardJourney ?: expandedJourney ?: 0)
+                                } else null
+                                val boardingConfirmedNow = activeJourney != null &&
+                                    session.confirmedActiveTransitLeg(activeJourney) != null
+                                val transitJumpRejected = found != null && previous != null &&
+                                    boardingConfirmedNow &&
+                                    de.mvv.mobility.data.TransitGpsPlausibility.shouldReject(
+                                        previous.asTransitFix(), found.asTransitFix(), true
+                                    )
+                                val decision = de.mvv.mobility.data.ForegroundFixDecision.decide(
+                                    hasFix = found != null,
+                                    fresh = fresh,
+                                    newerThanPrevious = newer,
+                                    accuracyMeters = found?.takeIf { it.hasAccuracy() }?.accuracy,
+                                    previousAccuracyMeters = previous?.takeIf { it.hasAccuracy() }?.accuracy,
+                                    previousFreshWithin15Seconds = recentPrecisePrevious,
+                                    transitJumpRejected = transitJumpRejected
+                                )
                                 if (gpsDebugEnabled) {
-                                    val now = System.currentTimeMillis()
-                                    val previous = location
-                                    val reason = when {
-                                        found == null -> "provider_no_fix"
-                                        !CurrentLocationRepository.isFreshFix(found) -> "stale_or_future"
-                                        previous != null && !CurrentLocationRepository.isNewer(found, previous) -> "out_of_order"
-                                        found.hasAccuracy() && found.accuracy > 100f -> "accuracy_over_100m"
-                                        previous != null && journeys.getOrNull(dashboardJourney ?: expandedJourney ?: 0)
-                                            ?.let { session.confirmedActiveTransitLeg(it) != null } == true &&
-                                            de.mvv.mobility.data.TransitGpsPlausibility.shouldReject(
-                                                previous.asTransitFix(), found.asTransitFix(), true
-                                            ) -> "transit_jump_rejected"
-                                        previous != null && previous.hasAccuracy() && previous.accuracy <= 25f &&
-                                            CurrentLocationRepository.isFreshFix(previous, 15_000L) &&
-                                            (!found.hasAccuracy() || found.accuracy > previous.accuracy + 35f) -> "worse_than_recent_gps"
-                                        else -> "accepted"
-                                    }
-                                    GpsDebugRecorder.event("provider_update", found, reason,
+                                    GpsDebugRecorder.event("provider_update", found, decision.reason,
                                         walkingNavigationOpen || walkingOnlyDashboard,
                                         found?.let { CurrentLocationRepository.ageMillis(it) })
                                 }
-
                                 if (found != null) {
                                     val now = System.currentTimeMillis()
-                                    val previous = location
-                                    // Ignore stale, out-of-order or implausibly inaccurate fixes.
-                                    // Do not overwrite a good fix with an older cached result.
-                                    val recentPreciseFix = previous != null &&
-                                        previous.hasAccuracy() && previous.accuracy <= 25f &&
-                                        CurrentLocationRepository.isFreshFix(previous, 15_000L)
-                                    val substantiallyWorse = recentPreciseFix &&
-                                        (!found.hasAccuracy() || found.accuracy > previous!!.accuracy + 35f)
-                                    // #22: only a confirmed, currently active vehicle leg
-                                    // enables the transit jump guard. The state is read at
-                                    // callback time, so a leg change after dispatch wins.
-                                    val activeJourney = journeys.getOrNull(dashboardJourney ?: expandedJourney ?: 0)
-                                    val boardingConfirmedNow = activeJourney != null &&
-                                        session.confirmedActiveTransitLeg(activeJourney) != null
-                                    val transitJumpRejected = previous != null && boardingConfirmedNow &&
-                                        de.mvv.mobility.data.TransitGpsPlausibility.shouldReject(
-                                            previous.asTransitFix(), found.asTransitFix(), true
-                                        )
-                                    val acceptable = CurrentLocationRepository.isFreshFix(found) &&
-                                        (previous == null || CurrentLocationRepository.isNewer(found, previous)) &&
-                                        (!found.hasAccuracy() || found.accuracy <= 100f) &&
-                                        !substantiallyWorse && !transitJumpRejected
-                                    if (acceptable) {
+                                    if (decision is de.mvv.mobility.data.ForegroundFixDecision.Result.Accepted) {
                                         location = found
                                         if ((walkingOnlyDashboard || walkingNavigationOpen) &&
                                             found.hasAccuracy() && found.accuracy <= 35f) {
