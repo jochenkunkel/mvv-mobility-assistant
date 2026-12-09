@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 09.12.2026, 13:15 MEZ
+
+- **Atomar bestätigter main-HEAD:** `97dd1d64aa9d3143c7e8e2b086412bcbfefdbdba`; seit dem vorherigen Statusbericht keine neue Produktivcodeänderung. README, AGENTS, Roadmap, Boarding-Testplan, Issues (#21–#25, #28–#30), PRs (#26/#27) und Actions erneut geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen behauptet.
+- **CI für genau diesen SHA:** [Android CI #1052 / Run 48290901000](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/48290901000), `completed/success` am 09.12.2026 um 12:26 MEZ. Jobs: `preflight=success`, `build-and-test=success`; `emulator-smoke-test=skipped`, `mvv-live-probe=skipped`, `door-to-door-live-probe=skipped`, `release-acceptance=skipped`. Keine API-35-, Live-, S25- oder Release-Freigabe.
+- **Konkreter Blocker:** Der Push-Workflow überspringt API-35. Die verfügbare GitHub-Verbindung hat keine Workflow-Dispatch-Aktion; hier ist kein lokaler Android-35-Emulator verfügbar. Für die zehn vorhandenen instrumentierten Boarding-/Compose-Tests fehlt damit weiterhin die **Ausführung**, nicht nachgewiesenermaßen ein funktionaler Fix. Nächster Schritt: berechtigt `workflow_dispatch(test_level=release)` auf aktuellem SHA oder lokal `gradle --no-daemon :app:connectedDebugAndroidTest`; Test-XML/Logs für alle zehn Szenarien und Foreground-GPS-Callback sichern. Bei Fehlschlag gezielt #28/#29/#30 aktualisieren.
+- **Änderungsumfang:** Nur belastbare CI-/Abnahme-Dokumentation; keine lokalen Tests oder Produktivcodeänderungen. Kein unnötiges Mergen der PRs #26/#27; Signing/Secrets unverändert; **keine APK-/S25-Installationsfreigabe**. Dieser Dokumentationscommit hat bis zum Abschluss seines eigenen Push-CI-Laufs keinen eigenen CI-Nachweis.
+
+---
+
 ## Entwicklungsabgleich – 09.12.2026, 12:23 MEZ
 
 - **Live-Stand:** GitHub-Commits auf `main` beginnen mit `7d220dc27f808f6e32630033d768b3252160367a` (letzter Push 11:21 MEZ). README, AGENTS, Roadmap, Architekturentscheidungen, Boarding-Testplan, acht offene Issues und zwei offene PRs (#26/#27) abgeglichen. Die vollständigen Chats Main/Schedule sind nicht direkt zugänglich; keine unbekannten Anforderungen angenommen.
