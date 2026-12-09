@@ -1,0 +1,37 @@
+package de.mvv.mobility.data
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertSame
+import org.junit.Test
+
+class ForegroundFixDecisionTest {
+    private fun decide(
+        hasFix: Boolean = true,
+        fresh: Boolean = true,
+        newer: Boolean = true,
+        accuracy: Float? = 10f,
+        previousAccuracy: Float? = null,
+        previousFresh: Boolean = false,
+        transitJump: Boolean = false
+    ) = ForegroundFixDecision.decide(
+        hasFix, fresh, newer, accuracy, previousAccuracy, previousFresh, transitJump
+    )
+
+    @Test fun noFix() = assertEquals("provider_no_fix", decide(hasFix = false).reason)
+    @Test fun staleFix() = assertEquals("stale_or_future", decide(fresh = false).reason)
+    @Test fun outOfOrder() = assertEquals("out_of_order", decide(newer = false).reason)
+    @Test fun coarseFix() = assertEquals("accuracy_over_100m", decide(accuracy = 101f).reason)
+    @Test fun confirmedTransitJump() = assertEquals("transit_jump_rejected", decide(transitJump = true).reason)
+    @Test fun missingAccuracyWithoutPrecisePreviousIsAccepted() =
+        assertSame(ForegroundFixDecision.Result.Accepted, decide(accuracy = null))
+    @Test fun missingAccuracyAfterRecentPrecisePreviousIsRejected() =
+        assertEquals("worse_than_recent_gps", decide(accuracy = null, previousAccuracy = 20f, previousFresh = true).reason)
+    @Test fun substantialQualityRegressionIsRejected() =
+        assertEquals("worse_than_recent_gps", decide(accuracy = 60f, previousAccuracy = 20f, previousFresh = true).reason)
+    @Test fun olderPrecisePreviousDoesNotBlock() =
+        assertSame(ForegroundFixDecision.Result.Accepted, decide(accuracy = 60f, previousAccuracy = 20f))
+    @Test fun thresholdAccuracyIsAccepted() =
+        assertSame(ForegroundFixDecision.Result.Accepted, decide(accuracy = 100f))
+    @Test fun rejectionPrecedenceIsStable() =
+        assertEquals("stale_or_future", decide(fresh = false, newer = false, transitJump = true).reason)
+}
