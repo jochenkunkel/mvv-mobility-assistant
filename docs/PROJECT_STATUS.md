@@ -1,3 +1,12 @@
+## Entwicklungsabgleich – 09.12.2026, 11:20 MEZ
+
+- **Atomar bestätigter Branch-HEAD:** `main=88114399d162f4519ec5ff36fc9245f6dfbaf4d9` (GitHub Branch-API); Commit-Suche lieferte denselben Stand. Acht offene Issues, zwei PRs (#26/#27). README, Roadmap und Boarding-Testplan geprüft. Vollständige Main-/Schedule-Chatverläufe sind hier nicht direkt lesbar; keine unbekannten Anforderungen übernommen.
+- **Neuer CI-Beleg für exakt diesen SHA:** [Android CI #1050 / Run 48259899262](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/48259899262), `completed/success`; einzeln abgefragte Jobs: `preflight=success`, `build-and-test=success`, `door-to-door-live-probe=skipped`, `mvv-live-probe=skipped`, `emulator-smoke-test=skipped`, `release-acceptance=skipped`. Das bestätigt ausschließlich das normale Push-Gate, **nicht** API-35, MVV-Live, S25 oder APK-Freigabe.
+- **Blocker und konkreter nächster Schritt:** Der normale Push-Workflow überspringt API-35. Mit berechtigtem `workflow_dispatch` (`test_level=release`) oder lokalem API-35-Emulator auf demselben SHA `connectedDebugAndroidTest` ausführen und die zehn Boarding-/Compose-Tests sowie den realen Foreground-GPS-Callback mit Logs/XML nachweisen. Die GitHub-Verbindung bietet hier keinen Workflow-Dispatch; deshalb keine unbelegte Testbehauptung. Bei Fehlern Assertion/Fixture/Stacktrace erfassen und #28 aktualisieren.
+- **Änderungsumfang:** Nur Nachweisdokumentation; keine Produktivcode- oder Signing-/Secrets-Änderung, keine lokalen Tests. Auch der neue Dokumentationscommit ist erst nach eigenem Push-CI belegbar. **Keine APK-/S25-Installationsfreigabe.**
+
+---
+
 ## Entwicklungsabgleich – 09.12.2026, 09:20 MEZ
 
 - **Quellen:** Aktuelles README, AGENTS, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION, #28, offene Issues (8), PRs (2), jüngste Commit-Suche und Push-Actions für `1e4d70349fb5405a80fd994ff986e2c1e6326082` abgeglichen. Die vollständigen Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen übernommen. Die Commit-Suche allein ist keine atomare Branch-HEAD-Bestätigung.
