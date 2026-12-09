@@ -1,3 +1,11 @@
+## Entwicklungsabgleich – 09.12.2026, 08:22 MEZ
+
+- **CI-Nachweis für GPS-Integration:** Der zunächst beobachtete [Run #1047](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/48243257429) für `df85de9` ist **nicht grün**: `build-and-test` wurde abgebrochen, `preflight` war erfolgreich. Der nachfolgende [Android-CI-Run #1048](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/48243280769) für den Status-/Integrationsstand `115360fb1aec4f86a179544e86c16b8fb83d681a` ist **completed/success**: `preflight` und `build-and-test` erfolgreich, `emulator-smoke-test`, beide MVV-Live-Probes und `release-acceptance` übersprungen. Der zweite Run umfasst die zuvor integrierte gemeinsame GPS-Entscheidung; kein Nachweis der Android-Integrationstests.
+- **Abgleich:** README, AGENTS, IMPLEMENTATION-ROADMAP, PROJECT_STATUS, #28, offene Issues (8), PRs (2) und letzte Commits geprüft. Die vollständigen Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Inhalte übernommen. Keine neue Codeänderung oder lokalen Tests in diesem Durchgang.
+- **Nächstes kleines Paket:** Für #28 Android-/API-35-Tests des Foreground-Callbacks (Debug an/aus, fehlender Fix, Rotation, bestätigte Transit-Etappe) ergänzen und tatsächlich ausführen. Daneben die zehn Boarding-/Compose-Tests und S25-Abnahme weiterhin ausstehend. Kein Signing-/Secrets-Eingriff, **keine APK-/Installationsfreigabe**.
+
+---
+
 ## Entwicklungsabgleich – 09.12.2026, 07:22 MEZ
 
 - **Quellen:** README, AGENTS, CHAT-START, DECISIONS, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION, Issues/PRs, Commit-Historie, Branch-HEAD und Android Actions gelesen. Vor Änderung `main=2b524986c74e229ad3a738462d127f01e0966741`; acht offene Issues, zwei PRs. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Inhalte übernommen.
