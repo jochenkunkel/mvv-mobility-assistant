@@ -1,3 +1,13 @@
+## Entwicklungs-Gate – 10.12.2026, 08:15 MEZ (aktualisierte Ausführungsanweisung)
+
+- **Quellen/HEAD:** `main=dc8450431b78b0db0002357fed2d930a0ec2d05b` (GitHub-Compare gegen den vorherigen SHA: `identical`, 0 Commits). README, AGENTS, diese Roadmap, PROJECT_STATUS, BOARDING-REGRESSION-EXECUTION, offene Issues und PRs abgeglichen. Acht Issues und zwei PRs (#26/#27) offen. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; nur dokumentierte Anforderungen übernommen.
+- **CI-Nachweis:** [Android CI #1053 / Run 48299873846](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/48299873846), Push auf genau `dc84504`, `completed/success`. Jobs einzeln geprüft: `preflight=success`, `build-and-test=success`; `emulator-smoke-test=skipped`, `mvv-live-probe=skipped`, `door-to-door-live-probe=skipped`, `release-acceptance=skipped`. APK-Signaturprüfung im Build-Job erfolgreich; **keine** Geräte-, API-35- oder Installationsfreigabe.
+- **Präzise Abnahmelücke:** Der normale Push-Lauf führt `connectedDebugAndroidTest` nicht aus. Die zehn bereits vorhandenen Boarding-/Compose-Instrumentierungsszenarien sind deshalb für diesen SHA nicht durch CI belegt. Ein berechtigter Operator muss auf dem aktuellen SHA `Android CI → Run workflow → test_level=release` ausführen oder auf einem API-35-Emulator `gradle --no-daemon :app:connectedDebugAndroidTest` starten. Diese GitHub-Verbindung besitzt keine Dispatch-Aktion und diese Laufumgebung keinen API-35-Emulator. **Nicht** den erfolgreichen Push-Job als Ersatz verwenden.
+- **Nachweisreihenfolge:** (1) SHA und Actions-Run-ID fixieren; (2) XML/Logs für alle fünf `FullscreenBoardingUiInstrumentedTest`- und fünf `BoardingLegacyTransitionTest`-Szenarien sichern; (3) Foreground-GPS-Callback-/Generation-Races (#28/#29) sowie Bus A → Fußweg → Bus B getrennt testen; (4) Design-5-SVG und S25-Abnahme (#21/#30) weiterhin als offene Gates führen. Fehler mit Assertion, Fixture und Log dokumentieren, keine Tests abschwächen.
+- **Änderung dieser Runde:** Roadmap-Gate auf aktuellen CI-Stand gebracht und exakten Abnahmeweg dokumentiert; kein Produktivcode, keine lokalen Tests, keine Signing-/Secrets-Änderung. Der neue Dokumentationscommit hat bis zum Abschluss seines eigenen Push-CI-Laufs keinen CI-Nachweis.
+
+---
+
 ## Entwicklungs-Gate – 06.12.2026, 04:24 MEZ
 
 - **Abgleich:** README, AGENTS, DECISIONS, diese Roadmap, PROJECT_STATUS, BOARDING-REGRESSION-EXECUTION, offene Issues und PRs sowie letzte Commit-Suche geprüft. Letzter sichtbarer Commit vor diesem Eintrag: `d2f4bdd1cceffd971de647a37d06a7c1d0416ef6`. Vollständige Main-/Schedule-Chatverläufe sind hier nicht direkt lesbar; keine neuen Anforderungen daraus behauptet.
