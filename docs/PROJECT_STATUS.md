@@ -1,3 +1,11 @@
+## JVM-Einzeltestnachweis – 11.12.2026, 08:19 MEZ
+
+- **Verifizierter HEAD:** `main=6d5fbe571f10007417ba157bd61f806451b9e1e9` (GitHub-Compare gegen `main`: `identical`, 0 Commits). README, AGENTS, Roadmap, Entscheidungen, Status, acht offene Issues und PRs #26/#27 abgeglichen. Andere Main-/Schedule-Chattranskripte sind nicht direkt zugänglich.
+- **Tatsächlich heruntergeladen und ausgewertet:** GitHub Actions [Android CI #1057](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/48712923584), Artefakt `android-jvm-test-results` (ID `16486233899`, ZIP 23.819 Bytes) für exakt `6d5fbe5`. **37 JUnit-XML-Testsuites, 272 Tests, 0 Failures, 0 Errors, 0 Skipped**, durch Parsen sämtlicher 37 XML-Dateien nachgewiesen. Darunter `ForegroundFixGateTest` (3), `ForegroundFixDecisionTest` (11), `LocationCandidateSelectorTest` (18), `LocationRequestCoordinatorTest` (16), `JourneyLegReplacementTest` (4) und `TransitGpsPlausibilityTest` (6), jeweils ohne Fehler. Diese Zahlen sind ausschließlich JVM-Tests, keine Android-Instrumentierung.
+- **Gates:** Push-CI #1057 erfolgreich für Preflight/Build/JVM/Lint, aber API-35-Emulator, MVV-Live und Release-Abnahme übersprungen. Nächster Schritt: `workflow_dispatch(test_level=release)` auf dem dann aktuellen SHA durch berechtigten Operator oder `gradle --no-daemon :app:connectedDebugAndroidTest` auf API-35-Emulator; die zehn Boarding-/Compose-Szenarien und Bus-A→Fußweg→Bus-B samt GPS-Callback-Race nachweisen. Über diesen Connector kein Workflow-Dispatch, hier kein API-35-Emulator. Keine Signing-/Secrets-Änderung, **keine APK-/S25-Freigabe**. Dieser Dokumentationscommit braucht eigenen CI-Nachweis.
+
+---
+
 ## Entwicklungsabgleich – 11.12.2026, 05:23 MEZ
 
 - **Aktueller main-Commit:** `3c7980a0711c1f8d7d3729fc97b94f880c6201eb` (jüngster Commit in GitHub-Suche). README, Implementierungs-Roadmap, Boarding-Regressionsplan, Status, acht offene Issues und zwei offene PRs geprüft. Vollständige Main-/Schedule-Chattranskripte sind nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
