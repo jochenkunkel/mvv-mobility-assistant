@@ -1,3 +1,11 @@
+## Entwicklungsabgleich – 11.12.2026, 04:22 MEZ
+
+- **Neuer CI-Nachweis:** [Android CI #1055 / Run 48697184279](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/48697184279) für exakt `18f516f310f494d9a0420ddeb50afd7fe7941039`: `completed/success`. Einzeljobs `preflight` und `build-and-test` erfolgreich (Unit-Tests, Debug-APK, Signatur-/Paketprüfung, Lint); `emulator-smoke-test`, beide MVV-Live-Probes und `release-acceptance` **skipped**. Artefakte: JVM-XML `16479837258` (23.806 Bytes) und Debug-APK `16480033707` (10.713.335 Bytes); XML-Inhalt noch nicht einzeln ausgewertet.
+- **Abgleich:** README, Projektstatus, CI-Workflow, Issues (8), PRs (2) und letzte Commits geprüft; kein neuer Code-Commit seit `18f516f`. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar. Bestehende Roadmap/Abnahmeblocker bleiben unverändert.
+- **Nächstes Paket:** JUnit-XML-Artefakt tatsächlich öffnen und Testfälle einzeln auswerten; anschließend API-35-Release-Workflow mit `test_level=release` berechtigt starten und die zehn Boarding-/Compose-Szenarien samt GPS-/Journey-Wechseln nachweisen. Der GitHub-Connector kann Workflow-Dispatch nicht auslösen, hier kein API-35-Emulator. Keine Produktivcode-/Signing-/Secrets-Änderung; **keine APK-/S25-Freigabe**.
+
+---
+
 ## Entwicklungsabgleich – 11.12.2026, 03:19 MEZ
 
 - **Live-GitHub:** `main=ba91172bcb1af249c10db57b3072c96bfa75ea91` (Git-Ref-API). README, AGENTS, Roadmap, Boarding-Regressionsplan, Architektur-/Projektstatus, acht offene Entwicklungs-Issues (#21–#25, #28–#30), zwei offene PRs (#26/#27) und letzte Commits abgeglichen. Kein neuer Commit seit 10.12., 08:16 MEZ. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Anforderungen übernommen.
