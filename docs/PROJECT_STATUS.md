@@ -1,3 +1,11 @@
+## Entwicklungsabgleich – 11.12.2026, 05:23 MEZ
+
+- **Aktueller main-Commit:** `3c7980a0711c1f8d7d3729fc97b94f880c6201eb` (jüngster Commit in GitHub-Suche). README, Implementierungs-Roadmap, Boarding-Regressionsplan, Status, acht offene Issues und zwei offene PRs geprüft. Vollständige Main-/Schedule-Chattranskripte sind nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
+- **Neuer CI-Beleg für genau diesen SHA:** [Android CI Run 48705265759](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/48705265759), `completed/success`. Jobs: `preflight=success`, `build-and-test=success`; `emulator-smoke-test=skipped`, `mvv-live-probe=skipped`, `door-to-door-live-probe=skipped`, `release-acceptance=skipped`. Artefakte `android-jvm-test-results` (23.800 Bytes) und `mein-weg-debug-apk-not-update-guaranteed` (10.713.328 Bytes). Der XML-Inhalt wurde nicht heruntergeladen/ausgewertet; aus dem Artefaktbestand folgt keine Einzeltest-Abnahme.
+- **Nächstes ausführbares Paket:** Berechtigt `Android CI → Run workflow → test_level=release` für den aktuellen SHA starten oder API-35-Emulator lokal mit `gradle --no-daemon :app:connectedDebugAndroidTest` verwenden. Die zehn Boarding-/Compose-Tests und die Callback-/Journey-Wechsel-Regression anhand XML/Logs nachweisen. Die verbundene GitHub-Schnittstelle bietet keinen Workflow-Dispatch und hier ist kein API-35-Emulator vorhanden. Keine Code-, Signing- oder Secrets-Änderung; **keine APK-/S25-Freigabe**.
+
+---
+
 ## Entwicklungsabgleich – 11.12.2026, 04:22 MEZ
 
 - **Neuer CI-Nachweis:** [Android CI #1055 / Run 48697184279](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/48697184279) für exakt `18f516f310f494d9a0420ddeb50afd7fe7941039`: `completed/success`. Einzeljobs `preflight` und `build-and-test` erfolgreich (Unit-Tests, Debug-APK, Signatur-/Paketprüfung, Lint); `emulator-smoke-test`, beide MVV-Live-Probes und `release-acceptance` **skipped**. Artefakte: JVM-XML `16479837258` (23.806 Bytes) und Debug-APK `16480033707` (10.713.335 Bytes); XML-Inhalt noch nicht einzeln ausgewertet.
