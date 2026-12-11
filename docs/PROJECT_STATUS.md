@@ -1,3 +1,13 @@
+## Entwicklungsabgleich – 11.12.2026, 03:19 MEZ
+
+- **Live-GitHub:** `main=ba91172bcb1af249c10db57b3072c96bfa75ea91` (Git-Ref-API). README, AGENTS, Roadmap, Boarding-Regressionsplan, Architektur-/Projektstatus, acht offene Entwicklungs-Issues (#21–#25, #28–#30), zwei offene PRs (#26/#27) und letzte Commits abgeglichen. Kein neuer Commit seit 10.12., 08:16 MEZ. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Anforderungen übernommen.
+- **Verifizierte Push-CI:** [Android CI #1054 / Run 48494210402](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/48494210402) für exakt `ba91172` meldet `completed/success`. Der reguläre Push-Workflow ist **kein** Nachweis für API-35-Emulator, MVV-Live, S25 oder Release-Abnahme; diese Jobs werden im Push-Gate übersprungen.
+- **Abnahme-/Arbeitsblocker:** Die zehn bereits vorhandenen Boarding-/Compose-Instrumentierungsszenarien benötigen einen berechtigten `Android CI → Run workflow → test_level=release` auf exakt diesem SHA oder lokal einen API-35-Emulator mit `gradle --no-daemon :app:connectedDebugAndroidTest`. Über die verbundene GitHub-Schnittstelle ist kein Workflow-Dispatch verfügbar, hier kein API-35-Emulator. Die JUnit-XML-Artefaktinhalte wurden noch nicht ausgewertet; ein erfolgreiches Job-Ergebnis ersetzt keinen individuellen Testbericht.
+- **Nächstes kleines Paket:** Instrumentierungs-XML/Logs für `FullscreenBoardingUiInstrumentedTest` und `BoardingLegacyTransitionTest` sichern und zehn Szenarien einzeln nachweisen; danach echte Callback-/Journey-Wechsel Bus A → Fußweg → Bus B (#28/#29) absichern. Bei Reproduktion gezielte Regression und minimalen Fix statt hypothetischer GPS-Guard-Änderung.
+- **Umfang:** Ausschließlich aktualisierter Übergabe-/Abnahmenachweis. Kein Produktivcode, keine lokalen Tests, keine Signing-/Secrets-Änderung. Dieser Dokumentationscommit benötigt eigenen Push-CI-Nachweis. **Keine APK-/S25-Installationsfreigabe.**
+
+---
+
 ## Entwicklungsabgleich – 09.12.2026, 13:15 MEZ
 
 - **Atomar bestätigter main-HEAD:** `97dd1d64aa9d3143c7e8e2b086412bcbfefdbdba`; seit dem vorherigen Statusbericht keine neue Produktivcodeänderung. README, AGENTS, Roadmap, Boarding-Testplan, Issues (#21–#25, #28–#30), PRs (#26/#27) und Actions erneut geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen behauptet.
