@@ -164,7 +164,8 @@ class NavigationSessionViewModel(
     var fullscreenMode by mutableStateOf(FullscreenMode.NONE)
     var connectionChecks by mutableStateOf<Map<Int, ConnectionCheckState>>(emptyMap())
     var confirmedBoarding by mutableStateOf<Pair<JourneyOption, Int>?>(null)
-    // Explicit session leg; UI/GPS consumers are not yet wired to this owner.
+    // Explicit selected leg: boarding/UI use this owner; GPS-status hysteresis below
+    // is still journey-scoped, not guarded against an in-flight stale callback.
     var activeLegState by mutableStateOf(ActiveLegState())
         private set
 
