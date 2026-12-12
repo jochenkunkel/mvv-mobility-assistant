@@ -1,3 +1,11 @@
+## CI-Abgleich – 12.12.2026, 23:24 MEZ
+
+- **Live-Stand vor diesem Nachtrag:** jüngster GitHub-Commit `fbfe6604e318f67cec8d4c031c91b55d1e6d572e`. README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, BOARDING-REGRESSION-EXECUTION, acht offene Issues (#21–#25, #28–#30), PRs #26/#27 und letzte fünf Commits abgeglichen. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
+- **Neuer exakter CI-Beleg:** [Android CI Run 49027764445](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/49027764445) für `fbfe6604`: `completed/success`; Jobs `preflight=success`, `build-and-test=success`, `emulator-smoke-test=skipped`, `mvv-live-probe=skipped`, `door-to-door-live-probe=skipped`, `release-acceptance=skipped`. Keine neuen lokalen Tests und keine instrumentierten Einzeltest-XMLs geprüft. Dieser Nachtrag selbst benötigt einen eigenen Push-CI-Beleg.
+- **Nächstes nicht redundantes Codepaket:** Die bereits belegten sieben `BoardingLegacyTransitionTest`-Tests nicht erneut als fehlend behandeln. Stattdessen den echten in-flight Foreground-Callback über Bus A → Fußweg → Bus B mit steuerbarer Testnaht bis zur `location = found`-Übernahme führen und Generation, Standort und `RideGpsStatus` separat assertieren. Erst bei reproduzierter veralteter Mutation gezielt fixen. API-35-Emulator/Workflow-Dispatch hier nicht verfügbar; keine APK-/S25-Freigabe, Signing/Secrets unverändert.
+
+---
+
 ## GPS-Callback-Datenfluss – 12.12.2026, 22:20 MEZ (Codebefund, keine Fehlerreproduktion)
 
 - **Geprüfter Stand:** jüngster Commit `dae6334e454a8e0e42bb0d60b3efe9b0a4948058`; README, AGENTS, Roadmap, DECISIONS, Status, acht offene Issues, PR #26/#27 und letzte fünf Commits abgeglichen. [Android CI #1062](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/49009756101) für exakt diesen SHA: `completed/success`; Jobs `preflight` und `build-and-test` erfolgreich, `emulator-smoke-test`, beide Live-Probes und `release-acceptance` übersprungen. Keine API-35-/S25-/Release-Freigabe. Andere Main-/Schedule-Chats sind nicht vollständig direkt lesbar.
