@@ -1,3 +1,12 @@
+## GPS-Abnahme und CI – 13.12.2026, 10:20 MEZ
+
+- **Live-Abgleich:** jüngster sichtbarer Commit `3fe31a7d442f35d3609432b17022024247364ad1`; README, AGENTS, Roadmap, DECISIONS, Boarding-Testplan, Standort-Repository, acht offene Issues und PRs #26/#27 erneut geprüft. Vollständige Main-/Schedule-Chattranskripte sind hier nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
+- **CI für exakten SHA:** [Android CI Run 49086620407](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/49086620407) meldet `completed/success` für Push auf `3fe31a7d`. Einzelne Jobs/Instrumentierungs-XML in dieser Runde nicht abgerufen; daher keine Aussage über API-35, MVV-Live, S25 oder Release-Abnahme.
+- **Quellcode-Check:** `CurrentLocationRepository.isNewer()` bevorzugt monotone Zeitstempel und weist gemischte Zeitbasen zurück. Das belegt einen vorhandenen Schutz gegen rückwärts laufende Messzeit, **nicht** das End-to-End-Verhalten des `MainActivity`-Consumers bei späterem Cached-Fix. Kein zusätzlicher Ordering-Guard ohne Fehlerreproduktion.
+- **Nächstes nicht redundantes Testpaket:** Im tatsächlichen Consumer B (Live, neuer) vor A (Cached, älter) zustellen; übernommene Position, `out_of_order`-Ablehnung und unveränderte aktive Journey/Boarding-Generation separat prüfen. Danach fehlenden Zeitstempel, Stop/Restart und Bus A → Fußweg → Bus B auf API 35 mit XML/Logs abnehmen. Keine neuen Tests ausgeführt; keine Signing-/Secrets-Änderung; **keine APK-/S25-Installationsfreigabe**. Dieser Dokumentationscommit benötigt eigenen CI-Nachweis.
+
+---
+
 ## CI-Abgleich und Callback-Grenze – 13.12.2026, 02:25 MEZ
 
 - **Geprüfter main-Stand vor Änderung:** `d55b5304ae4baf56cf3ba5a115841a7c173cca49`. README, AGENTS, CHAT-START, IMPLEMENTATION-ROADMAP, DECISIONS, BOARDING-REGRESSION-EXECUTION, Issues, PRs und sechs letzte Commits abgeglichen. Acht Issues (#21–#25, #28–#30) und PRs #26/#27 offen. Vollständige Main-/Schedule-Chats sind nicht direkt zugänglich; keine unbekannten Anforderungen behauptet.
