@@ -32,6 +32,19 @@ class ForegroundFixDecisionTest {
         assertSame(ForegroundFixDecision.Result.Accepted, decide(accuracy = 60f, previousAccuracy = 20f))
     @Test fun thresholdAccuracyIsAccepted() =
         assertSame(ForegroundFixDecision.Result.Accepted, decide(accuracy = 100f))
+    // A delayed cached fix must be reported as out-of-order even when its
+    // accuracy is poor or a transit jump would also reject it. Diagnostics
+    // must not obscure the ordering reason used by the location consumer.
+    @Test fun outOfOrderPrecedesAccuracyAndTransitJump() =
+        assertEquals(
+            "out_of_order",
+            decide(newer = false, accuracy = 150f, transitJump = true).reason
+        )
+
+    // The ordering gate also applies to fixes with no accuracy metadata.
+    @Test fun outOfOrderWithoutAccuracyIsRejected() =
+        assertEquals("out_of_order", decide(newer = false, accuracy = null).reason)
+
     @Test fun rejectionPrecedenceIsStable() =
         assertEquals("stale_or_future", decide(fresh = false, newer = false, transitJump = true).reason)
 }
