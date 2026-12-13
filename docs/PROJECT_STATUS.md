@@ -1,3 +1,11 @@
+## GPS-Testcommit: verifizierter CI-Gate-Stand – 13.12.2026, 13:18 MEZ
+
+- **Live-main:** `5b7a3b20b283ba3049c89383d228e45d23737772` (`test(gps): pin out-of-order rejection precedence for delayed fixes`). README, AGENTS, Roadmap, DECISIONS, Boarding-Testplan, Issues und PRs erneut abgeglichen; acht offene Issues und PRs #26/#27. Vollständige Main-/Schedule-Chattranskripte nicht direkt zugänglich.
+- **CI für genau diesen Testcommit:** [Android CI #1073 / Run 49103080437](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/49103080437), `completed/success` am 13.12.2026, 12:22 MEZ. Jobs: `preflight=success`, `build-and-test=success`; `emulator-smoke-test=skipped`, `mvv-live-probe=skipped`, `door-to-door-live-probe=skipped`, `release-acceptance=skipped`. Einzeltest-XML nicht ausgewertet; die zwei neuen JVM-Tests sind durch den erfolgreichen Build-/Test-Job erfasst, aber kein API-35-Nachweis.
+- **Nächstes nicht redundantes Arbeitspaket:** Reale Consumer-Integration testen (Live-Fix B, danach älterer Cached-Fix A), akzeptierte Position, Ablehnungsgrund und Journey-/Boarding-Generation separat assertieren. Danach API-35-Instrumentierung inklusive Lifecycle und Bus A → Fußweg → Bus B mit XML/Logs. Ohne reproduzierten Fehler keinen zusätzlichen Guard. Keine Signing-/Secrets-Änderung und **keine APK-/S25-Installationsfreigabe**. Dieser reine Dokumentationscommit benötigt wiederum eigenen CI-Nachweis.
+
+---
+
 ## GPS-Abnahme und CI – 13.12.2026, 10:20 MEZ
 
 - **Live-Abgleich:** jüngster sichtbarer Commit `3fe31a7d442f35d3609432b17022024247364ad1`; README, AGENTS, Roadmap, DECISIONS, Boarding-Testplan, Standort-Repository, acht offene Issues und PRs #26/#27 erneut geprüft. Vollständige Main-/Schedule-Chattranskripte sind hier nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
