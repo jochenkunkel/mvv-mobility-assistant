@@ -1,3 +1,12 @@
+## Abnahme-Gate aktualisiert – 13.12.2026, 18:21 MEZ
+
+- **Verifizierter Ausgangsstand:** `main=18047581174f234a8edfe2142a7a16c324bc6898`. [Android CI #1075](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/49120505924) für exakt diesen SHA: `preflight` und `build-and-test` erfolgreich; `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe` und `release-acceptance` übersprungen. Acht offene Issues (#21–#25, #28–#30), PRs #26/#27 offen. Vollständige Main-/Schedule-Chattranskripte nicht direkt zugänglich.
+- **Korrigiertes Testinventar:** Der ältere Zehn-Test-Plan (fünf `FullscreenBoardingUiInstrumentedTest` + fünf `BoardingLegacyTransitionTest`) ist historisch. Die Boarding-Legacy-Klasse enthält laut aktuellem Quellcode **sieben** Methoden, also **zwölf** benannte Tests in diesen beiden Klassen zusammen, sofern die fünf UI-Methoden unverändert geblieben sind. Vor dem Lauf das Inventar erneut aus dem Quellcode ermitteln; keine Zählung als bestandene Tests ausgeben.
+- **Nächstes ausführbares Gate:** Auf genau dem zu prüfenden SHA `Android CI → Run workflow → test_level=release` oder lokal mit API-35-Emulator `gradle --no-daemon :app:connectedDebugAndroidTest`. XML/Logs pro Methode, Run-ID, SHA und alle Job-Ergebnisse dokumentieren. Danach den echten Standortconsumer gezielt mit neuerem Live-Fix B → älterem Cached-Fix A und Bus A → Fußweg → Bus B einschließlich Generation, Boarding und Lifecycle instrumentieren. Die bestehenden JVM-Ordering-Tests ersetzen diesen End-to-End-Nachweis nicht.
+- **Blockade:** Diese GitHub-Verbindung hat keine Workflow-Dispatch-Aktion; in dieser Umgebung steht kein API-35-Emulator bereit. Keine Testausführung behauptet. Keine Änderung an Signing/Secrets und **keine APK-/S25-Installationsfreigabe**. Dieser Dokumentationscommit erfordert einen eigenen CI-Nachweis.
+
+---
+
 ## Entwicklungs-Gate – 10.12.2026, 08:15 MEZ (aktualisierte Ausführungsanweisung)
 
 - **Quellen/HEAD:** `main=dc8450431b78b0db0002357fed2d930a0ec2d05b` (GitHub-Compare gegen den vorherigen SHA: `identical`, 0 Commits). README, AGENTS, diese Roadmap, PROJECT_STATUS, BOARDING-REGRESSION-EXECUTION, offene Issues und PRs abgeglichen. Acht Issues und zwei PRs (#26/#27) offen. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; nur dokumentierte Anforderungen übernommen.
