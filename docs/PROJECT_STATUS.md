@@ -1,3 +1,12 @@
+## GPS-Callback-Test: CI-Abgleich – 13.12.2026, 01:20 MEZ
+
+- **Live-HEAD:** `5e0f7057555dd2983ea66035b1142a5c0b4efb25` (`test(gps): capture in-flight old observer after new observer delivers`). README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, BOARDING-REGRESSION-EXECUTION, Issues (#21–#25, #28–#30), PRs (#26/#27), Commits und Actions erneut geprüft. Vollständige Main-/Schedule-Chats sind nicht direkt lesbar; keine unbekannten Anforderungen angenommen.
+- **Neuer exakter CI-Beleg:** [Android CI Run 49039214450](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/49039214450) für exakt `5e0f7057` ist `completed/success`. Jobs: `preflight=success`, `build-and-test=success`; `emulator-smoke-test=skipped`, `mvv-live-probe=skipped`, `door-to-door-live-probe=skipped`, `release-acceptance=skipped`. Damit ist der neue ForegroundFixGate-JVM-Test im erfolgreichen Build-/Test-Job enthalten; Einzeltest-XML dieses Laufs nicht separat ausgewertet. **Kein** API-35-, Live-, S25- oder Release-Nachweis.
+- **Fachliche Restlücke:** Der neue Test reproduziert den alten *in-flight* Observer und neuen Observer, prüft aber noch nicht die konkrete `MainActivity.location`-Mutation samt Bus A → Fußweg → Bus B, aktiver Etappengeneration und anschließendem `RideGpsStatus`. Nicht als abgeschlossene Journey-Race-Regression ausgeben. Nächstes kleines Codepaket: steuerbare Callback-Freigabe an der realen Standortübernahme, Etappenwechsel währenddessen, getrennte Assertions für Generation/Boarding, Standort und GPS-Status; nur bei nachgewiesenem Fehler minimalen Guard einbauen.
+- **Ausführung/Blockade:** Keine neuen lokalen Tests; kein API-35-Emulator und kein Workflow-Dispatch über diese Verbindung. Nach Code-Regression JVM-CI und berechtigte API-35-Instrumentierung auf identischem SHA erforderlich. Signing/Secrets unverändert; **keine APK-/S25-Installationsfreigabe**. Dieser Dokumentationscommit selbst benötigt einen eigenen Push-CI-Beleg.
+
+---
+
 ## CI-Abgleich – 12.12.2026, 23:24 MEZ
 
 - **Live-Stand vor diesem Nachtrag:** jüngster GitHub-Commit `fbfe6604e318f67cec8d4c031c91b55d1e6d572e`. README, AGENTS, IMPLEMENTATION-ROADMAP, DECISIONS, BOARDING-REGRESSION-EXECUTION, acht offene Issues (#21–#25, #28–#30), PRs #26/#27 und letzte fünf Commits abgeglichen. Vollständige Main-/Schedule-Chats nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
