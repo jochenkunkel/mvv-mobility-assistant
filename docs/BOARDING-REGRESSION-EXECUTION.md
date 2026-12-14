@@ -1,3 +1,11 @@
+## CI-Nachtrag – 14.12.2026, 06:25 MEZ
+
+- **Verifiziert:** `main=220611b61c7cd84b0f23dc47d6e1bba1082a7641`. [Android CI #1077 / Run 49212207778](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/49212207778) für exakt diesen SHA: `completed/success`. Alle sechs Jobs abgefragt: `preflight=success`, `build-and-test=success`, `emulator-smoke-test=skipped`, `mvv-live-probe=skipped`, `door-to-door-live-probe=skipped`, `release-acceptance=skipped`.
+- **Abnahme unverändert offen:** Die zwölf benannten Boarding-Instrumentierungstests sind durch diesen Push-Lauf **nicht** auf API 35 ausgeführt; der echte `MainActivity`-GPS-Consumer-Pfad (Live B → Cached A; Bus A → Fußweg → Bus B) ist weiterhin nicht durch einen End-to-End-Test belegt. Keine S25-/APK-Freigabe. Für API 35 wird ein berechtigter `workflow_dispatch(test_level=release)` oder ein lokaler Emulator mit XML-/Log-Nachweisen benötigt; hier steht beides nicht zur Verfügung. Signing/Secrets unverändert.
+- **Änderung:** Ausschließlich exakten CI-Nachweis für den vorherigen Dokumentationscommit ergänzt; keine Code- oder Testausführung. Dieser Nachtragscommit benötigt selbst wieder einen eigenen CI-Nachweis.
+
+---
+
 ## Aktuelles Testinventar und Abnahmegrenze – 14.12.2026, 05:25 MEZ
 
 **Quellcodeinventar auf `main=15d5ff52274ac30542fcb0526981b81135f817bd`:** Die ältere Fünf-Fälle-Aufzählung und alle Aussagen von „zehn Tests“ weiter unten sind historische Snapshots. Aktuell gibt es **sieben** mit `@Test` versehene Szenarien in `BoardingLegacyTransitionTest` und **fünf** in `FullscreenBoardingUiInstrumentedTest`, insgesamt **zwölf**; `renderDashboard` ist ein Hilfsaufruf und zählt nicht als Test.
