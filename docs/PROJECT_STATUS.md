@@ -1,3 +1,12 @@
+## CI-Abgleich und nächstes GPS-Integrationspaket – 14.12.2026, 08:16 MEZ
+
+- **Quellen:** `main=0051518c21c43b2c29c7a16007d0d07327cfdae8`; README, AGENTS, CHAT-START, DECISIONS, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION, Issues, PRs und letzte Commits abgeglichen. Acht offene Issues (#21–#25, #28–#30), zwei PRs (#26/#27). Vollständige Main-/Schedule-Chattranskripte nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
+- **Neu verifizierter CI-Nachweis:** [Android CI #1079 / Run 49226069554](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/49226069554) für exakt `0051518c`: `completed/success`; sechs Jobs geprüft: `preflight=success`, `build-and-test=success`, `emulator-smoke-test=skipped`, `mvv-live-probe=skipped`, `door-to-door-live-probe=skipped`, `release-acceptance=skipped`. Keine API-35-, Live-MVV-, Release- oder S25-Freigabe.
+- **Konkretes nächstes Codepaket:** Kontrollierbare Standort-Callback-Sequenz am tatsächlichen MainActivity-Consumer; Live-Fix B vor älterem Cached-Fix A zustellen, übernommene Position und Ablehnungsgrund prüfen; Bus A → Fußweg → Bus B mit Generation, Boarding und anschließend RideGpsStatus getrennt assertieren. Erst bei reproduzierter Fehlfunktion Produktionscode korrigieren. Die zwölf vorhandenen Boarding-Instrumentierungstests benötigen zusätzlich API-35-XML-/Log-Nachweise.
+- **Blockade für Instrumentierung:** Hier weder API-35-Emulator noch Workflow-Dispatch-Aktion verfügbar. Keine lokalen Tests oder Produktionscodeänderung in diesem Lauf; dieser Dokumentationscommit hat bis zur nächsten CI-Abfrage selbst **unbekannten** CI-Status. Signing/Secrets unverändert; **keine APK-/S25-Installationsfreigabe**.
+
+---
+
 ## GPS-Testcommit: verifizierter CI-Gate-Stand – 13.12.2026, 13:18 MEZ
 
 - **Live-main:** `5b7a3b20b283ba3049c89383d228e45d23737772` (`test(gps): pin out-of-order rejection precedence for delayed fixes`). README, AGENTS, Roadmap, DECISIONS, Boarding-Testplan, Issues und PRs erneut abgeglichen; acht offene Issues und PRs #26/#27. Vollständige Main-/Schedule-Chattranskripte nicht direkt zugänglich.
