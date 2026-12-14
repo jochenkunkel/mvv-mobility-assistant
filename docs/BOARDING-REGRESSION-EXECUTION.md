@@ -1,3 +1,14 @@
+## Aktuelles Testinventar und Abnahmegrenze – 14.12.2026, 05:25 MEZ
+
+**Quellcodeinventar auf `main=15d5ff52274ac30542fcb0526981b81135f817bd`:** Die ältere Fünf-Fälle-Aufzählung und alle Aussagen von „zehn Tests“ weiter unten sind historische Snapshots. Aktuell gibt es **sieben** mit `@Test` versehene Szenarien in `BoardingLegacyTransitionTest` und **fünf** in `FullscreenBoardingUiInstrumentedTest`, insgesamt **zwölf**; `renderDashboard` ist ein Hilfsaufruf und zählt nicht als Test.
+
+- Legacy: `legacyActivationRevokesBoardingAndSurvivesRecreation`, `reloadedEqualJourneyKeepsBoardingButChangedTripRevokesIt`, `repeatedActivationOfSameJourneyAndLegPreservesConfirmedBoarding`, `walkingAndOutOfRangeLegsCannotAuthorizeBoarding`, `foreignJourneyCannotAuthorizeActiveBoarding`, `switchingFromConfirmedBusToWalkRevokesStaleGpsCallbackAcrossRotation`, `returningToBusAfterWalkingRequiresFreshBoardingAndGeneration`.
+- Compose: `beforeBoardingShowsNavigationButNotExitCountdown`, `boardingSwitchesToExitCountdownAndWithdrawalRestoresNavigation`, `missingExitTimeIsNotPresentedAsLivePrediction`, `boardingWithUnknownExitTimeAndWithdrawalNeverInventsEta`, `exitCountdownUpdatesWhenMinuteChangesWithoutReboarding`.
+
+**Exakter CI-Stand:** [Android CI #1076](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/49139888455) zu diesem SHA ist `completed/success`; dies bestätigt **nicht** die API-35-Ausführung, da der Emulator-Job im Push-Lauf übersprungen wurde. Vor Freigabe `workflow_dispatch(test_level=release)` auf dem aktuellen SHA oder `:app:connectedDebugAndroidTest` auf API 35 ausführen und die zwölf Einzelmethoden im XML nachweisen. Der echte asynchrone `MainActivity`-Standortconsumer (Live B → Cached A; Bus A → Fußweg → Bus B) bleibt ein zusätzlicher, nicht durch diese zwölf Fälle abgedeckter Integrationstest. Kein Emulator/Workflow-Dispatch in dieser Ausführungsumgebung; keine APK-/S25-Freigabe. **Diese Änderung selbst erfordert einen neuen CI-Lauf.**
+
+---
+
 ## Quellcode- und CI-Abgleich – 06.12.2026, 03:22 MEZ
 
 - **Quellcodebeleg:** GitHub-Code-Suche auf `207259a3b34880542013b45e6c619f2fb5bf2b3f` bestätigt die beiden Aufrufe `activateNavigationLeg(chosen, candidateBoardingIndex)` und `confirmActiveBoarding(chosen, candidateBoardingIndex)` in `app/src/main/java/de/mvv/mobility/MainActivity.kt`. Die frühere pauschale Legacy-Aussage im Abschnitt „Offene Codeintegration“ ist daher als historisch markiert. Nicht nachgewiesen sind die vollständige GPS-Callback-Generation und der Bus-A→Fußweg→Bus-B-End-to-End-Pfad.
