@@ -1,3 +1,12 @@
+## CI-Nachweis 14.12.2026, 07:19 MEZ (Dokumentationsstand)
+
+- GitHub Actions **Android CI #1078**, [Run 49219256075](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/49219256075), für den vorherigen Commit `5007ec1c01df96886d377e138e7bf3398769def6`: `completed/success`. Jobs einzeln geprüft: `preflight=success`, `build-and-test=success`, `emulator-smoke-test=skipped`, `mvv-live-probe=skipped`, `door-to-door-live-probe=skipped`, `release-acceptance=skipped`.
+- Dieser Lauf bestätigt **keine** API-35-Ausführung der zwölf Boarding-Instrumentierungstests, keinen tatsächlichen GPS-Consumer-E2E-Test und keine S25-/APK-Freigabe. Kein neuer lokaler Test ausgeführt. Vollständige Main-/Schedule-Chattranskripte nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
+- **Nächstes nicht redundantes Codepaket:** tatsächliche `MainActivity`-Standortübernahme mit kontrollierbaren Callback-Reihenfolgen (Live-Fix B, danach älterer Cached-Fix A; Bus A → Fußweg → Bus B) regressionsprüfen. Position, Generation/Boarding und anschließend `RideGpsStatus` getrennt assertieren. Erst bei reproduziertem Fehler minimal korrigieren. Für API-35-Nachweis weiterhin berechtigter `workflow_dispatch(test_level=release)` oder lokaler Emulator nötig. Signing/Secrets unverändert; **keine Installationsfreigabe**.
+- Der vorliegende Dokumentationscommit hat bis zur separaten CI-Abfrage keinen eigenen CI-Nachweis.
+
+---
+
 ## CI-Nachtrag – 14.12.2026, 06:25 MEZ
 
 - **Verifiziert:** `main=220611b61c7cd84b0f23dc47d6e1bba1082a7641`. [Android CI #1077 / Run 49212207778](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/49212207778) für exakt diesen SHA: `completed/success`. Alle sechs Jobs abgefragt: `preflight=success`, `build-and-test=success`, `emulator-smoke-test=skipped`, `mvv-live-probe=skipped`, `door-to-door-live-probe=skipped`, `release-acceptance=skipped`.
