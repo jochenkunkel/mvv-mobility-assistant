@@ -263,4 +263,34 @@ class BoardingLegacyTransitionTest {
             }
         }
     }
+
+    @Test fun secondBusRequiresFreshBoardingAfterWalking() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val intent = Intent(context, MainActivity::class.java)
+            .putExtra("mein_weg_test_fixture", true)
+        ActivityScenario.launch<MainActivity>(intent).use { scenario ->
+            scenario.onActivity { activity ->
+                val session = ViewModelProvider(activity)[NavigationSessionViewModel::class.java]
+                val original = session.journeys.single()
+                val bus = original.steps.first { !it.walking }
+                val walk = original.steps.first { it.walking }
+                val journey = original.copy(steps = listOf(bus, walk, bus.copy(line = "134")))
+                session.activateNavigationLeg(journey, 0)
+                assertTrue(session.confirmActiveBoarding(journey, 0))
+                val firstGeneration = session.activeLegState.generation
+                session.activateNavigationLeg(journey, 1)
+                assertNull(session.confirmedBoarding)
+                session.activateNavigationLeg(journey, 2)
+                val secondGeneration = session.activeLegState.generation
+                assertTrue(firstGeneration != secondGeneration)
+                assertFalse(session.confirmActiveBoarding(journey, 0))
+                assertNull(session.confirmedActiveTransitLeg(journey))
+                assertFalse(session.activeLegState.guardEnabled(true, secondGeneration))
+                assertTrue(session.confirmActiveBoarding(journey, 2))
+                assertTrue(session.confirmedActiveTransitLeg(journey) == 2)
+                assertFalse(session.activeLegState.guardEnabled(true, firstGeneration))
+                assertTrue(session.activeLegState.guardEnabled(true, secondGeneration))
+            }
+        }
+    }
 }
