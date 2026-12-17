@@ -1,3 +1,12 @@
+## CI- und Abnahmeabgleich – 18.12.2026, 00:16 MEZ
+
+- Ausgangsstand `d9db5f1e415a97cd47692d1161f6b07357c9c34a`: [Android CI #1088](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/50148246921) completed/success; Einzeljobs und Schritte geprüft: Preflight, JVM-Tests, Debug-APK, XML-Upload, APK-Signatur-/Paketprüfung und Lint erfolgreich. Emulator, beide MVV-Live-Probes, Release-Acceptance und signierter Update-Upload übersprungen.
+- Aktuelles Quellcodeinventar: 8 BoardingLegacyTransitionTest- und 5 FullscreenBoardingUiInstrumentedTest-Methoden, insgesamt 13 in diesen beiden Klassen; keine API-35-Ausführung nachgewiesen. Ältere Zwölf-Test-Angaben sind historisch.
+- #22: MainActivity-Callback erneut statisch geprüft: nur Accepted mutiert location und locationClock; Trace zusätzlich an Gehmodus, Genauigkeit und Zeitstempel gebunden. Nächster Test: steuerbare Zustellung an diese tatsächliche Mutation, nicht erneut isolierte Decision-Grenzwerte. Ablehnung darf Statusmeldung ändern, aber weder Position, Uhr noch Spur. #29: neue zweite Transit-Etappe separat auf API 35 abnehmen.
+- Kein lokaler Testlauf, kein Produktivcode geändert. Workflow-Dispatch fehlt in der verfügbaren GitHub-Schnittstelle; berechtigter Operator muss Android CI mit test_level=release starten oder API-35-Emulator verwenden. Main-/Schedule-Transkripte nicht direkt zugänglich; Dateisuche ohne Treffer. Signing/Secrets unverändert; keine APK-/S25-Freigabe. Dieser Dokumentationscommit benötigt eigenen CI-Nachweis.
+
+---
+
 ## Entwicklungsabgleich – 17.12.2026, 21:17 MEZ
 
 - Ausgangsstand `f88c0fb95169c12425b4612f2ecd2e8cff5deeca`: [Android CI #1086](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/50052055161) completed/success; Jobs und Schritte geprüft: Preflight, JVM-Tests, Debug-APK, XML-Upload, Signatur-/Paketprüfung und Lint erfolgreich; Emulator, Live-Probes, Release-Acceptance und signierter Update-Upload übersprungen.
