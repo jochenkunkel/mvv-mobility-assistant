@@ -1,3 +1,11 @@
+## Entwicklungsabgleich – 17.12.2026, 12:21 MEZ
+
+- Ausgangs-HEAD `b05f03a9f352419e8c6d8d393196792a12c057ee`: [Android CI #1083](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/50030540285) completed/success; Preflight, JVM-Tests, Debug-APK, Signatur-/Paketprüfung, Lint und XML-Upload erfolgreich. Emulator, beide Live-Probes und Release-Acceptance übersprungen.
+- Testcommit `629e122d38bad249e174acf477e66f420acdae79` (#28): zwei zusätzliche JVM-Tests in ForegroundFixDecisionTest sichern die bisher ungetestete Präzisionsgrenze des vorherigen frischen Fixes: 25 m → 61 m abgelehnt, 26 m → 61 m akzeptiert. 17 Testmethoden im Quellcode, keine lokale Ausführung, neuer CI-Nachweis ausstehend. Kein Produktivcode geändert.
+- P0 #22/#29 bleibt offen: echte MainActivity-Standortmutation mit kontrollierten Callbacks und Etappenwechsel testen; API-35-Release-Workflow durch berechtigten Operator oder lokalen Emulator ausführen. Acht offene Issues, zwei PRs. Main-/Schedule-Transkripte nicht direkt zugänglich; Dateisuche ohne Treffer. Signing/Secrets unverändert; keine APK-Installationsfreigabe.
+
+---
+
 ## CI-Abgleich – 17.12.2026, 11:21 MEZ
 
 - Testcommit `9cee7fa`: [Android CI #1081](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/50019268467) completed/cancelled, kein eigener Erfolgsnachweis. Nachfolgender HEAD `ad545f697fe678669cf2ee0612fc514907bf276a` enthält die Tests; [Android CI #1082](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/50019299406) completed/success. Preflight, JVM-Tests/Debug-APK, APK-Signaturprüfung, Lint und XML-Upload erfolgreich; Einzeltest-XML nicht ausgewertet. Emulator, beide Live-Probes und Release-Acceptance übersprungen.
