@@ -1,3 +1,10 @@
+## CI-Abgleich – 17.12.2026, 13:23 MEZ
+
+- Testcommit `629e122d38bad249e174acf477e66f420acdae79`: [Android CI #1084](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/50041118658) completed/cancelled. Nachfolgender HEAD `3b9abe0d18d40fb0858cff0e69b03b19c68f7bd2`: [Android CI #1085](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/50041150350) completed/success; Preflight, JVM-Tests, Debug-APK, XML-Upload, Signatur-/Paketprüfung und Lint erfolgreich. Emulator, beide Live-Probes, Release-Acceptance und Upload der signierten Update-APK übersprungen. Einzeltest-XML nicht ausgewertet.
+- P0 #22/#29: weiterhin echte Standortmutation mit kontrollierten Callbacks und Etappenwechsel prüfen. Kein neuer Produktivcode, keine lokale Testausführung. Main-/Schedule-Transkripte nicht direkt zugänglich; Dateisuche ohne Treffer. API-35-Gate benötigt berechtigten Workflow-Dispatch oder lokalen Emulator. Keine Installationsfreigabe; Signing/Secrets unverändert. Dieser Nachtrag hat eigenen CI-Status.
+
+---
+
 ## Entwicklungsabgleich – 17.12.2026, 12:21 MEZ
 
 - Ausgangs-HEAD `b05f03a9f352419e8c6d8d393196792a12c057ee`: [Android CI #1083](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/50030540285) completed/success; Preflight, JVM-Tests, Debug-APK, Signatur-/Paketprüfung, Lint und XML-Upload erfolgreich. Emulator, beide Live-Probes und Release-Acceptance übersprungen.
