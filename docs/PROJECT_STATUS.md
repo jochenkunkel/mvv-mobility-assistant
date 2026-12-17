@@ -1,3 +1,11 @@
+## Entwicklungsabgleich – 17.12.2026, 10:20 MEZ
+
+- Testcommit `9cee7fa5596507e892086646edb0520e50b79bbd` (#28): zwei JVM-Grenzwerttests in ForegroundFixDecisionTest für 20 m vorherige Genauigkeit, 55 m akzeptiert / 56 m abgelehnt bei frischem vorherigem Fix. Kein Produktivcode geändert; 15 Testmethoden in dieser Klasse, nicht als ausgeführt belegt.
+- Ausgangscommit e3bce479: Android CI #1080 completed/success erneut abgefragt. Push-CI für neuen Testcommit: [{"id":50019268467,"name":"Android CI","status":"in_progress","conclusion":null,"run_number":1081,"jobs_url":"https://api.github.com/repos/jochenkunkel/mvv-mobility-assistant/actions/runs/50019268467/jobs","logs_url":"https://api.github.com/repos/jochenkunkel/mvv-mobility-assistant/actions/runs/50019268467/logs","workflow_id":417116708}]. Keine lokale Testausführung, keine API-35-/S25-Abnahme, keine APK-Freigabe. Signing/Secrets unverändert.
+- P0 #22/#29 bleibt: tatsächlichen Standortconsumer mit kontrolliertem Live-/Cached-Callback und Bus A → Fußweg → Bus B prüfen; Position, Boarding/Generation und RideGpsStatus getrennt assertieren. Main-/Schedule-Chattranskripte nicht direkt zugänglich; Repository-Handoff verwendet. Dieser Dokumentationscommit benötigt eigenen CI-Nachweis.
+
+---
+
 ## CI-Abgleich und nächstes GPS-Integrationspaket – 14.12.2026, 08:16 MEZ
 
 - **Quellen:** `main=0051518c21c43b2c29c7a16007d0d07327cfdae8`; README, AGENTS, CHAT-START, DECISIONS, IMPLEMENTATION-ROADMAP, BOARDING-REGRESSION-EXECUTION, Issues, PRs und letzte Commits abgeglichen. Acht offene Issues (#21–#25, #28–#30), zwei PRs (#26/#27). Vollständige Main-/Schedule-Chattranskripte nicht direkt zugänglich; keine unbekannten Anforderungen übernommen.
