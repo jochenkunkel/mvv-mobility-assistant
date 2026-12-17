@@ -32,6 +32,12 @@ class ForegroundFixDecisionTest {
         assertSame(ForegroundFixDecision.Result.Accepted, decide(accuracy = 55f, previousAccuracy = 20f, previousFresh = true))
     @Test fun qualityRegressionJustAboveBoundaryIsRejected() =
         assertEquals("worse_than_recent_gps", decide(accuracy = 56f, previousAccuracy = 20f, previousFresh = true).reason)
+    @Test fun previousAccuracyAtPrecisionBoundaryStillProtectsRecentFix() =
+        assertEquals("worse_than_recent_gps", decide(accuracy = 61f, previousAccuracy = 25f, previousFresh = true).reason)
+
+    @Test fun previousAccuracyAbovePrecisionBoundaryDoesNotBlock() =
+        assertSame(ForegroundFixDecision.Result.Accepted, decide(accuracy = 61f, previousAccuracy = 26f, previousFresh = true))
+
     @Test fun olderPrecisePreviousDoesNotBlock() =
         assertSame(ForegroundFixDecision.Result.Accepted, decide(accuracy = 60f, previousAccuracy = 20f))
     @Test fun thresholdAccuracyIsAccepted() =
