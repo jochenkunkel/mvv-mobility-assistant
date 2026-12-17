@@ -1,3 +1,11 @@
+## CI-Abgleich – 17.12.2026, 11:21 MEZ
+
+- Testcommit `9cee7fa`: [Android CI #1081](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/50019268467) completed/cancelled, kein eigener Erfolgsnachweis. Nachfolgender HEAD `ad545f697fe678669cf2ee0612fc514907bf276a` enthält die Tests; [Android CI #1082](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/50019299406) completed/success. Preflight, JVM-Tests/Debug-APK, APK-Signaturprüfung, Lint und XML-Upload erfolgreich; Einzeltest-XML nicht ausgewertet. Emulator, beide Live-Probes und Release-Acceptance übersprungen.
+- P0 #22/#29: MainActivity-Callback erneut geprüft. Testnaht muss die tatsächliche Mutation `location = found` sowie `locationClock`, Trace-Übernahme und Boarding-Generation beobachten; Ablehnung darf die letzte akzeptierte Position nicht ersetzen. Kein neuer Guard ohne Reproduktion. Keine neuen Tests implementiert oder lokal ausgeführt. Main-/Schedule-Transkripte nicht zugänglich, keine zusätzlichen Projektdateien im Chat gefunden.
+- API-35-Gate weiterhin offen: berechtigter Workflow-Dispatch mit `test_level=release` oder lokaler API-35-Emulator erforderlich. Keine APK-Freigabe, Signing/Secrets unverändert. Dieser Nachtrag hat eigenen CI-Status.
+
+---
+
 ## Entwicklungsabgleich – 17.12.2026, 10:20 MEZ
 
 - Testcommit `9cee7fa5596507e892086646edb0520e50b79bbd` (#28): zwei JVM-Grenzwerttests in ForegroundFixDecisionTest für 20 m vorherige Genauigkeit, 55 m akzeptiert / 56 m abgelehnt bei frischem vorherigem Fix. Kein Produktivcode geändert; 15 Testmethoden in dieser Klasse, nicht als ausgeführt belegt.
