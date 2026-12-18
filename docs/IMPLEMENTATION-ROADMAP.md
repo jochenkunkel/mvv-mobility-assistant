@@ -1,3 +1,11 @@
+## Aktuelles Abnahme-Gate – 18.12.2026, 06:21 MEZ
+
+- Ausgangs-HEAD `783eb717a24a0ffb077d0f76a624736c6e356af1`: [Android CI #1091](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/50216713458) completed/success; Einzeljobs noch nicht ausgewertet.
+- Aktuelles Inventar laut BOARDING-REGRESSION-EXECUTION: acht Legacy- und fünf Fullscreen-UI-Tests (13 insgesamt). Ältere Zwölf-Test-Angaben unten sind historische Snapshots. Kein API-35-Ausführungsnachweis.
+- P0 #22/#29: tatsächlichen Standortconsumer mit Live B vor Cached A prüfen; Position, Standortzeit, Gehspur und Boarding-Generation getrennt assertieren. API-35-XML aller 13 Methoden bleibt erforderlich. Keine APK-Freigabe; Signing/Secrets unverändert. Main-/Schedule-Chats nicht direkt zugänglich, Dateisuche ohne Treffer.
+
+---
+
 ## Abnahme-Gate aktualisiert – 13.12.2026, 18:21 MEZ
 
 - **Verifizierter Ausgangsstand:** `main=18047581174f234a8edfe2142a7a16c324bc6898`. [Android CI #1075](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/49120505924) für exakt diesen SHA: `preflight` und `build-and-test` erfolgreich; `emulator-smoke-test`, `mvv-live-probe`, `door-to-door-live-probe` und `release-acceptance` übersprungen. Acht offene Issues (#21–#25, #28–#30), PRs #26/#27 offen. Vollständige Main-/Schedule-Chattranskripte nicht direkt zugänglich.
