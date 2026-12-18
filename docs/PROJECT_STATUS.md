@@ -1,3 +1,11 @@
+## GPS-Consumer-Abnahme – 18.12.2026, 18:25 MEZ
+
+- Ausgangs-HEAD `0a34ed4d4e9fba5cbf16fc6570790da6fe35f8af`: [Android CI #1097](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/50324890356) Push completed/success; alle sechs Jobs geprüft. Preflight, JVM-Tests, Debug-APK, XML-Upload, Signatur-/Paketprüfung und Lint erfolgreich. Emulator, beide Live-Probes, Release-Abnahme und signierter Update-Upload übersprungen. Einzeltest-XML nicht ausgewertet.
+- #22: MainActivity 472–544 erneut gelesen. applyForegroundFix dispatcht akzeptierte Fixes an Position, optionalen Trace und Standortuhr; Ablehnung/fehlender Fix ändern nur Status. Der neue JVM-Test deckt Dispatch mit simulierten Writern ab, nicht den Android-Zustand. Nächster Integrationstest muss den echten Callback mit steuerbarer Quelle auslösen: Live B, älterer Cached A, dann Etappenwechsel Bus A → Fußweg → Bus B und verspäteter Callback. Position/Uhr/Trace, Generation/Boarding und nachfolgende RideGpsStatus-Auswertung separat prüfen. Keine zusätzliche Guard-Änderung ohne Reproduktion.
+- #29: 13 Boarding-Instrumentierungstests weiterhin ohne API-35-Nachweis. Berechtigter Operator: Android CI → Run workflow → test_level=release oder API-35-Emulator mit :app:connectedDebugAndroidTest. Keine Dispatch-Aktion in der verfügbaren GitHub-Schnittstelle. Acht offene Issues; Main-/Schedule-Transkripte nicht direkt zugänglich, Dateisuche ohne Treffer. Kein lokaler Testlauf, kein Produktivcode geändert. Signing/Secrets unverändert; keine APK-/S25-Freigabe. Dieser Statuscommit benötigt eigenen CI-Nachweis.
+
+---
+
 ## GPS-Consumer-Teilpaket #22 – 18.12.2026, 16:17 MEZ
 
 - Ausgangsstand 5f1f6a4: Android CI [#1093](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/50247252690) completed/success; Preflight, JVM, Debug-APK, Signaturprüfung und Lint erfolgreich; Emulator, Live-Probes, Release und signiertes Update übersprungen.
