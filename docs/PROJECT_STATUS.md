@@ -1,3 +1,11 @@
+## CI- und Abnahmeabgleich – 18.12.2026, 08:19 MEZ
+
+- Ausgangsstand `332907d9c26b18f68c4c69ff7ab56f12c3992837`: [Android CI #1092](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/50231595394) completed/success; alle sechs Jobs erneut abgefragt. Preflight und build-and-test erfolgreich, einschließlich JVM-Tests, Debug-APK, Signatur-/Paketprüfung und Lint. Emulator, beide Live-Probes, Release-Abnahme und signierter Update-Upload übersprungen.
+- Roadmap, Chat-Übergabe und Boarding-Testdokumentation nennen nun 13 Instrumentierungstests; kein API-35-Ausführungsnachweis. #22/#29 bleiben offen. Nächster konkreter Test: tatsächlichen Standortconsumer mit Live B vor Cached A versorgen und Position, Standortzeit, Gehspur und Boarding-Generation getrennt prüfen. Keine erneute isolierte Grenzwertprüfung als Ersatz.
+- Main-/Schedule-Transkripte nicht direkt zugänglich; Dateisuche ohne Treffer. Kein lokaler Testlauf, kein Produktivcode geändert. Workflow-Dispatch fehlt in der verfügbaren Schnittstelle; API-35-Abnahme durch berechtigten Operator erforderlich. Keine APK-/S25-Freigabe, Signing/Secrets unverändert. Dieser Dokumentationscommit benötigt eigenen CI-Nachweis.
+
+---
+
 ## CI- und Abnahmeabgleich – 18.12.2026, 00:16 MEZ
 
 - Ausgangsstand `d9db5f1e415a97cd47692d1161f6b07357c9c34a`: [Android CI #1088](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/50148246921) completed/success; Einzeljobs und Schritte geprüft: Preflight, JVM-Tests, Debug-APK, XML-Upload, APK-Signatur-/Paketprüfung und Lint erfolgreich. Emulator, beide MVV-Live-Probes, Release-Acceptance und signierter Update-Upload übersprungen.
