@@ -1,3 +1,11 @@
+## GPS-Consumer-Teilpaket #22 – 18.12.2026, 16:17 MEZ
+
+- Ausgangsstand 5f1f6a4: Android CI [#1093](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/50247252690) completed/success; Preflight, JVM, Debug-APK, Signaturprüfung und Lint erfolgreich; Emulator, Live-Probes, Release und signiertes Update übersprungen.
+- Neue Testnaht applyForegroundFix (d157e84), in tatsächlichen MainActivity-Callback eingebunden (4a8fec1), Regression Live B → älterer Cached A → null → neuer Fix (0d2d09e). Akzeptanzentscheidung und Schwellen unverändert; Test prüft gemeinsame Dispatch-Grenze mit simulierten Position-/Uhr-/Spur-Writern, nicht Android-LocationManager, Compose-Zustand oder Boarding-Generation. Kein lokaler Testlauf. Push-CI für Testcommit bei Abfrage: [].
+- Nächstes Paket: Android-Integration mit realer Standortmutation und Etappenwechsel/Generation; 13 Boarding-Instrumentierungstests auf API 35 separat nachweisen. Main-/Schedule-Transkripte nicht direkt zugänglich, Dateisuche ohne Treffer. Keine APK-/S25-Freigabe, Signing/Secrets unverändert. Dieser Statuscommit benötigt eigenen CI-Nachweis.
+
+---
+
 ## CI- und Abnahmeabgleich – 18.12.2026, 08:19 MEZ
 
 - Ausgangsstand `332907d9c26b18f68c4c69ff7ab56f12c3992837`: [Android CI #1092](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/50231595394) completed/success; alle sechs Jobs erneut abgefragt. Preflight und build-and-test erfolgreich, einschließlich JVM-Tests, Debug-APK, Signatur-/Paketprüfung und Lint. Emulator, beide Live-Probes, Release-Abnahme und signierter Update-Upload übersprungen.
