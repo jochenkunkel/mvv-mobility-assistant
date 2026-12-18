@@ -507,21 +507,23 @@ class MainActivity : ComponentActivity() {
                                         walkingNavigationOpen || walkingOnlyDashboard,
                                         found?.let { CurrentLocationRepository.ageMillis(it) })
                                 }
-                                if (found != null) {
-                                    val now = System.currentTimeMillis()
-                                    if (decision is de.mvv.mobility.data.ForegroundFixDecision.Result.Accepted) {
-                                        location = found
+                                de.mvv.mobility.data.applyForegroundFix(
+                                    fix = found,
+                                    decision = decision,
+                                    onAccepted = { acceptedFix ->
+                                        val now = System.currentTimeMillis()
+                                        location = acceptedFix
                                         if ((walkingOnlyDashboard || walkingNavigationOpen) &&
-                                            found.hasAccuracy() && found.accuracy <= 35f) {
+                                            acceptedFix.hasAccuracy() && acceptedFix.accuracy <= 35f) {
                                             // Keep real GPS history independent of planned route geometry.
                                              // A missing provider timestamp must not be fabricated.
-                                             val elapsed = found.elapsedRealtimeNanos
-                                             if (found.time > 0L || elapsed > 0L) {
+                                             val elapsed = acceptedFix.elapsedRealtimeNanos
+                                             if (acceptedFix.time > 0L || elapsed > 0L) {
                                                  val fix = de.mvv.mobility.data.TraceFix(
-                                                     latitude = found.latitude,
-                                                     longitude = found.longitude,
-                                                     timestampMillis = found.time,
-                                                     accuracyMeters = found.accuracy,
+                                                     latitude = acceptedFix.latitude,
+                                                     longitude = acceptedFix.longitude,
+                                                     timestampMillis = acceptedFix.time,
+                                                     accuracyMeters = acceptedFix.accuracy,
                                                      elapsedRealtimeNanos = elapsed.takeIf { it > 0L }
                                                  )
                                                  navigationTraceViewModel.acceptFix(fix)
@@ -529,13 +531,15 @@ class MainActivity : ComponentActivity() {
                                         }
                                         locationClock = now
                                         locationStatus = "✓ Standort aktualisiert"
-                                    } else {
+                                    },
+                                    onRejected = {
                                         locationStatus = "GPS-Messung verworfen – letzte Position bleibt erhalten"
+                                    },
+                                    onMissing = {
+                                        // Keep last fix through brief provider gaps; freshness still expires it.
+                                        locationStatus = "GPS-Signal unterbrochen – letzte Position wird geprüft"
                                     }
-                                } else {
-                                    // Keep last fix through brief provider gaps; freshness still expires it.
-                                    locationStatus = "GPS-Signal unterbrochen – letzte Position wird geprüft"
-                                }
+                                )
                             }
                             onDispose { stop() }
                         } else {
