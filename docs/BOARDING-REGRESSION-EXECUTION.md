@@ -1,3 +1,11 @@
+## Aktuelles Abnahmeinventar – 18.12.2026, 04:22 MEZ
+
+Auf `main=e7f668729604e70c89026ec2cb24c0e0bc956b82` wurden beide Testklassen erneut aus dem Quellcode gezählt: acht `BoardingLegacyTransitionTest`- und fünf `FullscreenBoardingUiInstrumentedTest`-Methoden, insgesamt **13**. Neu gegenüber dem älteren Zwölf-Test-Inventar ist `secondBusRequiresFreshBoardingAfterWalking`. Ältere Zählungen unten sind historische Snapshots. Die 13 Methoden sind ein Inventar, kein Ausführungsnachweis.
+
+[Android CI #1090](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/50200541457) für diesen SHA: Preflight, JVM-Tests, Debug-APK, Signatur-/Paketprüfung und Lint erfolgreich; Emulator, beide Live-Probes und Release-Abnahme übersprungen. Signiertes In-place-Update ebenfalls übersprungen. API-35-XML für alle 13 Methoden bleibt erforderlich. Separat den echten GPS-Consumer mit Live B vor Cached A prüfen (Position, Standortzeit, Gehspur und Boarding-Generation). Keine APK-/S25-Freigabe; keine Signing-/Secrets-Änderung.
+
+---
+
 ## CI-Nachweis 14.12.2026, 07:19 MEZ (Dokumentationsstand)
 
 - GitHub Actions **Android CI #1078**, [Run 49219256075](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/49219256075), für den vorherigen Commit `5007ec1c01df96886d377e138e7bf3398769def6`: `completed/success`. Jobs einzeln geprüft: `preflight=success`, `build-and-test=success`, `emulator-smoke-test=skipped`, `mvv-live-probe=skipped`, `door-to-door-live-probe=skipped`, `release-acceptance=skipped`.
