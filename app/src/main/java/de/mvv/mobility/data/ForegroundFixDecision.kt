@@ -38,3 +38,20 @@ internal object ForegroundFixDecision {
         return Result.Accepted
     }
 }
+
+/** Apply the already computed decision to the real consumer's side effects.
+ * Rejected or missing fixes must never reach position, trace or clock writers.
+ */
+internal fun <T : Any> applyForegroundFix(
+    fix: T?,
+    decision: ForegroundFixDecision.Result,
+    onAccepted: (T) -> Unit,
+    onRejected: () -> Unit,
+    onMissing: () -> Unit
+) {
+    when {
+        fix == null -> onMissing()
+        decision is ForegroundFixDecision.Result.Accepted -> onAccepted(fix)
+        else -> onRejected()
+    }
+}
