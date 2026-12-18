@@ -57,4 +57,39 @@ class ForegroundFixDecisionTest {
 
     @Test fun rejectionPrecedenceIsStable() =
         assertEquals("stale_or_future", decide(fresh = false, newer = false, transitJump = true).reason)
+
+    @Test fun delayedCachedFixCannotReachAcceptedConsumerAfterLiveFix() {
+        var position: Long? = null
+        var clock = 0
+        val trace = mutableListOf<Long>()
+        var rejected = 0
+        var missing = 0
+        fun deliver(fix: Long?) {
+            val decision = decide(
+                hasFix = fix != null,
+                newer = fix == null || position == null || fix > position!!
+            )
+            applyForegroundFix(fix, decision,
+                onAccepted = { accepted ->
+                    position = accepted
+                    clock++
+                    trace.add(accepted)
+                },
+                onRejected = { rejected++ },
+                onMissing = { missing++ }
+            )
+        }
+        deliver(200L)
+        deliver(100L)
+        deliver(null)
+        assertEquals(200L, position)
+        assertEquals(1, clock)
+        assertEquals(listOf(200L), trace)
+        assertEquals(1, rejected)
+        assertEquals(1, missing)
+        deliver(300L)
+        assertEquals(300L, position)
+        assertEquals(2, clock)
+        assertEquals(listOf(200L, 300L), trace)
+    }
 }
