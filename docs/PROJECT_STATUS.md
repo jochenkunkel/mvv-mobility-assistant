@@ -1,3 +1,11 @@
+## GPS-Consumer-Abnahmematrix – 19.12.2026, 16:24 MEZ
+
+- Baseline `bcad13e10cf1cb087483a3670c7e8fb05cd15922`: [Push-CI #1098](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/50349238067) completed/success; Preflight und build-and-test erfolgreich, Emulator, beide Live-Probes und Release-Abnahme übersprungen. Acht offene Issues, zwei offene PRs.
+- #22: MainActivity 472–544 erneut geprüft. Für den nächsten Integrationstest kontrollierte Quelle und Uhr verwenden; vor/nach jedem Callback Position, locationClock, Trace und Status separat erfassen. Akzeptierter Live-Fix B: Position und Uhr ändern sich; älterer Cached-Fix A und null: Position/Uhr/Trace bleiben unverändert, Status darf wechseln. Gehmodus: akzeptierter Fix mit Genauigkeit <=35 m und mindestens einem gültigen Provider-Zeitstempel darf an Trace-Consumer gehen; ohne Zeitstempel oder mit >35 m nicht. Transit: Bus A bestätigen, auf Fußweg und Bus B wechseln; Sprungprüfung muss die beim Callback bestätigte aktive Etappe verwenden, nicht alte Boarding-Bestätigung. Vor und nach neuer Bestätigung prüfen. Das sind Sollfälle, keine ausgeführten Tests.
+- #29: API-35-Abnahme weiterhin offen; berechtigter Operator startet Android CI mit test_level=release oder führt :app:connectedDebugAndroidTest auf API 35 aus. Keine Dispatch-Funktion verfügbar. Main/Schedule nicht direkt zugänglich; keine Dateien im aktuellen Chat. Keine Produktivcodeänderung, kein lokaler Testlauf, Signing/Secrets unverändert, keine APK-Freigabe. Dieser Dokumentationscommit benötigt eigenen CI-Nachweis.
+
+---
+
 ## GPS-Consumer-Abnahme – 18.12.2026, 18:25 MEZ
 
 - Ausgangs-HEAD `0a34ed4d4e9fba5cbf16fc6570790da6fe35f8af`: [Android CI #1097](https://github.com/jochenkunkel/mvv-mobility-assistant/actions/runs/50324890356) Push completed/success; alle sechs Jobs geprüft. Preflight, JVM-Tests, Debug-APK, XML-Upload, Signatur-/Paketprüfung und Lint erfolgreich. Emulator, beide Live-Probes, Release-Abnahme und signierter Update-Upload übersprungen. Einzeltest-XML nicht ausgewertet.
